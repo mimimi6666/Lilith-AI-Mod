@@ -63,6 +63,7 @@ internal sealed class ChessInteraction
             }
         return result;
     }
+
     private static bool Finite(Vector2 p) => float.IsFinite(p.X) && float.IsFinite(p.Y);
 }
 

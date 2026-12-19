@@ -9,6 +9,8 @@ internal static class OldMaidWorkArea
 {
     internal static Rect Read()
     {
+        if (MiniGameMonitorScope.TryWorkArea(out var area))
+            return new Rect(area.x + 8, area.y + 8, area.width - 16, area.height - 16);
         var fallback = new Rect(8, 56, Math.Max(1, Screen.width - 16), Math.Max(1, Screen.height - 64));
         if (!OperatingSystem.IsWindows()) return fallback;
         try

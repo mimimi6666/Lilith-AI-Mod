@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>Ardalis.SmartEnum</AssemblyName>
+    <PackageId>Lilith.Mono.SmartEnum</PackageId>
+    <RootNamespace>Ardalis.SmartEnum</RootNamespace>
+    <Version>2.0.1</Version>
+    <AssemblyVersion>1.0.8.0</AssemblyVersion>
+    <FileVersion>1.0.8.0</FileVersion>
+    <Authors>Steve Smith</Authors>
+    <Copyright>Copyright (c) 2017 Steve Smith</Copyright>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="LICENSE.txt" LogicalName="Ardalis.SmartEnum.LICENSE.txt" />
+  </ItemGroup>
+</Project>

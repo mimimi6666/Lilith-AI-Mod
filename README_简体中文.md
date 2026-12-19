@@ -1,12 +1,23 @@
-# Lilith AI MOD · 1.0.0 Beta.4
+# Lilith AI MOD · Mono 版源码
 
 [繁體中文](README_繁體中文.md) · [简体中文](README_简体中文.md) · [English](README_EN.md) · [日本語](README_日本語.md)
 
-让莉莉丝陪你聊天、记住相处中的小事，也能一起抽鬼牌、下国际象棋。Beta.4 已改用独立控制中心与新的记忆、模型和工具架构；旧版 LOCAL 启动方式不再适用。
+> [!WARNING]
+> **游戏已更新到 Mono？** 本次仅更新源码，未提供新版安装包。旧版 **Beta.4** 下载和安装步骤仅适用于 **IL2CPP** 版游戏，在 Mono 版上使用可能导致启动时闪退。请保留现有存档、聊天、记忆和设置，不要执行旧版清理步骤。
+>
+> [Mono 构建说明](BUILDING.md)
+
+和莉莉丝聊天、一起积累回忆，或在点心时间玩抽鬼牌和国际象棋。你可以在独立控制中心管理模型、记忆和互动设置。
 
 这是非官方、非商业用途的社区 MOD，需要 Windows 64 位系统与 Steam 莉莉丝本体。
 
-## 下载与安装
+## 跨屏拖动和窗口顶部站立
+
+游戏本身负责跨屏拖动和每块屏幕的地面碰撞。MOD 让莉莉丝站在窗口顶部、随窗口移动，并保留离开窗口时的惯性。
+
+在游戏中开启跨屏拖动。如果显示器上下排列，按住莉莉丝拖过交界处再松手。要让她站在窗口顶部，请找一个上沿没有遮挡、上方留有足够空间的窗口，等她的脚高于窗口上沿再松手。
+
+## 旧版下载 · 1.0.0 Beta.4（仅限 IL2CPP）
 
 - [Google 云端：Beta.4](https://drive.google.com/drive/folders/1q8GcsuKSjPZCbKw8HYrMYR1dgThBhfUe?usp=sharing)
 - [百度网盘：Beta.4](https://pan.baidu.com/s/1xAt9y_MZ1DJMohHZ90bEQw?pwd=6666)，提取码 **6666**
@@ -14,14 +25,7 @@
 
 主包约 **4.99 GB**；可选 AI 语音依赖包约 **3.70 GB**，需要另行下载。主包已有小游戏图片、音效与固定中日录音；实时 AI 合成语音另需兼容依赖。
 
-1. 关闭游戏与控制中心，解压主包。
-2. 将 `Setup.exe` 与 `Main.zip` 放在同一文件夹；不用解压 Main.zip。
-3. 运行安装器，选择包含 `Lilith.exe` 的游戏位置，按需安装语音。
-4. 从 **Lilith AI MOD 桌面快捷方式**打开控制中心，设置模型，再从 Steam 启动游戏。
-
-**旧架构／此前封闭测试版的记忆与 Beta.4 不兼容。** 首次迁移须按[安装教程](docs/INSTALLATION.md)清除莉莉丝专用的旧程序与旧数据，再全新安装；不要保留、搬入或导入旧聊天／记忆／设置。不要自行删除整个系统 LOCAL、AppData 或 BepInEx。
-
-只有日后明确声明兼容的新版架构更新，才可沿用数据。“完全离线”指安装依赖来源；云端模型仍需要网络和自己的账号／API 设置。不要再使用旧启动批处理。
+旧架构封闭测试版的记忆与 Beta.4 不兼容，请勿导入。
 
 ## 独立控制中心
 
@@ -81,7 +85,7 @@
 
 ## 源码与致谢
 
-[构建说明](BUILDING.md)。发行包与源码用途不同；玩家安装请使用上方完整发行包。
+[构建说明](BUILDING.md)列出了开发所需的文件。GitHub 的源码 ZIP 无法直接安装。
 
 感谢 [Hermes Agent](https://github.com/NousResearch/hermes-agent)、[SmallYuanSY／LilithCursorGuard](https://github.com/SmallYuanSY/LilithCursorGuard)（MIT）、[Kenney Casino Audio](https://kenney.nl/assets/casino-audio)（CC0）、[Stockfish](https://github.com/official-stockfish/Stockfish)（GPL-3.0）、[Gera.Chess](https://github.com/Geras1mleo/Chess)、[GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS)及其他上游项目。集成不代表上游官方背书；各组件、模型与素材按各自授权使用，完整声明随发行包提供。
 

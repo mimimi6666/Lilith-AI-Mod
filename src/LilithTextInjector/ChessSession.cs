@@ -12,7 +12,12 @@ internal sealed class ChessSession
     internal bool PlayerWhite { get; }
     internal int Strength { get; }
     internal int Minutes { get; private set; }
-    internal ChessPhase Phase { get; private set; } = ChessPhase.Setup;
+    // The clock, input and result announcement all see the same terminal
+    // state immediately, even when a draw was declared outside TryMove.
+    private bool started;
+    internal ChessPhase Phase => !started ? ChessPhase.Setup
+        : Rules.Result == ChessResult.None ? ChessPhase.Playing : ChessPhase.Finished;
+    internal bool ClaimArmed { get; private set; }
     internal double WhiteSeconds { get; private set; }
     internal double PinkSeconds { get; private set; }
     internal bool PlayerTurn => Rules.WhiteTurn == PlayerWhite;
@@ -38,7 +43,7 @@ internal sealed class ChessSession
     internal void Start(double now)
     {
         if (Phase != ChessPhase.Setup || !double.IsFinite(now)) return;
-        Phase = Rules.Result == ChessResult.None ? ChessPhase.Playing : ChessPhase.Finished;
+        started = true;
         lastTime = now;
     }
 
@@ -53,17 +58,27 @@ internal sealed class ChessSession
         if (Rules.WhiteTurn) WhiteSeconds = Math.Max(0, WhiteSeconds - elapsed);
         else PinkSeconds = Math.Max(0, PinkSeconds - elapsed);
         if ((Rules.WhiteTurn ? WhiteSeconds : PinkSeconds) <= 0) Rules.Timeout(Rules.WhiteTurn);
-        ObserveEnd();
     }
 
     internal bool TryMove(string move, int revision, bool fromPlayer)
+        => Phase == ChessPhase.Playing && PlayerTurn == fromPlayer && Rules.TryMove(move, revision);
+
+    internal void ToggleDrawClaim()
     {
-        if (Phase != ChessPhase.Playing || PlayerTurn != fromPlayer || !Rules.TryMove(move, revision)) return false;
-        ObserveEnd();
-        return true;
+        if (Phase != ChessPhase.Playing || !PlayerTurn) return;
+        if (ClaimArmed) { ClaimArmed = false; return; }
+        if (!Rules.ClaimDraw()) ClaimArmed = Rules.CanClaimByIntendedMove;
     }
 
-    internal void ObserveEnd() { if (Rules.Result != ChessResult.None) Phase = ChessPhase.Finished; }
+    internal bool TryDeclareDrawWith(string move)
+    {
+        if (!ClaimArmed) return false;
+        // A rejected declaration consumes just this attempt. Never auto-play
+        // the announced move or intercept later moves as repeated claims.
+        ClaimArmed = false;
+        return Phase == ChessPhase.Playing && PlayerTurn && Rules.ClaimDrawWith(move);
+    }
+
     internal int PlayerOutcome => Rules.Result switch
     {
         ChessResult.WhiteMate or ChessResult.PinkTimeout or ChessResult.PinkResigned => PlayerWhite ? 1 : -1,

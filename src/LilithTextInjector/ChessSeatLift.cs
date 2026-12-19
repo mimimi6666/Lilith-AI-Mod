@@ -104,10 +104,17 @@ internal sealed class ChessSeatLift : IDisposable
                 var v = vertices[i];
                 vertices[i] = new Vector3(v.x * factor + localOffset.x, v.y * factor + localOffset.y, v.z);
             }
-            generator.meshBoundsMin = low * factor + new Vector2(localOffset.x, localOffset.y);
-            generator.meshBoundsMax = high * factor + new Vector2(localOffset.x, localOffset.y);
-            var visibleLow = camera.WorldToScreenPoint(tr.TransformPoint(new Vector3(generator.meshBoundsMin.x, generator.meshBoundsMin.y, 0)));
-            var visibleHigh = camera.WorldToScreenPoint(tr.TransformPoint(new Vector3(generator.meshBoundsMax.x, generator.meshBoundsMax.y, 0)));
+            var liftedLow = low * factor + new Vector2(localOffset.x, localOffset.y);
+            var liftedHigh = high * factor + new Vector2(localOffset.x, localOffset.y);
+#if !LILITH_MONO
+            generator.meshBoundsMin = liftedLow;
+            generator.meshBoundsMax = liftedHigh;
+#endif
+            // Mono uses Renderer.bounds for both window sizing and below-ground
+            // rescue. Leave Spine's physical bounds intact. Both positions are
+            // inside the requested monitor, and the hit proxy follows the art.
+            var visibleLow = camera.WorldToScreenPoint(tr.TransformPoint(new Vector3(liftedLow.x, liftedLow.y, 0)));
+            var visibleHigh = camera.WorldToScreenPoint(tr.TransformPoint(new Vector3(liftedHigh.x, liftedHigh.y, 0)));
             VisualRect = Rect.MinMaxRect(Math.Min(visibleLow.x, visibleHigh.x), Math.Min(visibleLow.y, visibleHigh.y),
                 Math.Max(visibleLow.x, visibleHigh.x), Math.Max(visibleLow.y, visibleHigh.y));
         }

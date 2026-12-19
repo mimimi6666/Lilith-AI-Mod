@@ -31,6 +31,9 @@ internal static class LilithNativeNotesBridge
     private static readonly ConcurrentQueue<PendingMemoCommand> PendingMainThread =
         new();
     private static readonly CancellationTokenSource Shutdown = new();
+#if LILITH_MONO
+    internal static void StopForProcessExit() => Shutdown.Cancel();
+#endif
     private static int _workerStarted;
     private static int _faultLogged;
     private static int _mainThreadId;

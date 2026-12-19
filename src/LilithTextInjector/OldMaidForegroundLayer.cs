@@ -37,6 +37,9 @@ internal sealed class OldMaidForegroundLayer : IDisposable
         _cards.renderMode = RenderMode.WorldSpace;
         _cards.overrideSorting = true;
         _rect.anchorMin = _rect.anchorMax = _rect.pivot = Vector2.zero;
+        // An F10 overlay can temporarily deactivate the card/chess root.
+        // Keep the monitor request for the lifetime of the table itself.
+        MiniGameMonitorScope.Acquire(this);
     }
 
     internal void Bind(global::CharacterController character, int width, int height)
@@ -102,7 +105,8 @@ internal sealed class OldMaidForegroundLayer : IDisposable
 
     public void Dispose()
     {
-        _sortLease.Dispose();
+        try { _sortLease.Dispose(); }
+        finally { MiniGameMonitorScope.Release(this); }
     }
 
     private sealed class RootSortSurface : IOldMaidRootUiSortSurface

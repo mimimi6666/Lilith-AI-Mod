@@ -16,6 +16,10 @@ internal readonly record struct ChessInputGate(
 
 internal static class ChessInputPolicy
 {
+    internal static bool CanRecallSetup(ChessInputGate gate, ChessPhase phase, bool ownChoices, bool boardHit) =>
+        phase == ChessPhase.Setup && boardHit && gate.SurfaceAllowsInput
+        && !gate.NativeChoices && !ownChoices && !gate.Animating;
+
     internal static bool CanMove(ChessInputGate gate, ChessPhase phase, bool playerTurn, bool promotionPending) =>
         gate.SurfaceAllowsInput && !gate.NativeChoices && !gate.Animating
         && phase == ChessPhase.Playing && playerTurn && !promotionPending;

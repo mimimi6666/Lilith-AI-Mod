@@ -39,7 +39,6 @@ internal static partial class ChessPresentation
     private static int ignoreInputUntil, renderRevision = -1;
     private static double animationUntil;
     private static bool closing, rendering, outcomeSaved, resultAnnounced;
-    private static bool claimArmed;
     private static string? pendingPromotion;
     private static int pendingPromotionRevision = -1;
     private static bool actionsRequested, setupChoicesShown, soundPending;
@@ -75,6 +74,9 @@ internal static partial class ChessPresentation
             assets = new ChessAssets();
             stage = "surface";
             CreateSurface();
+#if LILITH_MONO
+            root!.AddComponent<ChessBoardUpdate>();
+#endif
             stage = "character_display";
             lift = new ChessSeatLift(character!);
             stage = "render_subscription";
@@ -120,7 +122,7 @@ internal static partial class ChessPresentation
         if (session == null) return;
         if (!animating && session.Phase == ChessPhase.Playing && !session.PlayerTurn)
         {
-            if (session.Rules.CanClaimDraw) { session.Rules.ClaimDraw(); session.ObserveEnd(); }
+            if (session.Rules.CanClaimDraw) session.Rules.ClaimDraw();
             else if (engineTask == null) BeginEngine();
             else if (engineTask is { IsCompleted: true } completed
                 && (completed.IsFaulted || completed.IsCanceled
@@ -212,7 +214,7 @@ internal static partial class ChessPresentation
         var canClaim = current.Phase == ChessPhase.Playing && current.PlayerTurn
             && (current.Rules.CanClaimDraw || current.Rules.CanClaimByIntendedMove);
         var labels = canClaim ? new[] { DialogueManagerUpdatePatch.MiniGameText("restart"), DialogueManagerUpdatePatch.MiniGameText("leave"),
-                DialogueManagerUpdatePatch.MiniGameText(claimArmed ? "draw.cancel" : "draw.claim") }
+                DialogueManagerUpdatePatch.MiniGameText(current.ClaimArmed ? "draw.cancel" : "draw.claim") }
             : new[] { DialogueManagerUpdatePatch.MiniGameText("restart"), DialogueManagerUpdatePatch.MiniGameText("leave") };
         if (OldMaidNativeBridge.TryShowChessChoices(labels, choice =>
         {
@@ -221,9 +223,7 @@ internal static partial class ChessPresentation
             if (choice == 2)
             {
                 current.Tick(Now);
-                if (current.Phase != ChessPhase.Playing || !current.PlayerTurn) return;
-                if (current.Rules.ClaimDraw()) current.ObserveEnd();
-                else claimArmed = !claimArmed;
+                current.ToggleDrawClaim();
                 return;
             }
             var oldMode = mode; Close();
@@ -253,8 +253,7 @@ internal static partial class ChessPresentation
             var reply = completed.GetAwaiter().GetResult();
             if (!ReferenceEquals(session, capturedSession) || session?.Phase != ChessPhase.Playing
                 || session.PlayerTurn || reply.Revision != session.Rules.Revision) return;
-            if (session.Rules.ClaimDrawWith(reply.Move)) session.ObserveEnd();
-            else Commit(reply.Move, false);
+            if (!session.Rules.ClaimDrawWith(reply.Move)) Commit(reply.Move, false);
         }
         catch (Exception error)
         {
@@ -365,6 +364,13 @@ internal static partial class ChessPresentation
                 if (Math.Pow((x - 495) / 110, 2) + Math.Pow((y - 470) / 80, 2) <= 1) session.AdjustMinutes(1);
                 else if (Math.Pow((x - 815) / 95, 2) + Math.Pow((y - 260) / 70, 2) <= 1) session.AdjustMinutes(-1);
             }
+            else if (down && ChessInputPolicy.CanRecallSetup(gate, session.Phase, ownedChoices,
+                boardRect.Contains(p) || HitPiece(p) >= 0))
+            {
+                // An expired native bubble can be recalled without starting
+                // the game, creating a new session or losing the clock setting.
+                RequestActions();
+            }
             return;
         }
         if (!ChessInputPolicy.CanMove(gate, session.Phase, session.PlayerTurn, pendingPromotion != null))
@@ -442,12 +448,11 @@ internal static partial class ChessPresentation
     private static void PlayerMove(string move)
     {
         if (session == null) return;
-        if (claimArmed)
+        if (session.ClaimArmed)
         {
             session.Tick(Now);
-            if (session.Phase == ChessPhase.Playing && session.Rules.ClaimDrawWith(move))
-            { session.ObserveEnd(); claimArmed = false; input.Cancel(); }
-            else DialogueManagerUpdatePatch.TryChessNotice(ChessNotice.InvalidClaim);
+            if (session.TryDeclareDrawWith(move)) input.Cancel();
+            else if (session.Phase == ChessPhase.Playing) DialogueManagerUpdatePatch.TryChessNotice(ChessNotice.InvalidClaim);
         }
         else Commit(move, true);
     }
@@ -522,7 +527,7 @@ internal static partial class ChessPresentation
             DialogueManagerUpdatePatch.RefreshMiniGameAnswerRepairLifetime();
             conversationAwareness.Clear();
             CancelInput(); pendingPromotion = null; pendingPromotionRevision = -1; lastRenderedFrame = -10; renderRevision = -1;
-            outcomeSaved = resultAnnounced = claimArmed = actionsRequested = setupChoicesShown = soundPending = false;
+            outcomeSaved = resultAnnounced = actionsRequested = setupChoicesShown = soundPending = false;
             choiceKind = ChessChoiceKind.None; animationUntil = 0; closing = false;
             Array.Clear(pieceImages, 0, pieceImages.Length); Array.Clear(shadows, 0, shadows.Length);
             Array.Clear(targets, 0, targets.Length);

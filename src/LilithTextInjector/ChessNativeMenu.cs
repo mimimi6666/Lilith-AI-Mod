@@ -103,9 +103,26 @@ internal static partial class DialogueManagerUpdatePatch
     internal static string ChessProgressPath => System.IO.Path.Combine(PlayerStateDirectory, "chess-progress-v1.json");
     private static void UpdateChess()
     {
+#if LILITH_MONO
+        if (!ChessPresentation.IsOpen || !TryClaimChessFrame(Time.frameCount)) return;
+#endif
         try { ChessPresentation.Update(ReadOldMaidForeground(), ReadOldMaidModal()); }
         catch (Exception error) { ChessPresentation.Close(); Plugin.PluginLog.LogWarning("Chess stopped safely: " + error.GetType().Name); }
     }
+
+#if LILITH_MONO
+    private static int lastChessFrame = -1;
+    internal static bool TryClaimChessFrame(int frame)
+    {
+        if (MonoStopping || lastChessFrame == frame) return false;
+        lastChessFrame = frame;
+        return true;
+    }
+
+    // The snack menu and render callback can both run without DialogueManager.Update.
+    // Give the live board one update before rendering, never a second input pass.
+    internal static void EnsureChessFrame() => UpdateChess();
+#endif
 
     internal static bool ChessDialogueBusy()
     {

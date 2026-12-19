@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net472;net8.0</TargetFrameworks>
+    <LangVersion>10</LangVersion>
+    <Nullable>enable</Nullable>
+    <DisableTransitiveProjectReferences Condition="'$(TargetFramework)' == 'net8.0'">true</DisableTransitiveProjectReferences>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\LilithTextInjector\ChessRules.cs" Link="ChessRules.cs" />
+    <ProjectReference Condition="'$(TargetFramework)' == 'net472'" Include="..\..\src\LilithMonoChess\LilithMonoChess.csproj" />
+    <PackageReference Condition="'$(TargetFramework)' == 'net8.0'" Include="Gera.Chess" Version="[1.1.1]" />
+  </ItemGroup>
+</Project>

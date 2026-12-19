@@ -1,0 +1,20 @@
+// Appended to the generated Plugin.cs, inside its file-scoped namespace.
+// DialogueNode, PlayerLineEntry, delegates and Archive are genuine references
+// under Mono. Only the identities carried across callbacks need numeric tokens.
+// Never retain scene objects, pin managed memory or rely on hash uniqueness.
+internal static class MonoUnityIdentity
+{
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, Token> Tokens = new();
+    private static long next;
+
+    private sealed class Token
+    {
+        internal readonly IntPtr Value = new(Interlocked.Increment(ref next));
+    }
+
+    private static Token Allocate(object _) => new();
+
+    internal static IntPtr Of(object? value) =>
+        value is null ? IntPtr.Zero : Tokens.GetValue(value, Allocate).Value;
+}
+

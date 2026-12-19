@@ -1,12 +1,23 @@
-# Lilith AI MOD · 1.0.0 Beta.4
+# Lilith AI MOD · Mono 版原始碼
 
 [繁體中文](README_繁體中文.md) · [简体中文](README_简体中文.md) · [English](README_EN.md) · [日本語](README_日本語.md)
 
-讓莉莉絲陪你聊天、記住相處中的小事，也能一起抽鬼牌、下西洋棋。Beta.4 已改用獨立控制中心與新的記憶、模型和工具架構；舊版 LOCAL 啟動方式不再適用。
+> [!WARNING]
+> **遊戲已更新到 Mono？** 這次僅更新原始碼，未提供新版安裝包。舊版 **Beta.4** 下載與安裝步驟僅適用於 **IL2CPP** 版遊戲，在 Mono 版使用可能導致啟動時閃退。請保留現有存檔、聊天、記憶與設定，勿執行舊版清理步驟。
+>
+> [Mono 建置說明](BUILDING.md)
+
+和莉莉絲聊天、一起累積回憶，或在點心時間玩抽鬼牌和西洋棋。你可以在獨立控制中心管理模型、記憶和互動設定。
 
 這是非官方、非商業用途的社群 MOD，需要 Windows 64 位元與 Steam 莉莉絲本體。
 
-## 下載與安裝
+## 跨螢幕拖曳和窗頂站立
+
+遊戲本身負責跨螢幕拖曳與各螢幕的地板碰撞。MOD 讓莉莉絲站在視窗頂端、跟著視窗移動，並保留離開視窗時的慣性。
+
+在遊戲中開啟跨螢幕拖曳。若螢幕上下排列，按住莉莉絲拖過交界再放手。要讓她站在窗頂，請選擇頂端未被遮住、上方有足夠空間的視窗，讓她的腳高於窗頂再放手。
+
+## 舊版下載 · 1.0.0 Beta.4（限 IL2CPP）
 
 - [Google 雲端：Beta.4](https://drive.google.com/drive/folders/1q8GcsuKSjPZCbKw8HYrMYR1dgThBhfUe?usp=sharing)
 - [百度網盤：Beta.4](https://pan.baidu.com/s/1xAt9y_MZ1DJMohHZ90bEQw?pwd=6666)，提取碼 **6666**
@@ -14,14 +25,7 @@
 
 主包約 **4.99 GB**；可選 AI 語音依賴包約 **3.70 GB**，須另行下載。主包已有小遊戲圖片、音效與固定中日錄音；即時 AI 合成語音另需相容依賴。
 
-1. 關閉遊戲與控制中心，解壓主包。
-2. 將 `Setup.exe` 與 `Main.zip` 放在同一資料夾；不用解壓 Main.zip。
-3. 執行安裝器，選擇含 `Lilith.exe` 的遊戲位置，依需要選裝語音。
-4. 從 **Lilith AI MOD 桌面捷徑**開啟控制中心，設定模型，再從 Steam 開啟遊戲。
-
-**舊架構／先前封閉測試版的記憶與 Beta.4 不相容。** 首次遷移須依[安裝教學](docs/INSTALLATION.md)清除莉莉絲專用的舊程式與舊資料，再全新安裝；不要保留、搬入或匯入舊聊天／記憶／設定。不要自行刪除整個系統 LOCAL、AppData 或 BepInEx。
-
-只有日後明確聲明相容的新版架構更新，才可沿用資料。「完全離線」指安裝依賴來源；雲端模型仍須網路與自己的帳號／API 設定。不要再使用舊啟動批次檔。
+舊架構封閉測試版的記憶與 Beta.4 不相容，請勿匯入。
 
 ## 獨立控制中心
 
@@ -81,7 +85,7 @@
 
 ## 原始碼與致謝
 
-[建置說明](BUILDING.md)。發行包與原始碼用途不同；安裝玩家請使用上方完整發行包。
+[建置說明](BUILDING.md)列出開發所需的檔案。GitHub 的原始碼 ZIP 無法直接安裝。
 
 感謝 [Hermes Agent](https://github.com/NousResearch/hermes-agent)、[SmallYuanSY／LilithCursorGuard](https://github.com/SmallYuanSY/LilithCursorGuard)（MIT）、[Kenney Casino Audio](https://kenney.nl/assets/casino-audio)（CC0）、[Stockfish](https://github.com/official-stockfish/Stockfish)（GPL-3.0）、[Gera.Chess](https://github.com/Geras1mleo/Chess)、[GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS) 及其他上游專案。整合不代表上游官方背書；各元件、模型與素材依各自授權使用，完整通知隨發行包提供。
 

@@ -1,12 +1,27 @@
 # Building this public source snapshot
 
-This directory is the reviewed public source snapshot for **Lilith AI MOD 1.0.0 Beta.4**, prepared on 2026-10-27. It contains current first-party application source, configuration examples, dependency identities, the Hermes patch series, and third-party notices. It is not the private development workspace or a ready-to-install game MOD.
+The **2026-12-20 Mono source update** targets the Windows x64 Steam game, build `27493526` (Unity `2021.3.45f2c1`). The old Beta.4 installer targets IL2CPP and can crash the Mono game. This repository provides source code. A complete Mono installer is still a separate deliverable.
+
+## Choose a build
+
+| Goal | Instructions |
+| --- | --- |
+| Build the Mono game plugins and preloader | Follow the [Mono build guide](src/LilithMono/README.md). Use a clean BepInEx 5.4.23.6 x64 extraction and the matching local game and Unity references. |
+| Check window and floor geometry without the game | Run the [PowerShell regression checks](tests/LilithMonoChecks/README.md). |
+| Build the desktop applications without game references | Run `pwsh -NoProfile -File ./scripts/build-public.ps1 -SkipGamePlugins`. |
+| Work on the previous IL2CPP player | Use the legacy build instructions below with compatible IL2CPP references. |
+
+The game handles cross-monitor dragging and each display's floor. The MOD adds one-way window tops, movement with the window and momentum on release. With cross-screen dragging enabled, the MOD clips visible window tops to the actual monitors, including staggered layouts. With it off, the MOD uses the base monitor.
+
+The update also adjusts the F10 history viewport, the chess board and menu updates, and local connection shutdown. The Mono build uses the shared game source with `LILITH_MONO` defined. Temporary references and projected sources stay in the specified output folder. Keep that folder private.
 
 ## What is included
 
 - `src/LilithControlCenter`: the independent Windows Control Center.
 - `src/LilithRuntime`, its contracts, provider bridge and shared configuration: local service, game conversation bridge, model routing and profile integration.
 - `src/LilithTextInjector`: game integration, Old Maid and chess, dialogue, display languages and character interactions.
+- `src/LilithMono`: the Mono build, loader bindings and game compatibility checks.
+- `src/LilithMonoChess`: the [chess rules port](src/LilithMonoChess/README.md) and the accompanying MIT licenses.
 - `src/LilithCursorGuard`: the local fullscreen cursor guard derived from SmallYuanSY's MIT-licensed project. Its original license is retained and embedded during compilation.
 - `src/LilithLocalSceneCapture` and `src/LilithVoiceHost`: local scene capture and the voice host.
 - `packaging/hermes/patches`: all **164** ordered changes pinned by the accompanying upstream lock. Hermes upstream is commit `3c5fd918e3e2537cd74f4f88c990c5de5cbd9f63`, package version `0.20.1`.
@@ -16,13 +31,15 @@ This directory is the reviewed public source snapshot for **Lilith AI MOD 1.0.0 
 
 ## Requirements
 
-Use Windows and the .NET SDK specified by `global.json` (8.0.423, with compatible patch roll-forward). Projects target .NET 6 and .NET 8; package restore may need network access and the corresponding reference packs. PowerShell 7 is suitable for the public build script.
+Use Windows and the .NET SDK specified by `global.json` (8.0.423, with compatible patch roll-forward). The projects use .NET 6, .NET 8 and .NET Framework 4.7.2 reference assemblies. NuGet restore may need network access. Use 64-bit PowerShell 7.4 or later for the Mono scripts.
+
+## Legacy IL2CPP build
 
 The two game plugins additionally need a legitimate local game installation and its **matching** BepInEx 6 IL2CPP core and generated game interop assemblies. Those game binaries are not included here. Copy `config/examples/local.paths.props.example` to `local.paths.props` beside this document, then set `LILITH_BEPINEX_CORE_DIR` and `LILITH_INTEROP_DIR` for your own installation. Keep that machine-specific file untracked. Alternatively, set `LILITH_LOCAL_PATHS_FILE` to your own MSBuild properties file.
 
 The public snapshot uses repository-relative resource paths. It does not require the author's `local` directory. The two reference policy JSON resources originally kept with internal development candidates are now under `src/LilithRuntimeContracts/Assets`; their contents and embedded resource names are unchanged.
 
-## Compile selected projects
+### Compile the desktop apps and legacy plugins
 
 From this directory:
 
@@ -30,13 +47,27 @@ From this directory:
 pwsh -NoProfile -File ./scripts/build-public.ps1 -SkipGamePlugins
 ```
 
-After supplying the game references:
+After supplying the legacy IL2CPP game references, omit the switch to include both legacy plugins:
 
 ```powershell
 pwsh -NoProfile -File ./scripts/build-public.ps1
 ```
 
 These commands invoke ordinary `dotnet build`; they do not install, deploy, start the game, copy files into Steam, modify player data, or assemble a complete release. Individual projects may also be built directly. The private workspace solution and its deployment/evidence projects are deliberately not copied into this public snapshot.
+
+## Check the Mono port
+
+From the repository root, run the following commands. The second chess run requires the Unity Mono executable from the Editor installation. The two chess targets should report 11,641 positions with the same digest.
+
+~~~powershell
+pwsh -NoProfile -NonInteractive -File ./tests/LilithMonoChecks/Test-Physics.ps1
+dotnet build ./tests/LilithMonoChessChecks/LilithMonoChessChecks.csproj -c Release
+dotnet ./tests/LilithMonoChessChecks/bin/Release/net8.0/LilithMonoChessChecks.dll
+$mono = Read-Host 'Full path to Unity MonoBleedingEdge/bin/mono-bdwgc.exe'
+& $mono ./tests/LilithMonoChessChecks/bin/Release/net472/LilithMonoChessChecks.exe
+~~~
+
+The [geometry checks](tests/LilithMonoChecks/README.md) exercise the plugin's coordinate and clipping logic. A separate in-game check is needed for dragging, actual window collisions and release momentum. The Mono build checks game assembly identities and bindings. If the game changes, inspect the differences before updating those checks.
 
 ## Hermes source and release limitations
 
@@ -48,7 +79,7 @@ This snapshot **does not yet provide a verified one-command rebuild of the compl
 
 The checked-in runtime authority manifest matches the reviewed distribution components. A differently rebuilt Hermes component cannot simply replace those components without the corresponding authority generation and verification. Do not weaken the runtime checks to make an unrelated build start.
 
-Source publication validation covers the allowlist, resource references, JSON syntax, hashes and prohibited output/data paths. It is not a new full clean-machine build, installer test, or promise of bit-for-bit reproduction. Use the published Beta.4 installer for the supported player installation path.
+The Mono plugins and preloader were compiled from this public source on the development machine and compared with the tested local build. The checks cover these components only. No full clean-machine installer test was performed for this snapshot.
 
 ## Licensing and attribution
 

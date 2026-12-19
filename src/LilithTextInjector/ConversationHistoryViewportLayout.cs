@@ -2,6 +2,55 @@ using System;
 
 namespace LilithTextInjector;
 
+// Work-area coordinates are already in Unity client pixels (bottom left origin).
+// Keep the background fullscreen, but measure the text and controls on one monitor.
+internal readonly record struct ConversationHistoryFrame(
+    int ScreenWidth, int ScreenHeight, float Left, float Bottom, float Right, float Top, float Scale)
+{
+    internal static ConversationHistoryFrame Resolve(
+        int screenWidth, int screenHeight, float left, float bottom, float width, float height,
+        bool fullMonitor = false)
+    {
+        screenWidth = Math.Max(1, screenWidth);
+        screenHeight = Math.Max(1, screenHeight);
+        // RequestFullMonitor takes effect on a later native frame. While the
+        // window is still cropped, the requested monitor can extend beyond
+        // both edges. Do not let that temporary crop define the font scale.
+        var right = left + width;
+        var top = bottom + height;
+        if (!fullMonitor)
+        {
+            left = Math.Clamp(left, 0f, screenWidth);
+            bottom = Math.Clamp(bottom, 0f, screenHeight);
+            right = Math.Clamp(right, 0f, screenWidth);
+            top = Math.Clamp(top, 0f, screenHeight);
+        }
+        if (!float.IsFinite(right - left) || !float.IsFinite(top - bottom)
+            || right - left < 1f || top - bottom < 1f)
+        {
+            left = bottom = 0f;
+            right = screenWidth;
+            top = screenHeight;
+        }
+
+        width = right - left;
+        height = top - bottom;
+        // Match the old 1920x1080 geometric mean on larger displays. Avoid
+        // reducing an 18-unit font to 12 px on laptops. Keep at least 800x540
+        // logical units for the title, paging buttons and square close target.
+        var scale = Math.Max(1f, (float)Math.Sqrt(width / 1920f * (height / 1080f)));
+        scale = Math.Min(scale, Math.Min(width / 800f, height / 540f));
+        return new ConversationHistoryFrame(
+            screenWidth, screenHeight, left / screenWidth, bottom / screenHeight,
+            right / screenWidth, top / screenHeight, scale);
+    }
+
+    internal static float PreserveScroll(float position, float oldContentHeight, float oldViewportHeight)
+        => oldContentHeight > oldViewportHeight && float.IsFinite(position)
+            ? Math.Clamp(position, 0f, 1f)
+            : 0f;
+}
+
 internal readonly struct ConversationHistoryViewportLayout
 {
     internal const float MaximumContentWidth = 1120f;

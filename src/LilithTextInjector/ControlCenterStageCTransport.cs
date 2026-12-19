@@ -410,14 +410,21 @@ internal static class ControlCenterStageCWireCodec
     internal static async Task<byte[]> ReadFrameAsync(
         Stream stream,
         CancellationToken cancellationToken)
+        => await ReadFrameOrEofAsync(stream, cancellationToken).ConfigureAwait(false)
+            ?? throw new EndOfStreamException();
+
+    internal static async Task<byte[]?> ReadFrameOrEofAsync(
+        Stream stream,
+        CancellationToken cancellationToken)
     {
         if (stream == null)
             throw new ArgumentNullException(nameof(stream));
         var prefix = new byte[sizeof(int)];
-        await ReadExactlyAsync(
-            stream,
-            prefix,
-            cancellationToken).ConfigureAwait(false);
+        var received = await stream.ReadAsync(prefix.AsMemory(), cancellationToken)
+            .ConfigureAwait(false);
+        if (received == 0) return null;
+        await ReadExactlyAsync(stream, prefix, cancellationToken, received)
+            .ConfigureAwait(false);
         var length = BitConverter.ToInt32(prefix, 0);
         if (length <= 0 || length > MaximumFrameBytes)
             throw new InvalidDataException("Control Center frame rejected.");
@@ -457,9 +464,9 @@ internal static class ControlCenterStageCWireCodec
     private static async Task ReadExactlyAsync(
         Stream stream,
         byte[] buffer,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        int offset = 0)
     {
-        var offset = 0;
         while (offset < buffer.Length)
         {
             var read = await stream.ReadAsync(
@@ -508,10 +515,14 @@ internal static class ControlCenterStageCNamedPipe
                  && server.IsConnected;
              count++)
         {
+            // ReadOnceAsync closes its connection after a complete reply.
+            // Re-arm the sole listener immediately for this normal EOF. An
+            // empty session or truncated header/body remains a wire error.
+            var frame = await ControlCenterStageCWireCodec.ReadFrameOrEofAsync(
+                server, cancellationToken).ConfigureAwait(false);
+            if (frame == null && count > 0) return;
             var request = ControlCenterStageCWireCodec.DecodeRequest(
-                await ControlCenterStageCWireCodec.ReadFrameAsync(
-                    server,
-                    cancellationToken).ConfigureAwait(false));
+                frame ?? throw new EndOfStreamException());
             var response = session.Handle(
                 request,
                 projectionSource(),

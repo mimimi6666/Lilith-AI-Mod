@@ -1,12 +1,23 @@
-# Lilith AI MOD · 1.0.0 Beta.4
+# Lilith AI MOD · Mono source update
 
 [繁體中文](README_繁體中文.md) · [简体中文](README_简体中文.md) · [English](README_EN.md) · [日本語](README_日本語.md)
 
-Chat with Lilith, build shared memories, and play Old Maid or chess together. Beta.4 introduces a standalone Control Center and a revised memory, model and tool architecture. The old LOCAL launcher workflow is no longer used.
+> [!WARNING]
+> **Has your game updated to Mono?** This update contains source code only. There is no new installer. The **Beta.4** downloads and setup instructions apply only to the older **IL2CPP** game. Using that package with Mono can crash the game at startup. Keep your saves, chats, memories and settings. Skip the old cleanup steps.
+>
+> [Build instructions for Mono](BUILDING.md)
+
+Chat with Lilith, build shared memories and play Old Maid or chess at snack time. Manage models, memory and interactions in the standalone Control Center.
 
 This unofficial, noncommercial community-made MOD requires 64-bit Windows and the original Lilith game on Steam.
 
-## Download and install
+## Moving between displays and standing on windows
+
+The game handles dragging between displays and gives each display its own floor. The MOD lets Lilith stand on a window’s top edge, move with the window and keep her momentum when she leaves it.
+
+Enable cross-screen dragging in the game. For stacked displays, keep holding Lilith until she crosses the boundary. To land her on a window, choose an unobstructed top edge with room above it and release her while her feet are still above the edge.
+
+## Archived downloads · 1.0.0 Beta.4 (IL2CPP only)
 
 - [Google Drive: Beta.4](https://drive.google.com/drive/folders/1q8GcsuKSjPZCbKw8HYrMYR1dgThBhfUe?usp=sharing)
 - [Baidu Netdisk: Beta.4](https://pan.baidu.com/s/1xAt9y_MZ1DJMohHZ90bEQw?pwd=6666) — code **6666**
@@ -14,14 +25,7 @@ This unofficial, noncommercial community-made MOD requires 64-bit Windows and th
 
 The main download is approximately **4.99 GB**. The optional **3.70 GB AI voice dependency archive is a separate download**. Minigame art, sound effects and fixed Chinese/Japanese recordings are included in the main package; live AI speech synthesis needs compatible voice dependencies.
 
-1. Exit the game and Control Center, then extract the main download.
-2. Keep `Setup.exe` beside `Main.zip`; do not extract Main.zip.
-3. Run Setup, select the game folder containing `Lilith.exe`, and choose voice support if wanted.
-4. Open Control Center using the **Lilith AI MOD desktop shortcut**, configure a model, then start Lilith through Steam.
-
-**Memories from the old architecture and earlier closed-test builds are incompatible with Beta.4.** For your first migration, follow the [installation guide](docs/INSTALLATION_EN.md) to remove Lilith's specific old program files and data, then install fresh. Do not retain, copy back or import old chats, memories or settings. Do not delete the entire system LOCAL, AppData or BepInEx folder.
-
-Data reuse applies only to future new-architecture updates explicitly marked compatible. “Offline only” concerns installation dependencies: cloud models still need internet access and your own service credentials. Do not use old launcher batch files.
+Memories from early closed tests are incompatible with Beta.4. Do not import them.
 
 ## Standalone Control Center
 
@@ -81,7 +85,7 @@ Models provide conversation and tool assistance. Local code handles game rules, 
 
 ## Source and acknowledgements
 
-See [BUILDING.md](BUILDING.md) for source build information. Players should install the complete release package above, not GitHub's source archive.
+See [BUILDING.md](BUILDING.md) for developer prerequisites. The source ZIP on GitHub cannot be installed directly.
 
 Thanks to [Hermes Agent](https://github.com/NousResearch/hermes-agent), [SmallYuanSY / LilithCursorGuard](https://github.com/SmallYuanSY/LilithCursorGuard) (MIT), [Kenney Casino Audio](https://kenney.nl/assets/casino-audio) (CC0), [Stockfish](https://github.com/official-stockfish/Stockfish) (GPL-3.0), [Gera.Chess](https://github.com/Geras1mleo/Chess), [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS) and other upstream projects. Integration does not imply endorsement. Components, models and assets retain their respective licenses; full notices accompany the release.
 

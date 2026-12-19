@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>ChessLibrary</AssemblyName>
+    <PackageId>Lilith.Mono.ChessLibrary</PackageId>
+    <RootNamespace>Chess</RootNamespace>
+    <Version>1.1.1</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
+    <Authors>Geras1mleo</Authors>
+    <Copyright>Copyright (c) 2024 Geras1mleo</Copyright>
+    <LangVersion>10</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>annotations</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ChessLibrary\**\*.cs" />
+    <EmbeddedResource Include="ChessLibrary\LICENSE.txt" LogicalName="ChessLibrary.LICENSE.txt" />
+    <ProjectReference Include="SmartEnum\SmartEnum.csproj" />
+  </ItemGroup>
+</Project>

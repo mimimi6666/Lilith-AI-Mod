@@ -98,8 +98,10 @@ internal static partial class ChessPresentation
             var at = view.SquareCenter(square, game.PlayerWhite); var width = view.CellWidth(square, game.PlayerWhite);
             var p = ScreenPoint(at);
             var target = targets[square]!;
-            target.gameObject.SetActive(showTargets && legalTargets[square]);
-            Place(target.rectTransform, new Rect(p.x, p.y, width * 0.19f, width * 0.115f), new Vector2(0.5f, 0.5f));
+            var showTarget = showTargets && legalTargets[square];
+            target.gameObject.SetActive(showTarget);
+            if (showTarget)
+                Place(target.rectTransform, new Rect(p.x, p.y, width * 0.19f, width * 0.115f), new Vector2(0.5f, 0.5f));
             var visible = piece != '.' && !(activeAnimation && square == movingTo) && !(dragging && square == selected);
             image.gameObject.SetActive(visible); shadow.gameObject.SetActive(visible);
             if (!visible) continue;

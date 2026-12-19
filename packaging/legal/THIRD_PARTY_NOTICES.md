@@ -11,7 +11,8 @@ This release candidate includes, redistributes, or is capable of interoperating 
   verified complete rebuild of the sealed runtime.
 
 * [Gera.Chess 1.1.1](https://www.nuget.org/packages/Gera.Chess/1.1.1)
-  License: MIT, Copyright (c) 2024 Geras1mleo. Chess rules library, unmodified.
+  License: MIT, Copyright (c) 2024 Geras1mleo. The Mono port adapts the chess rules for .NET Framework 4.7.2.
+  See `src/LilithMonoChess/README.md` and `src/LilithMonoChess/ChessLibrary/LICENSE.txt`.
   Source revision: `a59d2ca4128aba565fe6dc9e8b73eefbb9d8bbd3` in
   https://github.com/Geras1mleo/Chess. The chess payload includes the full MIT notice.
 
@@ -46,6 +47,9 @@ This release candidate includes, redistributes, or is capable of interoperating 
   pointer and makes installation atomic with protection-restoration checks.
   The full upstream notice is in `packaging/legal/LilithCursorGuard-MIT.txt`
   and embedded in the guard assembly.
+
+* [BepInEx 5.4.23.6 for Windows x64](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6)
+  The Mono build uses a developer-provided loader. Its binaries are excluded from this repository.
 
 * [BepInEx 6.0.0-be.780 IL2CPP](https://github.com/BepInEx/BepInEx)
   License: LGPL-2.1-or-later

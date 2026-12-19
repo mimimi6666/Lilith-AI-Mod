@@ -177,6 +177,9 @@ public sealed class Plugin : BasePlugin
     public override void Load()
     {
         PluginLog = Log;
+#if LILITH_MONO
+        DialogueManagerUpdatePatch.RegisterMonoShutdown();
+#endif
         DialogueManagerUpdatePatch.InitializeGameChatTestEndpoint();
         try
         {
@@ -900,6 +903,10 @@ internal static partial class DialogueManagerUpdatePatch
     private static TextMeshProUGUI? _inputPlaceholder;
     private static bool _focusNextFrame;
     private static GameObject? _conversationHistoryWindow;
+    private static RectTransform? _conversationHistoryFrame;
+    private static ConversationHistoryFrame _conversationHistoryBounds;
+    private static Vector2 _conversationHistoryLayoutSize;
+    private static float _conversationHistoryNextLayoutCheck;
     private static TextMeshProUGUI? _conversationHistoryBody;
     private static TMP_Text? _conversationHistoryTitle;
     private static TMP_Text? _conversationHistoryFooter;
@@ -2398,10 +2405,12 @@ internal static partial class DialogueManagerUpdatePatch
     private static int _actionShowcaseWindowCandidateCursor;
     private static GameObject? _actionShowcasePlatformObject;
     private static BoxCollider2D? _actionShowcasePlatformCollider;
+#if !LILITH_MONO
     private static GameObject? _globalMotionGroundObject;
     private static BoxCollider2D? _globalMotionGroundCollider;
     private static float _globalMotionBelowGroundSince = -1f;
     private static float _globalMotionBelowGroundRecoveryCooldownUntil = -1f;
+#endif
     private static bool _nativeScreenPeekRecoveryActive;
     private static bool _nativeScreenPeekEnding;
     private static bool _nativeScreenPeekEndCompleted;
@@ -2912,7 +2921,13 @@ internal static partial class DialogueManagerUpdatePatch
 
     private static void Postfix(DialogueManager __instance)
     {
+#if LILITH_MONO
+        if (Volatile.Read(ref _monoStopping) != 0) return;
+#endif
         UpdateMusicPlayerShortcuts();
+#if LILITH_MONO
+        ObserveFirstMonoFrame();
+#endif
         AgentLanguageRuntime.BeginCycle();
         UpdateOfficialPlayerNameOnMainThread();
         LilithNativeNotesBridge.UpdateOnMainThread();
@@ -8963,8 +8978,24 @@ internal static partial class DialogueManagerUpdatePatch
     private static bool TryConvertDesktopRectToWorld(RectInt desktopBounds, Transform reference, out Bounds worldBounds)
     {
         worldBounds = default;
+        if (reference == null || desktopBounds.width <= 0 || desktopBounds.height <= 0)
+            return false;
+        var z = reference.position.z;
+#if LILITH_MONO
+        // The Mono player crops its transparent window around Lilith. The camera's
+        // screen space therefore moves during a drag even for a stationary HWND.
+        // Match ActiveWindowCollider.Win32ToWorld using absolute desktop pixels.
+        if (!LilithWindow.IsReady || !float.IsFinite(LilithWindow.PixelsPerUnit)
+            || LilithWindow.PixelsPerUnit <= 0f)
+            return false;
+        var bottomLeft = LilithWindow.DesktopToWorld(desktopBounds.xMin, desktopBounds.yMax, z);
+        var topRight = LilithWindow.DesktopToWorld(desktopBounds.xMax, desktopBounds.yMin, z);
+        if (!float.IsFinite(z) || !float.IsFinite(bottomLeft.x) || !float.IsFinite(bottomLeft.y)
+            || !float.IsFinite(topRight.x) || !float.IsFinite(topRight.y))
+            return false;
+#else
         var camera = Camera.main;
-        if (camera == null || desktopBounds.width <= 0 || desktopBounds.height <= 0)
+        if (camera == null)
             return false;
         var virtualBounds = PlatformService.Current.GetVirtualScreenBounds();
         if (virtualBounds.width <= 0 || virtualBounds.height <= 0)
@@ -8977,8 +9008,9 @@ internal static partial class DialogueManagerUpdatePatch
         var depth = camera.WorldToScreenPoint(reference.position).z;
         var bottomLeft = camera.ScreenToWorldPoint(new Vector3(leftPixels, bottomPixels, depth));
         var topRight = camera.ScreenToWorldPoint(new Vector3(rightPixels, topPixels, depth));
-        var min = new Vector3(Math.Min(bottomLeft.x, topRight.x), Math.Min(bottomLeft.y, topRight.y), reference.position.z);
-        var max = new Vector3(Math.Max(bottomLeft.x, topRight.x), Math.Max(bottomLeft.y, topRight.y), reference.position.z);
+#endif
+        var min = new Vector3(Math.Min(bottomLeft.x, topRight.x), Math.Min(bottomLeft.y, topRight.y), z);
+        var max = new Vector3(Math.Max(bottomLeft.x, topRight.x), Math.Max(bottomLeft.y, topRight.y), z);
         worldBounds = new Bounds((min + max) * 0.5f, new Vector3(max.x - min.x, max.y - min.y, 0f));
         return worldBounds.size.x > 0.01f && worldBounds.size.y > 0.01f;
     }
@@ -9025,7 +9057,7 @@ internal static partial class DialogueManagerUpdatePatch
         }
     }
 
-    private static List<ActionShowcaseDesktopWindow> EnumerateActionShowcaseDesktopWindows()
+    private static List<ActionShowcaseDesktopWindow> EnumerateActionShowcaseDesktopWindows(RectInt allowedBounds)
     {
         var result = new List<ActionShowcaseDesktopWindow>();
         if (!OperatingSystem.IsWindows())
@@ -9033,9 +9065,6 @@ internal static partial class DialogueManagerUpdatePatch
 
         var appWindow = PlatformService.Current.GetAppWindowHandle();
         var shellWindow = WindowsNativeAPI.GetShellWindow();
-        var allowedBounds = PlatformService.Current.GetVirtualScreenBounds();
-        if (allowedBounds.width <= 0 || allowedBounds.height <= 0)
-            return result;
         ActionShowcaseEnumWindowsProc callback = (window, _) =>
         {
             try
@@ -9087,13 +9116,71 @@ internal static partial class DialogueManagerUpdatePatch
         return result;
     }
 
+#if LILITH_MONO
+    // The desktop can have holes. Only join adjacent spans where the actual
+    // window top and at least 40 pixels below it are on an enabled display.
+    internal static bool TryClipMotionWindowTop(RectInt bounds, RectInt baseMonitor,
+        IReadOnlyList<RectInt>? monitors, out RectInt clipped)
+    {
+        clipped = default;
+        if (bounds.width < 80 || bounds.height < 40)
+            return false;
+        var useBase = monitors == null || monitors.Count == 0;
+        var count = useBase ? 1 : monitors!.Count;
+        var cursor = bounds.xMin;
+        var start = cursor;
+        var bottom = bounds.yMax;
+        // Sweep left to right without allocating or relying on monitor order.
+        while (cursor < bounds.xMax)
+        {
+            var nextStart = bounds.xMax;
+            var end = cursor;
+            var endBottom = bounds.yMax;
+            for (var i = 0; i < count; i++)
+            {
+                var display = useBase ? baseMonitor : monitors![i];
+                if (display.width <= 0 || display.xMax <= cursor
+                    || display.yMin > bounds.yMin || display.yMax - bounds.yMin < 40)
+                    continue;
+                if (display.xMin > cursor)
+                    nextStart = Math.Min(nextStart, display.xMin);
+                else if (display.xMax > end)
+                {
+                    end = display.xMax;
+                    endBottom = display.yMax;
+                }
+            }
+            if (end == cursor)
+            {
+                start = cursor = nextStart;
+                bottom = bounds.yMax;
+                continue;
+            }
+            cursor = Math.Min(end, bounds.xMax);
+            bottom = Math.Min(bottom, endBottom);
+            if (cursor - start >= 80 && cursor - start > clipped.width)
+                clipped = new RectInt(start, bounds.yMin, cursor - start, bottom - bounds.yMin);
+        }
+        return clipped.width >= 80;
+    }
+#endif
+
     private static List<ActionShowcaseDesktopWindow> EnumerateActionShowcasePlatformWindows()
     {
-        var windows = EnumerateActionShowcaseDesktopWindows();
         var result = new List<ActionShowcaseDesktopWindow>();
+#if LILITH_MONO
+        // GetVirtualScreenBounds returns only the saved app monitor in this
+        // player. Use the same enabled desktop as the native drag controller.
+        if (!LilithWindow.IsReady)
+            return result;
+        var allowedBounds = LilithWindow.MovementBounds;
+        var monitors = LilithWindow.CrossScreenEnabled ? LilithWindow.Monitors : null;
+#else
         var allowedBounds = PlatformService.Current.GetVirtualScreenBounds();
+#endif
         if (allowedBounds.width <= 0 || allowedBounds.height <= 0)
             return result;
+        var windows = EnumerateActionShowcaseDesktopWindows(allowedBounds);
         for (var i = 0; i < windows.Count; i++)
         {
             var source = windows[i];
@@ -9135,15 +9222,20 @@ internal static partial class DialogueManagerUpdatePatch
                 visibleSegments = remaining;
             }
 
-            if (visibleSegments.Count == 0)
-                continue;
-            var best = visibleSegments
-                .OrderByDescending(segment => segment.Right - segment.Left)
-                .First();
-            result.Add(new ActionShowcaseDesktopWindow(
-                source.Handle,
-                new RectInt(best.Left, topY, best.Right - best.Left, bottom - topY),
-                source.Title));
+            var best = default(RectInt);
+            foreach (var segment in visibleSegments)
+            {
+                var candidate = new RectInt(segment.Left, topY, segment.Right - segment.Left, bottom - topY);
+#if LILITH_MONO
+                if (!TryClipMotionWindowTop(candidate, LilithWindow.BaseMonitor, monitors, out var clipped))
+                    continue;
+                candidate = clipped;
+#endif
+                if (candidate.width > best.width)
+                    best = candidate;
+            }
+            if (best.width > 0)
+                result.Add(new ActionShowcaseDesktopWindow(source.Handle, best, source.Title));
         }
         return result;
     }
@@ -9405,7 +9497,9 @@ internal static partial class DialogueManagerUpdatePatch
             return;
         _actionShowcasePlatformRefreshAt = Time.unscaledTime + GetActionShowcasePlatformRefreshInterval();
         RefreshActionShowcaseNativeWindowCollisionIsolation(state);
+#if !LILITH_MONO
         MaintainGlobalMotionGround(state);
+#endif
         if (_actionShowcaseOverlayBehindWindow)
             return;
         RefreshActionShowcaseAllWindowPlatforms(state);
@@ -9414,8 +9508,13 @@ internal static partial class DialogueManagerUpdatePatch
             && ActionShowcaseWindowPlatforms.Count > 0)
         {
             _globalMotionPhysicsInventoryLogged = true;
+#if LILITH_MONO
+            const string ground = "native segmented ground and drag";
+#else
+            var ground = $"modVirtualGround={_globalMotionGroundCollider != null && _globalMotionGroundCollider.enabled}";
+#endif
             Plugin.PluginLog.LogInfo(
-                $"Global Motion Authority surface registry ready: modWindowSurfaces={ActionShowcaseWindowPlatforms.Count}, modVirtualGround={_globalMotionGroundCollider != null && _globalMotionGroundCollider.enabled}, ignoredNativeWindowColliders={ActionShowcaseIgnoredNativeWindowColliders.Count}, refreshHz={1f / GetActionShowcasePlatformRefreshInterval():F0}. Native ceiling and outer side bounds remain physical.");
+                $"Global Motion Authority surface registry ready: modWindowSurfaces={ActionShowcaseWindowPlatforms.Count}, {ground}, ignoredNativeWindowColliders={ActionShowcaseIgnoredNativeWindowColliders.Count}, refreshHz={1f / GetActionShowcasePlatformRefreshInterval():F0}. Native ceiling and outer side bounds remain physical.");
         }
         if (_actionShowcaseHasWindowPlatform && !RefreshActionShowcaseWindowPlatform())
             Plugin.PluginLog.LogDebug("Exploration target window is temporarily unavailable; retaining the last stable platform bounds.");
@@ -9440,6 +9539,21 @@ internal static partial class DialogueManagerUpdatePatch
     private static float GetActionShowcaseSupportRecoveryDuration() =>
         Math.Clamp(GetActionShowcasePlatformRefreshInterval() * 3f, 0.06f, 0.12f);
 
+    // Evaluate the same floor as the native below-ground check. Stacked
+    // monitors share X coordinates, so the centre height is essential.
+    internal static float GetMotionGroundTop(ActiveWindowCollider nativeGround, Bounds characterBounds)
+    {
+#if LILITH_MONO
+        var center = characterBounds.center;
+        return nativeGround.GetGroundTopWorldY(center.x, center.y);
+#else
+        return nativeGround.GetGroundTopWorldY();
+#endif
+    }
+
+#if !LILITH_MONO
+    // Legacy player only. A second solid floor in Mono would block passage
+    // through the elevated segments that SetDraggedBody temporarily ignores.
     private static void MaintainGlobalMotionGround(LilithStateManager state)
     {
         if (!IsGlobalMotionPhysicsActive)
@@ -9535,6 +9649,7 @@ internal static partial class DialogueManagerUpdatePatch
         _globalMotionBelowGroundSince = -1f;
         _globalMotionBelowGroundRecoveryCooldownUntil = -1f;
     }
+#endif
 
     private static bool BeginNativeScreenPeekLifecycle(
         global::CharacterController character,
@@ -9674,7 +9789,7 @@ internal static partial class DialogueManagerUpdatePatch
             var nativeGround = UnityEngine.Object.FindObjectOfType<ActiveWindowCollider>();
             var grounded = nativeGround != null
                 && TryGetActionShowcaseCharacterBounds(state, out var bounds)
-                && Math.Abs(bounds.min.y - nativeGround.GetGroundTopWorldY())
+                && Math.Abs(bounds.min.y - GetMotionGroundTop(nativeGround, bounds))
                     <= Math.Max(0.12f, state.CharacterHeightWorld * 0.04f);
             state.IsGround = grounded;
             character.IsGround = grounded;
@@ -9707,6 +9822,7 @@ internal static partial class DialogueManagerUpdatePatch
         _nativeScreenPeekVisuallyEndedAt = -1f;
     }
 
+#if !LILITH_MONO
     private static void RecoverGlobalMotionCharacterBelowGround(
         LilithStateManager state,
         float visibleLeft,
@@ -9809,6 +9925,7 @@ internal static partial class DialogueManagerUpdatePatch
             _globalMotionBelowGroundSince = -1f;
         }
     }
+#endif
 
     private static void UpdateActionShowcaseDedicatedPlatform(
         IntPtr handle,
@@ -10269,7 +10386,7 @@ internal static partial class DialogueManagerUpdatePatch
             Physics2D.SyncTransforms();
             var floorTolerance = Math.Clamp(characterBounds.size.y * 0.08f, 0.08f, 0.16f);
             var touchesFloor = Math.Abs(
-                characterBounds.min.y - windowColliders.GetGroundTopWorldY()) <= floorTolerance;
+                characterBounds.min.y - GetMotionGroundTop(windowColliders, characterBounds)) <= floorTolerance;
             if (!touchesFloor)
                 return false;
 
@@ -10304,7 +10421,7 @@ internal static partial class DialogueManagerUpdatePatch
         Physics2D.SyncTransforms();
         var floorTolerance = Math.Clamp(characterBounds.size.y * 0.08f, 0.08f, 0.16f);
         var touchesFloor = Math.Abs(
-            characterBounds.min.y - windowColliders.GetGroundTopWorldY()) <= floorTolerance;
+            characterBounds.min.y - GetMotionGroundTop(windowColliders, characterBounds)) <= floorTolerance;
         if (!touchesFloor || TryFindActionShowcasePlatformUnderCharacter(state, out _))
             return false;
 
@@ -11519,7 +11636,9 @@ internal static partial class DialogueManagerUpdatePatch
         }
         RestoreActionShowcaseNativeWindowCollisions();
         ActionShowcaseWindowPlatforms.Clear();
+#if !LILITH_MONO
         DestroyGlobalMotionGround();
+#endif
         _actionShowcasePlatformObject = null;
         _actionShowcasePlatformCollider = null;
         _actionShowcasePlatformRefreshAt = -1f;
@@ -11821,6 +11940,27 @@ internal static partial class DialogueManagerUpdatePatch
             _actionShowcaseCoherentRandomNextAt = Time.unscaledTime + 0.75f;
     }
 
+#if LILITH_MONO
+    // The virtual desktop's bounding box can contain large gaps. A partial
+    // overlap is visible, but only on displays enabled by the native setting.
+    internal static bool IsOnMotionMonitor(RectInt characterPixels, RectInt baseMonitor,
+        IReadOnlyList<RectInt>? monitors)
+    {
+        bool Intersects(RectInt monitor) =>
+            monitor.width > 0 && monitor.height > 0 &&
+            characterPixels.xMax > monitor.xMin && characterPixels.xMin < monitor.xMax &&
+            characterPixels.yMax > monitor.yMin && characterPixels.yMin < monitor.yMax;
+
+        if (characterPixels.width <= 0 || characterPixels.height <= 0)
+            return false;
+        if (monitors == null || monitors.Count == 0)
+            return Intersects(baseMonitor);
+        for (var i = 0; i < monitors.Count; i++)
+            if (Intersects(monitors[i])) return true;
+        return false;
+    }
+#endif
+
     internal static bool IsCharacterStillInsideVisibleSafetyArea(out Bounds characterBounds)
     {
         characterBounds = default;
@@ -11837,12 +11977,30 @@ internal static partial class DialogueManagerUpdatePatch
             }
             var horizontalMargin = Math.Max(0.08f, characterBounds.size.x * 0.15f);
             var verticalMargin = Math.Max(0.12f, characterBounds.size.y * 0.25f);
+#if LILITH_MONO
+            if (LilithWindow.IsReady)
+            {
+                // Let the native drag finish, including the transition between
+                // displays. Never snap a dragged character to the main monitor.
+                if (state.IsDrag) return true;
+                var padded = new Bounds(characterBounds.center,
+                    characterBounds.size + new Vector3(horizontalMargin * 2f, verticalMargin * 2f, 0f));
+                if (!IsOnMotionMonitor(LilithWindow.WorldBoundsToDesktopRect(padded),
+                    LilithWindow.BaseMonitor, LilithWindow.CrossScreenEnabled ? LilithWindow.Monitors : null))
+                    return false;
+
+                // A repeated native below-ground rescue can reach this same
+                // watchdog with just the head visible. Do not suppress it.
+                var localFloor = GetMotionGroundTop(windowColliders, characterBounds);
+                return !float.IsFinite(localFloor) || characterBounds.center.y >= localFloor - 0.1f;
+            }
+#endif
             var intersectsVisibleWidth = characterBounds.max.x
                     >= windowColliders.GetVisibleLeftWorldX() - horizontalMargin
                 && characterBounds.min.x
                     <= windowColliders.GetVisibleRightWorldX() + horizontalMargin;
             var intersectsVisibleHeight = characterBounds.max.y
-                    >= windowColliders.GetGroundTopWorldY() - verticalMargin
+                    >= GetMotionGroundTop(windowColliders, characterBounds) - verticalMargin
                 && characterBounds.min.y
                     <= windowColliders.GetScreenTopWorldY() + verticalMargin;
             return intersectsVisibleWidth && intersectsVisibleHeight;
@@ -16054,6 +16212,12 @@ internal static partial class DialogueManagerUpdatePatch
 
         if (!isOpen)
             return false;
+        if (Time.unscaledTime >= _conversationHistoryNextLayoutCheck
+            || Screen.width != _conversationHistoryBounds.ScreenWidth
+            || Screen.height != _conversationHistoryBounds.ScreenHeight)
+        {
+            ApplyConversationHistoryViewportLayout();
+        }
         RefreshConversationHistoryWindowIfNeeded();
         if (Input.GetKeyDown(KeyCode.Escape))
         {
@@ -16107,6 +16271,7 @@ internal static partial class DialogueManagerUpdatePatch
         _conversationHistoryTransientRetryCount = 0;
         _conversationHistoryRetryAt = -1f;
         _conversationHistoryWindow!.SetActive(true);
+        MiniGameMonitorScope.Acquire(_conversationHistoryWindow);
         var canvasGroup = _conversationHistoryWindow.GetComponent<CanvasGroup>();
         if (canvasGroup != null)
         {
@@ -16115,6 +16280,7 @@ internal static partial class DialogueManagerUpdatePatch
             canvasGroup.blocksRaycasts = true;
         }
         _conversationHistoryWindow.transform.SetAsLastSibling();
+        _conversationHistoryBounds = default;
         ApplyConversationHistoryViewportLayout();
         UpdateConversationHistoryWindowLocalization();
         LoadConversationHistoryPage();
@@ -16127,7 +16293,10 @@ internal static partial class DialogueManagerUpdatePatch
         CancelConversationHistoryLoad();
         RestoreConversationHistoryWindowRegion();
         if (_conversationHistoryWindow != null)
+        {
+            MiniGameMonitorScope.Release(_conversationHistoryWindow);
             _conversationHistoryWindow.SetActive(false);
+        }
         if (_conversationHistoryBody != null)
             _conversationHistoryBody.text = string.Empty;
         _conversationHistoryPage = null;
@@ -16820,27 +16989,48 @@ internal static partial class DialogueManagerUpdatePatch
         => text.Replace("<", "＜", StringComparison.Ordinal)
             .Replace(">", "＞", StringComparison.Ordinal);
 
-    private static void ResizeConversationHistoryContent()
+    private static void ResizeConversationHistoryContent(float position = 0f)
     {
         if (_conversationHistoryBody == null || _conversationHistoryScroll == null)
             return;
         var rect = _conversationHistoryBody.rectTransform;
-        var width = Math.Max(240f, _conversationHistoryScroll.viewport.rect.width - 12f);
-        var viewportHeight = Math.Max(120f, _conversationHistoryScroll.viewport.rect.height);
-        var preferred = _conversationHistoryBody.GetPreferredValues(_conversationHistoryBody.text, width, 0f);
-        rect.sizeDelta = new Vector2(0f, Math.Max(viewportHeight, preferred.y + 18f));
+        // TMP's preferredHeight uses the actual stretched rect, both horizontal
+        // margins and the same word wrapping as the rendered page.
+        var viewportHeight = Math.Max(1f, _conversationHistoryScroll.viewport.rect.height);
+        var preferredHeight = (float)Math.Ceiling(_conversationHistoryBody.preferredHeight);
+        rect.sizeDelta = new Vector2(0f, Math.Max(viewportHeight, preferredHeight));
         rect.anchoredPosition = Vector2.zero;
         Canvas.ForceUpdateCanvases();
         _conversationHistoryScroll.StopMovement();
-        _conversationHistoryScroll.verticalNormalizedPosition = 0f;
+        _conversationHistoryScroll.verticalNormalizedPosition = position;
     }
 
     private static void ApplyConversationHistoryViewportLayout()
     {
-        if (_conversationHistoryWindow == null)
+        var rootRect = _conversationHistoryFrame;
+        if (_conversationHistoryWindow == null || rootRect == null)
             return;
+        // Work area can change while Screen.width/height stay constant (moving
+        // the game to a different monitor, moving or resizing the taskbar).
+        _conversationHistoryNextLayoutCheck = Time.unscaledTime + 0.25f;
+        var fullMonitor = MiniGameMonitorScope.TryWorkArea(out var work);
+        if (!fullMonitor)
+            work = OldMaidWorkArea.Read();
+        var bounds = ConversationHistoryFrame.Resolve(
+            Screen.width, Screen.height, work.x, work.y, work.width, work.height, fullMonitor);
+        var changed = _conversationHistoryBounds != bounds;
+        if (!changed && _conversationHistoryLayoutSize == rootRect.rect.size)
+            return;
+
+        var old = _conversationHistoryScroll;
+        var initial = _conversationHistoryBounds.ScreenWidth == 0;
+        var position = initial || old == null ? 0f : ConversationHistoryFrame.PreserveScroll(
+            old.verticalNormalizedPosition, old.content.rect.height, old.viewport.rect.height);
+        _conversationHistoryWindow.GetComponent<Canvas>().scaleFactor = bounds.Scale;
+        rootRect.anchorMin = new Vector2(bounds.Left, bounds.Bottom);
+        rootRect.anchorMax = new Vector2(bounds.Right, bounds.Top);
+        rootRect.offsetMin = rootRect.offsetMax = Vector2.zero;
         Canvas.ForceUpdateCanvases();
-        var rootRect = _conversationHistoryWindow.GetComponent<RectTransform>();
         var layout = ConversationHistoryViewportLayout.Resolve(rootRect.rect.width);
         SetConversationHistoryHorizontalAnchors(
             _conversationHistoryTitle?.rectTransform,
@@ -16863,7 +17053,11 @@ internal static partial class DialogueManagerUpdatePatch
             _conversationHistoryFooter?.rectTransform,
             layout.FooterLeft,
             layout.FooterRight);
-        ResizeConversationHistoryContent();
+        ResizeConversationHistoryContent(position);
+        _conversationHistoryLayoutSize = rootRect.rect.size;
+        _conversationHistoryBounds = bounds;
+        if (!initial && changed)
+            ExcludeTaskbarFromConversationHistoryWindowRegion();
     }
 
     private static void ApplyConversationHistoryCloseButtonLayout(
@@ -16968,7 +17162,6 @@ internal static partial class DialogueManagerUpdatePatch
                 "LilithConversationHistoryWindow",
                 Il2CppType.Of<RectTransform>(),
                 Il2CppType.Of<Canvas>(),
-                Il2CppType.Of<CanvasScaler>(),
                 Il2CppType.Of<GraphicRaycaster>(),
                 Il2CppType.Of<CanvasRenderer>(),
                 Il2CppType.Of<Image>(),
@@ -16983,12 +17176,12 @@ internal static partial class DialogueManagerUpdatePatch
             overlayCanvas.overrideSorting = true;
             overlayCanvas.sortingOrder = 32000;
             overlayCanvas.pixelPerfect = false;
-            var overlayScaler = _conversationHistoryWindow.GetComponent<CanvasScaler>();
-            overlayScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            overlayScaler.referenceResolution = new Vector2(1920f, 1080f);
-            overlayScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-            overlayScaler.matchWidthOrHeight = 0.5f;
-            var rootRect = _conversationHistoryWindow.GetComponent<RectTransform>();
+            // The root Canvas owns its screen rectangle. Only stretch a child,
+            // then fit it to the active work area once the window expands.
+            var frame = new GameObject("HistoryWorkArea", Il2CppType.Of<RectTransform>());
+            frame.transform.SetParent(_conversationHistoryWindow.transform, false);
+            var rootRect = frame.GetComponent<RectTransform>();
+            _conversationHistoryFrame = rootRect;
             rootRect.anchorMin = Vector2.zero;
             rootRect.anchorMax = Vector2.one;
             rootRect.pivot = new Vector2(0.5f, 0.5f);
@@ -17009,18 +17202,21 @@ internal static partial class DialogueManagerUpdatePatch
 
             _conversationHistoryTitle = CreateConversationHistoryViewportText(
                 sourceText,
-                _conversationHistoryWindow.transform,
+                rootRect,
                 "Title",
                 new Vector2(0.035f, 0.89f),
                 new Vector2(0.79f, 0.975f),
                 26f,
                 TextAlignmentOptions.MidlineLeft);
+            _conversationHistoryTitle.enableAutoSizing = true;
+            _conversationHistoryTitle.fontSizeMin = 16f;
+            _conversationHistoryTitle.fontSizeMax = 26f;
 
             var scrollObject = new GameObject(
                 "HistoryScroll",
                 Il2CppType.Of<RectTransform>(),
                 Il2CppType.Of<ScrollRect>());
-            scrollObject.transform.SetParent(_conversationHistoryWindow.transform, false);
+            scrollObject.transform.SetParent(rootRect, false);
             var scrollRectTransform = scrollObject.GetComponent<RectTransform>();
             scrollRectTransform.anchorMin = new Vector2(0.035f, 0.14f);
             scrollRectTransform.anchorMax = new Vector2(0.965f, 0.875f);
@@ -17073,29 +17269,32 @@ internal static partial class DialogueManagerUpdatePatch
 
             _conversationHistoryNewerButton = CreateConversationHistoryButton(
                 sourceText,
-                _conversationHistoryWindow.transform,
+                rootRect,
                 "Newer",
                 new Vector2(0.035f, 0.035f),
                 new Vector2(0.22f, 0.115f),
                 ApiKeyText("較新", "较新", "新しい方", "Newer"));
             _conversationHistoryOlderButton = CreateConversationHistoryButton(
                 sourceText,
-                _conversationHistoryWindow.transform,
+                rootRect,
                 "Older",
                 new Vector2(0.78f, 0.035f),
                 new Vector2(0.965f, 0.115f),
                 ApiKeyText("較舊", "较旧", "古い方", "Older"));
             _conversationHistoryCloseButton = CreateConversationHistoryCloseButton(
                 sourceText,
-                _conversationHistoryWindow.transform);
+                rootRect);
             _conversationHistoryFooter = CreateConversationHistoryViewportText(
                 sourceText,
-                _conversationHistoryWindow.transform,
+                rootRect,
                 "Footer",
                 new Vector2(0.24f, 0.035f),
                 new Vector2(0.76f, 0.115f),
                 14f,
                 TextAlignmentOptions.Center);
+            _conversationHistoryFooter.enableAutoSizing = true;
+            _conversationHistoryFooter.fontSizeMin = 12f;
+            _conversationHistoryFooter.fontSizeMax = 14f;
             var canvasGroup = _conversationHistoryWindow.GetComponent<CanvasGroup>();
             canvasGroup.alpha = 1f;
             canvasGroup.interactable = true;
@@ -17110,6 +17309,7 @@ internal static partial class DialogueManagerUpdatePatch
             if (_conversationHistoryWindow != null)
                 UnityEngine.Object.Destroy(_conversationHistoryWindow);
             _conversationHistoryWindow = null;
+            _conversationHistoryFrame = null;
             _conversationHistoryBody = null;
             _conversationHistoryTitle = null;
             _conversationHistoryFooter = null;
@@ -17254,7 +17454,7 @@ internal static partial class DialogueManagerUpdatePatch
             image.sprite = sprite;
             image.type = Image.Type.Sliced;
         }
-        var label = CreateConversationHistoryText(
+        var label = CreateConversationHistoryViewportText(
             textTemplate,
             button.transform,
             "Label",
@@ -17262,6 +17462,8 @@ internal static partial class DialogueManagerUpdatePatch
             Vector2.one,
             16f,
             TextAlignmentOptions.Center);
+        label.enableAutoSizing = false;
+        label.enableWordWrapping = false;
         label.text = labelText;
         return rect;
     }

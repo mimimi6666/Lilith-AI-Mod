@@ -1,10 +1,24 @@
-# Lilith AI MOD Beta.4 — Installation and updates
+# Lilith AI MOD · Game compatibility and installation
 
 [繁體中文](INSTALLATION.md) · [日本語](INSTALLATION_JA.md)
 
-**The old architecture and previous closed-test memories are incompatible with Beta.4. A clean installation is required. Remove the old Lilith-specific data using the migration steps below; do not retain or import old chats, memories or settings into Beta.4.** New users can install directly.
+> [!WARNING]
+> **Has your game updated to Mono?** This update contains source code only. There is no new installer. The **Beta.4** downloads and setup instructions apply only to the older **IL2CPP** game. Using that package with Mono can crash the game at startup. Keep your saves, chats, memories and settings. Skip the old cleanup steps.
+>
+> [Build instructions for Mono](../BUILDING.md)
 
-## Downloads
+## Moving between displays and standing on windows
+
+The game handles dragging between displays and gives each display its own floor. The MOD lets Lilith stand on a window’s top edge, move with the window and keep her momentum when she leaves it.
+
+Enable cross-screen dragging in the game. For stacked displays, keep holding Lilith until she crosses the boundary. To land her on a window, choose an unobstructed top edge with room above it and release her while her feet are still above the edge.
+
+<details>
+<summary>Show archived downloads and setup for 1.0.0 Beta.4 (older IL2CPP game only)</summary>
+
+**These instructions apply only to the older IL2CPP game.** Only players moving from an early closed test to Beta.4 need the legacy cleanup steps. They erase chats and memories. Check your version first.
+
+## Archived downloads · 1.0.0 Beta.4 (IL2CPP only)
 
 - [Google Drive: Beta.4](https://drive.google.com/drive/folders/1q8GcsuKSjPZCbKw8HYrMYR1dgThBhfUe?usp=sharing)
 - [Baidu Netdisk: Beta.4](https://pan.baidu.com/s/1xAt9y_MZ1DJMohHZ90bEQw?pwd=6666) — extraction code: `6666`
@@ -60,7 +74,7 @@ If recreating the shortcut, use the full quoted path followed by **`--provider-l
 
 Replace `<game folder>` with your actual installation directory. The official shortcut and setup's launch button already include this argument; double-clicking the executable alone is not equivalent.
 
-## Required clean installation from old architecture / closed tests
+## Cleanup only for migration from an early closed test to IL2CPP Beta.4
 
 Previous builds were closed tests. Their old memories, chats and settings must not be retained or imported into Beta.4. Setup normally preserves player data, so uninstalling the program alone is not enough for this migration.
 
@@ -88,3 +102,5 @@ Setup does not retain a rollback copy of the old program. If replacement is inte
 - **Files busy or interrupted update:** exit both applications, then rerun setup.
 
 To uninstall, use Windows **Settings → Apps → Lilith AI MOD**. Ordinary uninstall removes program components but retains data and shared components; it does not restore an older MOD. **Migrating from the old architecture to Beta.4 additionally requires the data cleanup above.**
+
+</details>

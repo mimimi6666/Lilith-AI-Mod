@@ -1,0 +1,42 @@
+// This game's native loader branches to its own FLAC decoder before it asks
+// for a URL. Only change that branch inside the native music-load iterator.
+// Calls outside the prepared ticket's MoveNext, including recovery children,
+// continue to use the original decoder. Keep native directory discovery intact.
+internal static partial class FlacMusicPlayerPatches
+{
+    private static void InstallPreparedBranch(Harmony harmony)
+    {
+        if (AccessTools.Field(typeof(MusicLibrary), "SupportedExtensions")?.GetValue(null) is not string[] extensions
+            || !Array.Exists(extensions, e => string.Equals(e, ".flac", StringComparison.OrdinalIgnoreCase)))
+            throw new InvalidOperationException("Missing native FLAC discovery.");
+
+        var routine = AccessTools.Method(typeof(AudioManager), "LoadAndPlayBGMRoutine")
+            ?? throw new MissingMethodException("AudioManager.LoadAndPlayBGMRoutine");
+        if (Attribute.GetCustomAttribute(routine, typeof(System.Runtime.CompilerServices.IteratorStateMachineAttribute))
+                is not System.Runtime.CompilerServices.IteratorStateMachineAttribute iterator
+            || iterator.StateMachineType.DeclaringType != typeof(AudioManager)
+            || !typeof(IEnumerator).IsAssignableFrom(iterator.StateMachineType))
+            throw new MissingMethodException("AudioManager.LoadAndPlayBGMRoutine iterator");
+        var step = AccessTools.Method(iterator.StateMachineType, "MoveNext");
+        if (step == null || step.ReturnType != typeof(bool) || step.DeclaringType != iterator.StateMachineType)
+            throw new MissingMethodException("AudioManager.LoadAndPlayBGMRoutine.MoveNext");
+        harmony.Patch(step, transpiler: new HarmonyMethod(typeof(FlacMusicPlayerPatches), nameof(RoutePreparedFlac)));
+    }
+
+    private static System.Collections.Generic.IEnumerable<CodeInstruction> RoutePreparedFlac(
+        System.Collections.Generic.IEnumerable<CodeInstruction> instructions)
+    {
+        var items = new System.Collections.Generic.List<CodeInstruction>(instructions);
+        var native = AccessTools.Method(typeof(FlacDecoder), nameof(FlacDecoder.IsFlacFile), new[] { typeof(string) })
+            ?? throw new MissingMethodException("FlacDecoder.IsFlacFile");
+        var branch = items.FindAll(i => i.opcode == System.Reflection.Emit.OpCodes.Call && native.Equals(i.operand));
+        if (branch.Count != 1) throw new InvalidOperationException("Unexpected native FLAC loader branch.");
+        // Preserve all branch labels and exception boundaries on this instruction.
+        branch[0].operand = AccessTools.Method(typeof(FlacMusicPlayerPatches), nameof(UseNativeFlac))
+            ?? throw new MissingMethodException(nameof(UseNativeFlac));
+        return items;
+    }
+
+    private static bool UseNativeFlac(string path) =>
+        !IsPreparedRequest(path) && FlacDecoder.IsFlacFile(path);
+}

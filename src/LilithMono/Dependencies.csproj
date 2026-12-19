@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Resolves only the non-game libraries. Compile against Unity Mono's own BCL. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <DebugType>none</DebugType>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Text.Json" Version="8.0.6" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <ProjectReference Include="..\LilithMonoChess\LilithMonoChess.csproj" />
+  </ItemGroup>
+</Project>
