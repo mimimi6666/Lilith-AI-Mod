@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "lilith-stt-sanitization/v2",
+  "sourceVersion": "v1-win-x64-cp311-hermes-0.20.1",
+  "sourceEntries": 2299,
+  "sourceFiles": 2076,
+  "sourceClosureSha256": "8CE2D9101EE8288068DFE6DF1E633AED11C8CD0E3004FA80329C18B8FEADC70F",
+  "version": "v3-win-x64-cp311-hermes-0.20.1",
+  "entries": 2289,
+  "files": 2066,
+  "closureSha256": "130ECF3B2818829AF22774696231CF868308581184EE50B8100D1E52F9F89656",
+  "removed": {
+    "site-packages/bin/ct2-fairseq-converter.exe": {
+      "length": 46080,
+      "sha256": "bae44e86f706024ea2a937bb004b04f51736393f8579c33b76560cc7b91aee2c"
+    },
+    "site-packages/bin/ct2-marian-converter.exe": {
+      "length": 46080,
+      "sha256": "a2009060740e1e867b8b44dcf7434691bb411421a9440a05da0c21009269ad55"
+    },
+    "site-packages/bin/ct2-openai-gpt2-converter.exe": {
+      "length": 46080,
+      "sha256": "a2b69e291fff915e16ed5486230464f45e33c9dfdfc80f9ea65b2718e8061ced"
+    },
+    "site-packages/bin/ct2-opennmt-py-converter.exe": {
+      "length": 46080,
+      "sha256": "e12392571f936c68f6f363b28d91c5821ea6244b5c00da9030656e619b737227"
+    },
+    "site-packages/bin/ct2-opennmt-tf-converter.exe": {
+      "length": 46080,
+      "sha256": "f36348ebdf8db65c7bee42460090b395af63e47f57509237aa575316a4166bcb"
+    },
+    "site-packages/bin/ct2-opus-mt-converter.exe": {
+      "length": 46080,
+      "sha256": "95102f1ff1a596b7df960acee7beacddfec528da140de811a7531a51c6ccb1bf"
+    },
+    "site-packages/bin/ct2-transformers-converter.exe": {
+      "length": 46080,
+      "sha256": "0f6aa8e197f6d70f6cba786a22e3f2ba724ee6aeb9cbe48b492ce234768c782b"
+    },
+    "site-packages/bin/f2py.exe": {
+      "length": 46080,
+      "sha256": "a8848e6038a084e939d9dca9048b1f586c6f6c65d7f91d4ce43590cab9ee33e4"
+    },
+    "site-packages/bin/hf.exe": {
+      "length": 46080,
+      "sha256": "82626429368f143e17603dfa31071f54095aff3084cb6e74221ca924b0060db8"
+    },
+    "site-packages/bin/huggingface-cli.exe": {
+      "length": 46080,
+      "sha256": "3b914c5c738f1bf62b2665c2853c1b1ae90351c2821f00ada8a4c4cfe084e67f"
+    },
+    "site-packages/bin/numpy-config.exe": {
+      "length": 46080,
+      "sha256": "2fcdc42b09a93a2cedb98aad877c3020231772317101ec4100a30d6f4df865a7"
+    },
+    "site-packages/bin/onnxruntime_test.exe": {
+      "length": 46080,
+      "sha256": "a6b1fa5fe43416b5304cad515fa45c6274162fb490849a4cbae3a9328becd6ff"
+    },
+    "site-packages/bin/pyav.exe": {
+      "length": 46080,
+      "sha256": "3c8160e2ed1f9e3135ff037cbd2991da7959540d6eade20533c31f1332a32b10"
+    },
+    "site-packages/bin/tiny-agents.exe": {
+      "length": 46080,
+      "sha256": "9de70420659ed02587b4ac8d20805b72b77d578a0507ed844e431113463c8d74"
+    }
+  },
+  "previousVersion": "v2-win-x64-cp311-hermes-0.20.1",
+  "previousEntries": 2284,
+  "previousFiles": 2062,
+  "previousClosureSha256": "2F7DB87D3BDC268977410A2B87EC1F2FB444DAB4A927C7BDA1288402C58BE244",
+  "additions": {
+    "site-packages/ctranslate2/msvcp140.dll": {
+      "source": "msvcp140.dll",
+      "length": 557728,
+      "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
+    },
+    "site-packages/onnxruntime/capi/msvcp140.dll": {
+      "source": "msvcp140.dll",
+      "length": 557728,
+      "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
+    },
+    "site-packages/onnxruntime/capi/msvcp140_1.dll": {
+      "source": "msvcp140_1.dll",
+      "length": 35952,
+      "sha256": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d"
+    },
+    "licenses/Microsoft-Visual-C-Runtime-LICENSE.txt": {
+      "source": "LICENSE.txt",
+      "length": 6624,
+      "sha256": "2dd434a15fb5f9d28c33211a5af471eb719acba5db65e5103e0db95e7869a2fb"
+    }
+  },
+  "appLocalRuntime": {
+    "version": "14.44.35211.0",
+    "source": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+    "sourceSha256": "cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b"
+  }
+}

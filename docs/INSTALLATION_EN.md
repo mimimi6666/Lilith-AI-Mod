@@ -2,10 +2,34 @@
 
 [繁體中文](INSTALLATION.md) · [日本語](INSTALLATION_JA.md)
 
-> [!WARNING]
-> **Has your game updated to Mono?** This update contains source code only. There is no new installer. The **Beta.4** downloads and setup instructions apply only to the older **IL2CPP** game. Using that package with Mono can crash the game at startup. Keep your saves, chats, memories and settings. Skip the old cleanup steps.
+> [!IMPORTANT]
+> **Keep Beta.4 installed when upgrading to Beta.5.** Use the Beta.5 installer with file version `1.0.0.10`. It preserves your chats, memories and settings. Skip all cleanup instructions for early closed tests. Running the old Beta.4 installer on Mono can crash the game at startup.
 >
-> [Build instructions for Mono](../BUILDING.md)
+> [Beta.5 filenames and SHA-256 checksums](BETA5.md) · [Build instructions for Mono](../BUILDING.md)
+
+## Which Beta.5 files do I need?
+
+Start with `Lilith-AI-Mod-1.0.0-Beta.5.zip` (about 4.79 GB). GitHub’s **Code → Download ZIP** contains source files and cannot install the MOD.
+
+| Your current setup | What to do about AI voice |
+| --- | --- |
+| Standard Beta.4 voice files are installed, complete and unmodified | **No voice download needed.** Setup verifies your existing files and converts them to the smaller v2 environment. |
+| Compatible v2 voice files are already installed | Setup reuses them. Leave the dependency package field blank. |
+| First voice installation, missing or modified files, or a failed voice check | For offline setup, use `LilithDependencies-voice-cu128-prebuilt-20261219.zip` (about 3.57 GB). You can also choose an online source. |
+| You only want chat and the prerecorded minigame lines | Leave **Chinese & Japanese voice** unchecked. The main package includes Old Maid and chess recordings. |
+
+Setup converts files from the installed game folder. Keeping only the Beta.4 voice ZIP is insufficient. **Offline only** applies to installing dependencies. Cloud chat still requires an internet connection.
+
+## Install or upgrade on Windows x64
+
+1. Update the game to the supported Mono version in Steam. Exit Lilith and Control Center, including its system tray instance. Leave room for temporary files while setup checks the new environment.
+2. Extract only the outer Beta.5 ZIP. Keep `Lilith-AI-Mod-1.0.0-Beta.5-Main.zip` compressed beside `Lilith-AI-Mod-1.0.0-Beta.5-Setup.exe`. To check the installer version, right-click the EXE and open **Properties → Details → File version**.
+3. Run the EXE. Under **Game folder**, confirm the existing Steam folder containing `Lilith.exe`. Let setup handle the loader change.
+4. **For an in-place voice upgrade**, keep **Chinese & Japanese voice** checked, set **Dependency source** to **Offline only** and leave **Offline dependency package** blank. Use **Remove selection** if a ZIP is already selected.
+5. If you need the v2 ZIP instead, keep it compressed beside the EXE or one folder above it and select it in setup. Alternatively, choose an online source under **Dependency source**.
+6. Select **Start installation**. After setup finishes, open Control Center from the desktop shortcut and start the game through Steam.
+
+If setup reports a loader conflict or an unsupported game version, keep the diagnostic message and check the selected game folder and Steam files. Avoid deleting player data or copying old loader DLLs into the game. If replacement is interrupted, close both applications and rerun setup. Setup does not save a rollback copy of the old program.
 
 ## Moving between displays and standing on windows
 

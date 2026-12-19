@@ -1,15 +1,23 @@
-# Lilith AI MOD · Mono source update
+# Lilith AI MOD · 1.0.0 Beta.5 for Mono
 
 [繁體中文](README_繁體中文.md) · [简体中文](README_简体中文.md) · [English](README_EN.md) · [日本語](README_日本語.md)
 
-> [!WARNING]
-> **Has your game updated to Mono?** This update contains source code only. There is no new installer. The **Beta.4** downloads and setup instructions apply only to the older **IL2CPP** game. Using that package with Mono can crash the game at startup. Keep your saves, chats, memories and settings. Skip the old cleanup steps.
+> [!IMPORTANT]
+> **Upgrading from Beta.4? Keep it installed.** The Beta.5 installer (file version `1.0.0.10`) updates the MOD in place and preserves your chats, memories and settings. If your standard Beta.4 voice installation is complete and unmodified, **you only need the Beta.5 main package**. Setup converts the installed files locally, saving a 3.57 GB download.
 >
-> [Build instructions for Mono](BUILDING.md)
+> [Installation and upgrade guide](docs/INSTALLATION_EN.md) · [Beta.5 filenames and checksums](docs/BETA5.md) · [Build instructions](BUILDING.md)
 
 Chat with Lilith, build shared memories and play Old Maid or chess at snack time. Manage models, memory and interactions in the standalone Control Center.
 
 This unofficial, noncommercial community-made MOD requires 64-bit Windows and the original Lilith game on Steam.
+
+## Upgrade from Beta.4
+
+1. Update the game to Mono in Steam. Exit the game and Control Center, including its system tray icon. Skip the old cleanup instructions.
+2. Extract only the outer Beta.5 ZIP. Keep `Lilith-AI-Mod-1.0.0-Beta.5-Main.zip` compressed beside the installer. Run the Beta.5 installer and select your existing game folder.
+3. Keep **Chinese & Japanese voice** checked, select **Offline only**, leave **Offline dependency package** blank and select **Start installation**.
+
+Installing AI voice for the first time, or unable to verify the old files? Use the separate v2 voice ZIP for offline setup or choose an online source. The old Beta.4 ZIP alone cannot substitute for an installed voice environment. Minigame recordings are included in the main package.
 
 ## Moving between displays and standing on windows
 
@@ -17,7 +25,10 @@ The game handles dragging between displays and gives each display its own floor.
 
 Enable cross-screen dragging in the game. For stacked displays, keep holding Lilith until she crosses the boundary. To land her on a window, choose an unobstructed top edge with room above it and release her while her feet are still above the edge.
 
-## Archived downloads · 1.0.0 Beta.4 (IL2CPP only)
+<details>
+<summary>Archived downloads · 1.0.0 Beta.4 (IL2CPP only)</summary>
+
+**Do not run the Beta.4 installer on Mono.** The old loader can crash the game at startup.
 
 - [Google Drive: Beta.4](https://drive.google.com/drive/folders/1q8GcsuKSjPZCbKw8HYrMYR1dgThBhfUe?usp=sharing)
 - [Baidu Netdisk: Beta.4](https://pan.baidu.com/s/1xAt9y_MZ1DJMohHZ90bEQw?pwd=6666) — code **6666**
@@ -26,6 +37,8 @@ Enable cross-screen dragging in the game. For stacked displays, keep holding Lil
 The main download is approximately **4.99 GB**. The optional **3.70 GB AI voice dependency archive is a separate download**. Minigame art, sound effects and fixed Chinese/Japanese recordings are included in the main package; live AI speech synthesis needs compatible voice dependencies.
 
 Memories from early closed tests are incompatible with Beta.4. Do not import them.
+
+</details>
 
 ## Standalone Control Center
 

@@ -1,0 +1,110 @@
+{
+  "Ardalis.SmartEnum-MIT.txt": {
+    "bytes": 1068,
+    "sha256": "8e0a1dd30992f00b9759f9367da0925664770bd32e00fa76b52e17529af8c12e"
+  },
+  "BepInEx-LICENSE.txt": {
+    "bytes": 1062,
+    "sha256": "e6e534ef6f4347b6449407ee046a3d09cb0174c6f688c996ad0bed94b74b3933"
+  },
+  "BepInEx.Harmony-LICENSE.txt": {
+    "bytes": 1057,
+    "sha256": "feb87a2e0c305de3464cc44077da5393c52d8ca6362d37427157d04ec6f4510d"
+  },
+  "CuaDriver-MIT.txt": {
+    "bytes": 1069,
+    "sha256": "c0779290c1d4783169aa3dbfb55feb505e563ef8a004bbf55298ceffcfbda8d9"
+  },
+  "DotNet-8.0.0-ThirdPartyNotices.txt": {
+    "bytes": 68911,
+    "sha256": "19c19dcac9f3ee6302cfbc6745bb8e79f08efc4c933eb8dc5509bf14b88347ec"
+  },
+  "DotNet-MIT.txt": {
+    "bytes": 1139,
+    "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+  },
+  "Gera.Chess-MIT.txt": {
+    "bytes": 1067,
+    "sha256": "89a16d8fceb2087eef78ff79128609430ae0a506eabaf8de442af51aa59f7dea"
+  },
+  "GPT-SoVITS-MIT.txt": {
+    "bytes": 1086,
+    "sha256": "eed809f99380a02c5ce389f8984c8af3570554e12ef38d072361471943c7ce22"
+  },
+  "Harmony-LICENSE.txt": {
+    "bytes": 1072,
+    "sha256": "27e65b8adeedd73c2f76088346efa3756a00e4e88cca5ace0c196ce1733ef570"
+  },
+  "HarmonyX-LICENSE.txt": {
+    "bytes": 1063,
+    "sha256": "7e54ab4766ef78637a05fb3454663a66de6bb960dbd4c7088890ed76b0844f36"
+  },
+  "Hermes-Agent-MIT.txt": {
+    "bytes": 1091,
+    "sha256": "e29dfaf6905a8d396a58ea4bd84ad27057756bbd9599b5bec0971ae34d2a2118"
+  },
+  "LilithCursorGuard-MIT.txt": {
+    "bytes": 1066,
+    "sha256": "f72ca36a9842302f26386227a94596f83b53fea435021d1fcaf4f69d050831d3"
+  },
+  "Mono-Cecil-LICENSE.txt": {
+    "bytes": 1098,
+    "sha256": "13d58ecbed676511c0c4c4009bff107025e50007ff5e7901dc562700ec62509e"
+  },
+  "Mono-Cecil-Pdb-MsPL.txt": {
+    "bytes": 2619,
+    "sha256": "45a856bba37956fc1ed10dbde4be0c2c9fc1000cbd431599270e361e8c3dbb7b"
+  },
+  "Mono-LICENSE.txt": {
+    "bytes": 73470,
+    "sha256": "844242559dbdb96cb9cbe103b06c2bc8a349f19ad0b89d5c3cf830a8914333f6"
+  },
+  "Mono-mcs-class-LICENSE.txt": {
+    "bytes": 67,
+    "sha256": "fc488f3ec9f36856bea8cce5cdde1449176341ef93a3962b691970f8981799f4"
+  },
+  "Mono-Microsoft-Patent-Promise.txt": {
+    "bytes": 2446,
+    "sha256": "3dde21aa3a4f9a8276812604fbb150b721a234e80515ab8598b29d2d16408d17"
+  },
+  "Mono-Third-Party-Notices.txt": {
+    "bytes": 27624,
+    "sha256": "c7d55cc5b52216824123cba4b7e0fc79add1679f285b017c2ab8999f374fbb46"
+  },
+  "MonoMod-LICENSE.txt": {
+    "bytes": 1080,
+    "sha256": "0b64833222e3c6a426ad29362d26334619fe02eaf2b89ea9c37805521896c920"
+  },
+  "NAudio-MIT.txt": {
+    "bytes": 1059,
+    "sha256": "303e01786b271eb464b3f43d18a375f2f17d37bc708a37c2fdf45b289fb5bfaa"
+  },
+  "System.Text.Json-8.0.6-ThirdPartyNotices.txt": {
+    "bytes": 68910,
+    "sha256": "b60b2912da28eaa6518593c9e2efb5334ee062d3c42e80d8fdfa806b3dc52977"
+  },
+  "THIRD-PARTY-NOTICES.txt": {
+    "bytes": 5898,
+    "sha256": "9ae62b5840ca61ac43bd2b6e05d15f60113557f87000ea9bd5ea40556b760172"
+  },
+  "UnityDoorstop-4.6.0-source.zip": {
+    "bytes": 111849,
+    "sha256": "95a3d62f5cb2fc792f1dfc61e6b09f78e685e0966401e6f9e6fa58540249e0ea"
+  },
+  "UnityDoorstop-LICENSE.txt": {
+    "bytes": 26526,
+    "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331"
+  },
+  "Unsafe-6.0.0-ThirdPartyNotices.txt": {
+    "bytes": 46990,
+    "sha256": "a6344bfb229bc08d1071cec400eea216e307439f961c5943ec1b56d2245acb95"
+  },
+  "uv-Apache-2.0.txt": {
+    "bytes": 11357,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "uv-MIT.txt": {
+    "bytes": 1077,
+    "sha256": "860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c"
+  }
+}

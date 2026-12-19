@@ -1,6 +1,6 @@
 # Building this public source snapshot
 
-The **2026-12-20 Mono source update** targets the Windows x64 Steam game, build `27493526` (Unity `2021.3.45f2c1`). The old Beta.4 installer targets IL2CPP and can crash the Mono game. This repository provides source code. A complete Mono installer is still a separate deliverable.
+**Beta.5 for Mono** targets the Windows x64 Steam game, build `27493526` (Unity `2021.3.45f2c1`). The repository includes the source for installer **1.0.0.10**. Players with a standard Beta.4 installation can [upgrade in place](docs/INSTALLATION_EN.md) using the [Beta.5 main package](docs/BETA5.md). Running the old IL2CPP installer on Mono can crash the game.
 
 ## Choose a build
 
@@ -9,6 +9,7 @@ The **2026-12-20 Mono source update** targets the Windows x64 Steam game, build 
 | Build the Mono game plugins and preloader | Follow the [Mono build guide](src/LilithMono/README.md). Use a clean BepInEx 5.4.23.6 x64 extraction and the matching local game and Unity references. |
 | Check window and floor geometry without the game | Run the [PowerShell regression checks](tests/LilithMonoChecks/README.md). |
 | Build the desktop applications without game references | Run `pwsh -NoProfile -File ./scripts/build-public.ps1 -SkipGamePlugins`. |
+| Build or test the Beta.5 installer | See [Installer builds and offline voice upgrades](#installer-builds-and-offline-voice-upgrades). |
 | Work on the previous IL2CPP player | Use the legacy build instructions below with compatible IL2CPP references. |
 
 The game handles cross-monitor dragging and each display's floor. The MOD adds one-way window tops, movement with the window and momentum on release. With cross-screen dragging enabled, the MOD clips visible window tops to the actual monitors, including staggered layouts. With it off, the MOD uses the base monitor.
@@ -69,13 +70,21 @@ $mono = Read-Host 'Full path to Unity MonoBleedingEdge/bin/mono-bdwgc.exe'
 
 The [geometry checks](tests/LilithMonoChecks/README.md) exercise the plugin's coordinate and clipping logic. A separate in-game check is needed for dragging, actual window collisions and release momentum. The Mono build checks game assembly identities and bindings. If the game changes, inspect the differences before updating those checks.
 
+## Installer builds and offline voice upgrades
+
+On Windows x64, build the WPF preview with `dotnet build packaging/setup/LilithSetup.csproj -c Release`. The preview cannot install anything. The [setup guide](packaging/setup/README.md) covers the test projects, rendering the UI, building the full executable and packaging the two downloads.
+
+For a release build, supply the [verified main package and descriptor](packaging/full/README.md) and the matching v2 dependency ZIP. The setup build embeds the v2 inventory and four small replacement files. The full dependency ZIP stays separate. The public project was rebuilt with the approved inputs and produced the same [installer SHA-256](docs/BETA5.md) as the tested build.
+
+[VoiceDependencyUpgrade.cs](packaging/setup/VoiceDependencyUpgrade.cs) reads a compatible installed Beta.4 environment when voice is enabled and the dependency ZIP field is blank. Setup checks file sizes and hashes against the v2 inventory and stages a fresh environment before replacing any installed files. The original interpreter is not run during conversion. A subsequent update can reuse the installed v2 environment.
+
 ## Hermes source and release limitations
 
 The Hermes lock records the upstream commit, the exact order and SHA-256 of all patches, and expected patched-file identities. A developer may obtain that upstream revision separately and inspect or apply the patches in listed order. The upstream MIT license is included as `packaging/legal/licenses/Hermes-MIT.txt`.
 
 Only the original developer-machine `sourcePath` and `venvPath` fields were removed from the public copy of `HermesUpstream.lock.json`. Patch bytes and their hashes were not changed. Fictional Windows paths in upstream patch test cases are test fixtures, not the author's paths or player files.
 
-This snapshot **does not yet provide a verified one-command rebuild of the complete Beta.4 installer or sealed runtime**. The internal portable-component builder still targets an older schema (105), whereas this release's source lock is schema 164. That old builder is not included or presented as the current release procedure. Rebuilding the sealed runtime requires reconstructing and checking the pinned Python dependencies, generated manifests and component authority; compiling a C# project alone does not perform this work. Original native/game binaries, packaged tools, model weights, generated voice recordings, and game art are separate distribution inputs, not embedded in this source snapshot.
+Rebuilding the complete distribution from a source download alone requires additional inputs. The internal portable-component builder still targets an older schema (105), whereas this release's source lock is schema 164. That old builder is omitted. Rebuilding the sealed runtime requires reconstructing and checking the pinned Python dependencies, generated manifests and component authority. Original game binaries, packaged tools, model weights, generated voice recordings and game art remain external.
 
 The checked-in runtime authority manifest matches the reviewed distribution components. A differently rebuilt Hermes component cannot simply replace those components without the corresponding authority generation and verification. Do not weaken the runtime checks to make an unrelated build start.
 

@@ -1,0 +1,293 @@
+{
+  "schemaVersion": "lilith-mono-overlay/v1",
+  "chessManifest": {
+    "length": 2487,
+    "sha256": "e9c34d3f8f706240e15209c783824882801ff6cea3daab7d9d5f7a86e5590570"
+  },
+  "files": {
+    ".doorstop_version": {
+      "length": 5,
+      "sha256": "aab86e1db7618ee7d82b374862d73b7494e0267fa201410012a775de66f5eaba"
+    },
+    "BepInEx/core/0Harmony.dll": {
+      "length": 204800,
+      "sha256": "1a21cc03424fc82c3dd1346905d16494536b9595ae4162228d99fb7c285c1031"
+    },
+    "BepInEx/core/0Harmony.xml": {
+      "length": 267107,
+      "sha256": "d1f02fc3ada3a13da307de421225bfe56ebe24064370980979391c4be021672f"
+    },
+    "BepInEx/core/0Harmony20.dll": {
+      "length": 112640,
+      "sha256": "ee65b412b40ead89b1f27f8165e914af6783f5db49d2ef7ca0e6de4aca8f283f"
+    },
+    "BepInEx/core/BepInEx.dll": {
+      "length": 129024,
+      "sha256": "780f175821781c14fdc349bf214603b7bab594ac556aecb1f6679b80248133f0"
+    },
+    "BepInEx/core/BepInEx.Harmony.dll": {
+      "length": 6656,
+      "sha256": "b937e529616bb27a0fa05162a710fea79c82da126e15fec34811040c0416c4fe"
+    },
+    "BepInEx/core/BepInEx.Harmony.xml": {
+      "length": 4056,
+      "sha256": "a04fedf08f7c81f5d01aba6f2840a7ffce50b79bbd24587d8dbe69ab73971d29"
+    },
+    "BepInEx/core/BepInEx.Preloader.dll": {
+      "length": 46592,
+      "sha256": "80abc22c8d77622f1af422686749f572a8ee6606b922b8346fe110c0f628817c"
+    },
+    "BepInEx/core/BepInEx.Preloader.xml": {
+      "length": 10230,
+      "sha256": "750278b44f796f71935ffe4cfe0fda30f943d46ea7057d1d392b1035e6363b53"
+    },
+    "BepInEx/core/BepInEx.xml": {
+      "length": 89835,
+      "sha256": "7ba2266061b9f8a9f146218a312bfdd0d7f2b53a99a7e66c957215c6b66ca0d7"
+    },
+    "BepInEx/core/HarmonyXInterop.dll": {
+      "length": 23552,
+      "sha256": "eafc025f3acf7ecd9fdc18c2309885f3feb452415d75a4f0fa058d993049b688"
+    },
+    "BepInEx/core/Mono.Cecil.dll": {
+      "length": 339456,
+      "sha256": "7ae470288fff4a402899c254d0a76cefef55877f5c54f96e83c797cc5bb6e2f6"
+    },
+    "BepInEx/core/Mono.Cecil.Mdb.dll": {
+      "length": 43008,
+      "sha256": "5896d1898f616701fff18f3b2c71e6b844d2390ef9f41e1c5fccce8cb27c698e"
+    },
+    "BepInEx/core/Mono.Cecil.Pdb.dll": {
+      "length": 86528,
+      "sha256": "174db44a067f58561510af746f3caeb032037762c57a31c8d9ee32db25174984"
+    },
+    "BepInEx/core/Mono.Cecil.Rocks.dll": {
+      "length": 27648,
+      "sha256": "54ac539fb5ddc8b44c0e9acd0fcb7324f89d1a072edf8ebc1b06dd691e3d3927"
+    },
+    "BepInEx/core/MonoMod.RuntimeDetour.dll": {
+      "length": 105984,
+      "sha256": "40e49bb314391cd7bddc2644f8553eeba92c194b940836b103df16955c464e0c"
+    },
+    "BepInEx/core/MonoMod.RuntimeDetour.xml": {
+      "length": 9414,
+      "sha256": "54887808960d156550b37d602d08847607aa9e908d039f2765fb0b5e79394aa4"
+    },
+    "BepInEx/core/MonoMod.Utils.dll": {
+      "length": 187904,
+      "sha256": "9d1495f147ac93c4f81f84538c1a326e8f8a6aefc78d6289d798f3ce1162c5e9"
+    },
+    "BepInEx/core/MonoMod.Utils.xml": {
+      "length": 78973,
+      "sha256": "0577b362023a3432d6e8d7934c5eddc3e08fdbb19e191af083e341562c5ede38"
+    },
+    "BepInEx/corlib/Facades/Microsoft.Win32.Registry.dll": {
+      "length": 5120,
+      "sha256": "fed0cb1fa8edd2678c90b98408af0e1bb4ffae8c9e421a4ccc730f19823de0f8"
+    },
+    "BepInEx/corlib/Facades/netstandard.dll": {
+      "length": 90112,
+      "sha256": "6ae62e082dc494a2433984177f60ca4db5fae69b1f360a8b33754172b310b8c5"
+    },
+    "BepInEx/corlib/Facades/System.Buffers.dll": {
+      "length": 4608,
+      "sha256": "762f8fdbe975e05b76be5fe996c53ce7c75e4a2830f2f50b02a5948ef6ba0aeb"
+    },
+    "BepInEx/corlib/Facades/System.Memory.dll": {
+      "length": 4608,
+      "sha256": "c4f030a2cba7da7cdcf493257c24560e203d355904aee490d645a935842f834a"
+    },
+    "BepInEx/corlib/Facades/System.Threading.Tasks.Extensions.dll": {
+      "length": 5120,
+      "sha256": "96150abdca5df4446b376560e069d59b3550212deda8cbdd316272f6b834f597"
+    },
+    "BepInEx/corlib/Facades/System.ValueTuple.dll": {
+      "length": 4608,
+      "sha256": "f341fdcd30bfe1615b8cdcb0da0fb8c60dfae0b7aaf9238fe1cd5b721df16eb1"
+    },
+    "BepInEx/corlib/I18N.CJK.dll": {
+      "length": 679936,
+      "sha256": "6714e78553332a8e16ad076b6106e06b7500f4de9c61b7f9be82f46bfe220807"
+    },
+    "BepInEx/corlib/I18N.dll": {
+      "length": 39424,
+      "sha256": "3c91c73068607ae039b07522b77f0c06ef270eb05756ade3ccce6bd71d8da889"
+    },
+    "BepInEx/corlib/I18N.MidEast.dll": {
+      "length": 32256,
+      "sha256": "b1ca42ab8cc01512b9b5123a1d04b857719a0739676112719ef5fdc6eb0c9dbe"
+    },
+    "BepInEx/corlib/I18N.Other.dll": {
+      "length": 36352,
+      "sha256": "4f25a15416567b2ca825006360bf202f77710dff661be034148e744769ea3087"
+    },
+    "BepInEx/corlib/I18N.Rare.dll": {
+      "length": 193024,
+      "sha256": "fa43e1087c55ba28e8890552590a2c78e29f31677b352e1b37dc6ac39fe9e1c3"
+    },
+    "BepInEx/corlib/I18N.West.dll": {
+      "length": 72704,
+      "sha256": "5ba0dcd6923c44a76b1a89572d60cb0388662975a37317790485444dba088cd4"
+    },
+    "BepInEx/corlib/Microsoft.CSharp.dll": {
+      "length": 301568,
+      "sha256": "5cef8caab73608fd715014faacf5b64d0ebf627d4f488e60150355d67813b531"
+    },
+    "BepInEx/corlib/Mono.Btls.Interface.dll": {
+      "length": 22528,
+      "sha256": "defc07d5c9b71612f7627912567946882b003b182b818dc404d20ba69c5653f1"
+    },
+    "BepInEx/corlib/Mono.Security.dll": {
+      "length": 241152,
+      "sha256": "095361bdec0d4cedeb86e32584f51e02ae9f74f0bcf105fe34347c12ee09544e"
+    },
+    "BepInEx/corlib/System.Buffers.dll": {
+      "length": 4608,
+      "sha256": "762f8fdbe975e05b76be5fe996c53ce7c75e4a2830f2f50b02a5948ef6ba0aeb"
+    },
+    "BepInEx/corlib/System.ComponentModel.Composition.dll": {
+      "length": 257024,
+      "sha256": "84b56a5e6893447f11823e8d35951aa28c4b6fea9eff73460174b4b063562033"
+    },
+    "BepInEx/corlib/System.Configuration.dll": {
+      "length": 124928,
+      "sha256": "15ccff56f202331aeb5e28e24138ef5496b6072db48582ed5c08ce1d519f5d65"
+    },
+    "BepInEx/corlib/System.Core.dll": {
+      "length": 1113088,
+      "sha256": "d7acdd810b2be97861665b5ebd8d8fcc9c38b613ae0ebf9a2ca961305be97b49"
+    },
+    "BepInEx/corlib/System.Data.DataSetExtensions.dll": {
+      "length": 29696,
+      "sha256": "8c47bf3e74d016131d0ae8eefe2b7668e46bb4f672cb6239cc6f2f4368b74a36"
+    },
+    "BepInEx/corlib/System.Data.dll": {
+      "length": 2125312,
+      "sha256": "5b3eadb7e34f34648516b3df01aa05c0bc9a4b55f51367ce355e70e13cdf1ccd"
+    },
+    "BepInEx/corlib/System.dll": {
+      "length": 2641920,
+      "sha256": "335da294b98bc7a2b7b1bef3ad47c2023c366660e800f1fbd23e52f525a59464"
+    },
+    "BepInEx/corlib/System.Drawing.dll": {
+      "length": 489984,
+      "sha256": "9a20d5903cf2fbfb1673568d50fa0205150b9268addbe57e8284baa06f5137d6"
+    },
+    "BepInEx/corlib/System.EnterpriseServices.dll": {
+      "length": 44544,
+      "sha256": "b0e80a549ec87249dc2e637b862a81661d09e57680bbb73793da1ff74d3e4134"
+    },
+    "BepInEx/corlib/System.IO.Compression.dll": {
+      "length": 114688,
+      "sha256": "86dff7ecfbec819d4ebc128b15525b8d0d818350b8a0a510abd3d7e7468475da"
+    },
+    "BepInEx/corlib/System.IO.Compression.FileSystem.dll": {
+      "length": 18432,
+      "sha256": "76eeb7a027a1060e57323e4efd28a9c8597837f6f2ff6b78c7c7d78ddf076a28"
+    },
+    "BepInEx/corlib/System.Memory.dll": {
+      "length": 4608,
+      "sha256": "c4f030a2cba7da7cdcf493257c24560e203d355904aee490d645a935842f834a"
+    },
+    "BepInEx/corlib/System.Net.Http.dll": {
+      "length": 122880,
+      "sha256": "fbc291e820be4628ca2ccf67d2d93809cac12135726639be39d11ff39796274d"
+    },
+    "BepInEx/corlib/System.Numerics.dll": {
+      "length": 119296,
+      "sha256": "b890a4ca4551337fd57c917dc7ab5e08556155ed0f1ae3f86d82ead4e9990a88"
+    },
+    "BepInEx/corlib/System.Numerics.Vectors.dll": {
+      "length": 12288,
+      "sha256": "f75f0f00dfb4d6f4c8b9e7d9c3b414d0c61db8f39a88d336c693c8b51ec3d38d"
+    },
+    "BepInEx/corlib/System.Runtime.Serialization.dll": {
+      "length": 934400,
+      "sha256": "5ae1e07f3da222777bd1442666bdbc8188550680a5cbe1e2e66b59e7749d91f0"
+    },
+    "BepInEx/corlib/System.Security.dll": {
+      "length": 320000,
+      "sha256": "d2aee18d6ceebe5d65f38d6cb0e05edde11cdef2dcfe2eeda3150311e9bc2dde"
+    },
+    "BepInEx/corlib/System.ServiceModel.Internals.dll": {
+      "length": 215040,
+      "sha256": "22c0ccf71190679f48aaf0898d80b5081a3bebd446cd18a10c6a517031c24d48"
+    },
+    "BepInEx/corlib/System.Threading.Tasks.Extensions.dll": {
+      "length": 5120,
+      "sha256": "96150abdca5df4446b376560e069d59b3550212deda8cbdd316272f6b834f597"
+    },
+    "BepInEx/corlib/System.Transactions.dll": {
+      "length": 35328,
+      "sha256": "76ab09be75f53ccf0a11511e7ad9a651ae1ce9d613b9b76d2430fd9a00e0dbc9"
+    },
+    "BepInEx/corlib/System.Xml.dll": {
+      "length": 3160064,
+      "sha256": "4337d9c85f5821c50354fb38aa8932aaa189a795235f3bf5903665fe734cd8a8"
+    },
+    "BepInEx/corlib/System.Xml.Linq.dll": {
+      "length": 136704,
+      "sha256": "366267298e4279c54a7ee29c39e4255989920ee3b09effddf972c836ef41372b"
+    },
+    "BepInEx/patchers/LilithBindings.dll": {
+      "length": 20480,
+      "sha256": "37b30ce7c447779bfa895f3d05fd934a0ae3e57ad76da1afbb730c5c3be88355"
+    },
+    "BepInEx/plugins/Ardalis.SmartEnum.dll": {
+      "length": 13824,
+      "sha256": "787b27891c722b9177512a3970ac3f190d78e474d9588c48f493525e1c878fb5"
+    },
+    "BepInEx/plugins/ChessLibrary.dll": {
+      "length": 71680,
+      "sha256": "397f3470abd0cc3a023925508aefe7f08864ce92e8a50165e1728b5e6c35b11a"
+    },
+    "BepInEx/plugins/LilithCursorGuard/LilithCursorGuard-MIT.txt": {
+      "length": 1066,
+      "sha256": "f72ca36a9842302f26386227a94596f83b53fea435021d1fcaf4f69d050831d3"
+    },
+    "BepInEx/plugins/LilithCursorGuard/LilithCursorGuard.dll": {
+      "length": 14848,
+      "sha256": "29a854b4bfcaa6e7ce9fda28f8782640ef15bd430f83b812a588e27d3a38884a"
+    },
+    "BepInEx/plugins/LilithTextInjector.dll": {
+      "length": 5633536,
+      "sha256": "ddaec92e8aa165b7f5a12a97e7686be1a26b610ca46ca4b0621d922908f45726"
+    },
+    "BepInEx/plugins/Microsoft.Bcl.AsyncInterfaces.dll": {
+      "length": 26904,
+      "sha256": "80678203bd0203a6594f4e330b22543c0de5059382bb1c9334b7868b8f31b1bc"
+    },
+    "BepInEx/plugins/NAudio.Core.dll": {
+      "length": 187904,
+      "sha256": "fcf493fc47a2f478a65303886b975fbdbf714cbb1f2d79f7fce97e4bb16b01a8"
+    },
+    "BepInEx/plugins/NAudio.Wasapi.dll": {
+      "length": 179200,
+      "sha256": "618ef0e49d64e7a66dfe64bbf6ae81705b9d9683d8a9f321e5c3024d666bdf82"
+    },
+    "BepInEx/plugins/NAudio.WinMM.dll": {
+      "length": 57344,
+      "sha256": "749a01ebbb5edd8b1a03c5263b04de6acadecf52e4cc84d7412bc6e93f180958"
+    },
+    "BepInEx/plugins/System.Runtime.CompilerServices.Unsafe.dll": {
+      "length": 18024,
+      "sha256": "37768488e8ef45729bc7d9a2677633c6450042975bb96516e186da6cb9cd0dcf"
+    },
+    "BepInEx/plugins/System.Text.Encodings.Web.dll": {
+      "length": 79024,
+      "sha256": "e9c4f5eed186cb129c527c4b8d67d163ea2f2396e9d8b96e30b5e7c12203ce84"
+    },
+    "BepInEx/plugins/System.Text.Json.dll": {
+      "length": 644904,
+      "sha256": "0cf5a9763c98f09e94dfcdaa4437e9508eabe2e50b408ba421d5faf734c5556a"
+    },
+    "doorstop_config.ini": {
+      "length": 1498,
+      "sha256": "7ab11900be5979e262ba46e81d33fb2882a9f5be5f1e3dbdacbc845fe80fa45b"
+    },
+    "winhttp.dll": {
+      "length": 26624,
+      "sha256": "0f39399eba05dea9419781187ae2a6b0555afcdf1859f1319b6213be7729013b"
+    }
+  }
+}

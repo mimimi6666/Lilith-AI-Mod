@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\packaging\setup\SetupPackage.cs" Link="SetupPackage.cs" />
+    <Compile Include="..\..\packaging\setup\VoicePreparation.cs" Link="VoicePreparation.cs" />
+    <Compile Include="..\..\packaging\setup\VoiceDependencyUpgrade.cs" Link="VoiceDependencyUpgrade.cs" />
+    <Compile Include="..\..\packaging\setup\LegacyVoiceArchive.cs" Link="LegacyVoiceArchive.cs" />
+    <Compile Include="..\..\packaging\setup\InstallTransaction.cs" Link="InstallTransaction.cs" />
+    <Compile Include="..\..\packaging\setup\LegacyInstallation.cs" Link="LegacyInstallation.cs" />
+    <Compile Include="..\..\packaging\setup\SetupPreflight.cs" Link="SetupPreflight.cs" />
+    <Compile Include="..\..\packaging\setup\UnityBootstrap.cs" Link="UnityBootstrap.cs" />
+    <EmbeddedResource Include="..\..\packaging\full\unity-base-libraries.lock.json" LogicalName="LilithSetup.UnityBootstrap.json" />
+  </ItemGroup>
+</Project>

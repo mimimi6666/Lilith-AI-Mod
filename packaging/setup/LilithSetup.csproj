@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>1.0.0-Beta.5</Version>
+    <DefineConstants>$(DefineConstants);LILITH_MONO_SETUP</DefineConstants>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.10</FileVersion>
+    <LilithReleaseName>Lilith-AI-Mod-$(Version)</LilithReleaseName>
+    <Product>$(LilithReleaseName)</Product>
+    <AssemblyName>$(LilithReleaseName)-SetupPreview</AssemblyName>
+    <AssemblyName Condition="'$(SetupReleaseDescriptor)' != ''">$(LilithReleaseName)-Setup</AssemblyName>
+    <RootNamespace>LilithSetup</RootNamespace>
+    <ApplicationIcon>..\..\src\LilithControlCenter\Assets\lilith-control-center-icon.ico</ApplicationIcon>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Compile Include="..\..\src\LilithRuntimeContracts\LilithGameBridgeTrustManifest.cs" Link="LilithGameBridgeTrustManifest.cs" />
+    <EmbeddedResource Include="$(SetupReleaseDescriptor)" LogicalName="LilithSetup.Release.json" Condition="'$(SetupReleaseDescriptor)' != ''" />
+    <EmbeddedResource Include="$(SetupVoiceMigration)" LogicalName="LilithSetup.VoiceMigration.zip" Condition="'$(SetupVoiceMigration)' != ''" />
+    <Resource Include="..\..\src\LilithControlCenter\Assets\lilith-control-center-icon.png" Link="Assets\Lilith.png" />
+  </ItemGroup>
+  <Target Name="CheckMigrationResource" BeforeTargets="PrepareForBuild" Condition="'$(SetupReleaseDescriptor)' != '' and '$(SetupVoiceMigration)' == ''">
+    <Error Text="Build the release with Build-LilithSetup.ps1 to include the offline migration metadata." />
+  </Target>
+</Project>

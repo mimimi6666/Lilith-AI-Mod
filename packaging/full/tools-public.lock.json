@@ -1,0 +1,90 @@
+[
+  {
+    "id": "node",
+    "version": "24.21.0",
+    "url": "https://nodejs.org/dist/v24.21.0/node-v24.21.0-win-x64.zip",
+    "sha256": "158f7685b44de51f6c0df1d153526cbcd3e1bc739a8dfc607721cef75de9e541",
+    "bytes": 37618919,
+    "file": "node-v24.21.0-win-x64.zip"
+  },
+  {
+    "id": "chrome",
+    "version": "155.0.8059.39",
+    "url": "https://storage.googleapis.com/chrome-for-testing-public/155.0.8059.39/win64/chrome-win64.zip",
+    "sha256": "59ab2a6e99bde9c0bc180414988394f9f5355a0d3764c704151ee8ecea235c7e",
+    "bytes": 207197429,
+    "file": "chrome-win64.zip"
+  },
+  {
+    "id": "agent-browser",
+    "version": "0.26.0",
+    "url": "https://registry.npmjs.org/agent-browser/-/agent-browser-0.26.0.tgz",
+    "sha512": "a5da927e3c1b152a7eaa7c256f6836ddef705ef78839f322d7dc693c0f716546f3100529e96e180598fa61b8fccf833b5a471b1830d873ea032070edf51dc40d",
+    "sha256": "8a48cf4110d7dc2c12c1c4d6d25e0babdfa31604b537f05df0dc835fe2f854bf",
+    "bytes": 32616331,
+    "file": "agent-browser-0.26.0.tgz"
+  },
+  {
+    "id": "git",
+    "version": "2.56.0.2",
+    "url": "https://github.com/git-for-windows/git/releases/download/v2.56.0.windows.2/PortableGit-2.56.0.2-64-bit.7z.exe",
+    "sha256": "075e158ef8e1f0ab80b347e245405d3eca735c2dc88fd8e032e137d0ca61f61b",
+    "bytes": 60027568,
+    "file": "PortableGit-2.56.0.2-64-bit.7z.exe"
+  },
+  {
+    "id": "ripgrep",
+    "version": "15.2.0",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.2.0/ripgrep-15.2.0-x86_64-pc-windows-msvc.zip",
+    "sha256": "71b2fef860abe467217a538ff31de02f5258807c0129f771846f87bd029aafc5",
+    "bytes": 1789611,
+    "file": "ripgrep-15.2.0-x86_64-pc-windows-msvc.zip"
+  },
+  {
+    "id": "uv",
+    "version": "0.12.23",
+    "url": "https://github.com/astral-sh/uv/releases/download/0.12.23/uv-x86_64-pc-windows-msvc.zip",
+    "sha256": "75d05de6762778c31ee183398de7dd15093fad0ed90b1f236d8205ea5ec00c90",
+    "bytes": 18043715,
+    "file": "uv-x86_64-pc-windows-msvc.zip"
+  },
+  {
+    "id": "ffmpeg",
+    "version": "9.0-full_build-www.gyan.dev",
+    "url": "https://www.gyan.dev/ffmpeg/builds/",
+    "sourceUrl": "https://github.com/FFmpeg/FFmpeg/commit/d32b387f2b",
+    "provenance": "Existing reviewed voice-zh-ja.assets.json exact SHA256 entries",
+    "files": [
+      {
+        "path": "ffmpeg/ffmpeg.exe",
+        "sha256": "05f4251bce9293c2ab492cb17ca7724a0ffd0d06c881ba2ee83b82a89c2fc740"
+      },
+      {
+        "path": "ffmpeg/ffprobe.exe",
+        "sha256": "51e0780cd881f83749b029ed716cbb841c2eac6289f418050f2f2961b158896b"
+      },
+      {
+        "path": "ffmpeg/LICENSE",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      {
+        "path": "ffmpeg/README.txt",
+        "sha256": "c9dd4a230f66f8f15f43fbfa56fa9d15edfac2b19a52297e03237f5988cbdac7"
+      }
+    ]
+  },
+  {
+    "id": "python-skills",
+    "version": "20261008-cp311-win-x64",
+    "url": "https://pypi.org/simple",
+    "requirementsSha256": "f77abaf8bd18d90b24da2ef2f7653ae9cf88ae39f53040c7347b874923f2bc59",
+    "coreConstraint": "Native133 sealed distributions; duplicates omitted, core import priority preserved"
+  },
+  {
+    "id": "firecrawl-anydoc",
+    "version": "0.1.6",
+    "url": "https://files.pythonhosted.org/packages/f5/53/eb2ccf69aad54fbf873b5bcf6766e240f7a94b9a22903674f262b010fadc/firecrawl_anydoc-0.1.6-cp310-abi3-win_amd64.whl",
+    "sha256": "ad9134ad79fbef3d988bfc667ae083b8e18292bdeb8250e8623be251bb8229f3",
+    "bytes": 3491314
+  }
+]

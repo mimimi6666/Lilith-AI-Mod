@@ -1,0 +1,1592 @@
+{
+  "schemaVersion": "lilith-game-assets/v1",
+  "catalogSha256": "4104c75610381c89a2619a2a600d822c479cb429333c8e05825226bfb85a6187",
+  "files": {
+    "LilithChess/CHESS-NOTICES.txt": {
+      "length": 1853,
+      "sha256": "00d05a613a394921c5bc8a3532dddc1bec7e61e1ca31711373f2f5a8ad47eb4b"
+    },
+    "LilithChess/chess-clock-left-shell-v1.png": {
+      "length": 866563,
+      "sha256": "0fcd710f1ae39ff8034ac76097040284a5d94a7fad33982baef885b859581e35"
+    },
+    "LilithChess/chess-pieces-white-pink-flat-v2.png": {
+      "length": 1816574,
+      "sha256": "2e7b1270854127c2f02e61527e8022e5cb0eb8a26d4cf17d3a7a22f438ed9879"
+    },
+    "LilithChess/chessboard-sofa-pink-8x8.png": {
+      "length": 1262923,
+      "sha256": "d632b7badcd9faf793fc97eaae6be5b3fa25ed0cddaa586ff5079561c12ffa56"
+    },
+    "LilithChess/licenses/Ardalis.SmartEnum-MIT.txt": {
+      "length": 1068,
+      "sha256": "8e0a1dd30992f00b9759f9367da0925664770bd32e00fa76b52e17529af8c12e"
+    },
+    "LilithChess/licenses/Gera.Chess-MIT.txt": {
+      "length": 1067,
+      "sha256": "89a16d8fceb2087eef78ff79128609430ae0a506eabaf8de442af51aa59f7dea"
+    },
+    "LilithChess/licenses/Stockfish-AUTHORS.txt": {
+      "length": 5527,
+      "sha256": "437d37ddf198e804c5340b271deb5619892928f3fdde9c916e842ab4be277c37"
+    },
+    "LilithChess/licenses/Stockfish-GPL-3.0.txt": {
+      "length": 35821,
+      "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b"
+    },
+    "LilithChess/payload.json": {
+      "length": 2561,
+      "sha256": "2e8059f01fcadf207f98d86e63c863cec8cbec3f2f59da17f4fc745f9176c842"
+    },
+    "LilithChess/source/nn-5af11540bbfe.nnue": {
+      "length": 40119326,
+      "sha256": "5af11540bbfefcb54e38c5dd000cab4b469dfa7599a1d55be5d2722c20a8929b"
+    },
+    "LilithChess/source/stockfish16-official.zip": {
+      "length": 34916583,
+      "sha256": "1a39b928669ee38b68a5a9be8ce0481e2325eaefbca4188af0c3078ba0280a4c"
+    },
+    "LilithChess/stockfish.exe": {
+      "length": 41409536,
+      "sha256": "5568b400df3425718d310050b5b77fcc81d30b82fdf231a90f40b520c74de3bf"
+    },
+    "MiniGameVoice/catalog.json": {
+      "length": 208553,
+      "sha256": "4104c75610381c89a2619a2a600d822c479cb429333c8e05825226bfb85a6187"
+    },
+    "MiniGameVoice/ja/GD-CH001.wav": {
+      "length": 293164,
+      "sha256": "57f37cabf847fa97e24f10d0cb2d634582081999a3bc1ef223eac2c72c73c0a2"
+    },
+    "MiniGameVoice/ja/GD-CH002.wav": {
+      "length": 165164,
+      "sha256": "0ebbe055b7abd6a7671edd27697640e14528521842383e6a25fdb62d339150d1"
+    },
+    "MiniGameVoice/ja/GD-CH003.wav": {
+      "length": 300844,
+      "sha256": "e17d4396e20256f94d624f2f7cc9f9cfc6378d6fec6b7688eba620fdad2d5de4"
+    },
+    "MiniGameVoice/ja/GD-CH004.wav": {
+      "length": 239404,
+      "sha256": "494f20fcd376939d4a52dfe14c60d40202e805680bfe275f3706987ee9f89cc5"
+    },
+    "MiniGameVoice/ja/GD-CH005.wav": {
+      "length": 254764,
+      "sha256": "be2ab70a7ae1698075143b67afffdbed72a56999ca31ec5a662ea0a83602f917"
+    },
+    "MiniGameVoice/ja/GD-CH006.wav": {
+      "length": 380204,
+      "sha256": "d20698f60156ff47cc5fb2c271a16a6f01d58e6da5799ffcaf2bf25a9633292a"
+    },
+    "MiniGameVoice/ja/GD-CH007.wav": {
+      "length": 252204,
+      "sha256": "340eb1fb89068c4c52051c51327590d3b046bce790b925215389619160e37165"
+    },
+    "MiniGameVoice/ja/GD-CH008.wav": {
+      "length": 303404,
+      "sha256": "ad3d08cdfa28fd83d3a4e844e6365fad077af6024c28eb71439ccd393fe431b6"
+    },
+    "MiniGameVoice/ja/GD-CH009.wav": {
+      "length": 160044,
+      "sha256": "357a2ca58db2984ff7e9096eb06d97efd8930ae3e88ce8267f2f9865a10cc221"
+    },
+    "MiniGameVoice/ja/GD-CH010.wav": {
+      "length": 172844,
+      "sha256": "a4b9e9b61e7186be2d0147739ac64f094c157ccdcb3fefb3d6811aacae3d62cf"
+    },
+    "MiniGameVoice/ja/GD-CH011.wav": {
+      "length": 239404,
+      "sha256": "79ddce12a23e13849ef7dc5d6b3846ea5349026ded6102d88156b4b46483e989"
+    },
+    "MiniGameVoice/ja/GD-CH012.wav": {
+      "length": 175404,
+      "sha256": "a83d6fda56a6619a0242bf2f2572267327c019f62a7d95db1d17016ceb712790"
+    },
+    "MiniGameVoice/ja/GD-CH013.wav": {
+      "length": 157484,
+      "sha256": "09a90fd26d7bf4ca4f72664e20a214c445efb66bb381af148cf58c0ff0d5166e"
+    },
+    "MiniGameVoice/ja/GD-CH014.wav": {
+      "length": 300844,
+      "sha256": "510c835baea8ebc71c4c9b48800fe8091e7341fcefd5c1ceab97c4a2c39e28fe"
+    },
+    "MiniGameVoice/ja/GD-CH015.wav": {
+      "length": 180524,
+      "sha256": "673e8703942b64801df8b7a003db4d6fb8cc382c380d6e14d39ad20b6596b668"
+    },
+    "MiniGameVoice/ja/GD-CH016.wav": {
+      "length": 254764,
+      "sha256": "8c778399e47e72c1f4f55b89bc715a2d9b61ba5e6d22a8c2a2148825dca22728"
+    },
+    "MiniGameVoice/ja/GD-CH017.wav": {
+      "length": 218924,
+      "sha256": "2b48665c9b1db47f8adb7140c9b8e2871d4510b5b1b95f0fdc27322d10244c76"
+    },
+    "MiniGameVoice/ja/GD-CH018.wav": {
+      "length": 259884,
+      "sha256": "ad939dc69f672824c59e479bd6f19e346bad652c0ebb77ed6e14273edbf2f112"
+    },
+    "MiniGameVoice/ja/GD-CH019.wav": {
+      "length": 367404,
+      "sha256": "2558be794685726810db5d292b38e4806d2e465c48cb14e71e85afc9addb8467"
+    },
+    "MiniGameVoice/ja/GD-CH020.wav": {
+      "length": 65324,
+      "sha256": "4738c71bea53b06c93544289169fc2ab8970a0720f2a8b51a8e620eb9189cbb7"
+    },
+    "MiniGameVoice/ja/GD-CH021.wav": {
+      "length": 198444,
+      "sha256": "0ffbb8470cbfe2de9c83b92ef203480eb5978881089ce6bbb86480a9ef08c508"
+    },
+    "MiniGameVoice/ja/GD-CH022.wav": {
+      "length": 257324,
+      "sha256": "048e5ee027852eadfd08c223ec44a586ca08b1646d87a9a4f655fb0cf71d49cc"
+    },
+    "MiniGameVoice/ja/GD-CH023.wav": {
+      "length": 254764,
+      "sha256": "bd9f31259664754750f2471c1711bb3c67a84f2c9029901f6713b9245a7d3547"
+    },
+    "MiniGameVoice/ja/GD-CH024.wav": {
+      "length": 282924,
+      "sha256": "bdef17b250895cdd2c43ed6ec7923f94cc378fd8beaae9805f46c76c2fa6e586"
+    },
+    "MiniGameVoice/ja/GD-CH025.wav": {
+      "length": 224044,
+      "sha256": "9215245774fe802884fd5e7079302b9ff635c8967e1843c8e7aa356329852b7c"
+    },
+    "MiniGameVoice/ja/GD-CH026.wav": {
+      "length": 249644,
+      "sha256": "456655b00888c07022154ba92e69be7a4d5e63c165c13d40df839f517ac7994f"
+    },
+    "MiniGameVoice/ja/GD-CH027.wav": {
+      "length": 193324,
+      "sha256": "6df21db29365d8ee1d1b417db21f3b7f4a58b05ffbaae08e558b7689404f30e7"
+    },
+    "MiniGameVoice/ja/GD-CH028.wav": {
+      "length": 175404,
+      "sha256": "2fba81eeede90c11f8a98f87f78d3e4544831e9e4bd31b44933dee69c7403ebd"
+    },
+    "MiniGameVoice/ja/GD-CH029.wav": {
+      "length": 188204,
+      "sha256": "e32a95bdb9b0afa318bc1110bebd4986cbcc518597b3cf9f017802df71413b80"
+    },
+    "MiniGameVoice/ja/GD-CH030.wav": {
+      "length": 172844,
+      "sha256": "a3285645f0b0b778966a9bdb4653ace0e6beed0782e683fc74b4efd178e66e47"
+    },
+    "MiniGameVoice/ja/GD-CH031.wav": {
+      "length": 272684,
+      "sha256": "224102c23b57582862cbf356a4e67e5f0ede6e3239cc96e5fabcb35c4239f935"
+    },
+    "MiniGameVoice/ja/GD-CH032.wav": {
+      "length": 188204,
+      "sha256": "c40562ab1c31cbecc4b71dc6d828741d91f6600670cd412110fbe9ecd5426751"
+    },
+    "MiniGameVoice/ja/GD-CH033.wav": {
+      "length": 249644,
+      "sha256": "0dbcd34379d110b6600834a37928448716d71a7347552ccf26b35d9c7c6e4baa"
+    },
+    "MiniGameVoice/ja/GD-CH034.wav": {
+      "length": 295724,
+      "sha256": "93a3ab38acdfb3f126076b5b365d15a87c40224513f82475e7134ac8d6a777b0"
+    },
+    "MiniGameVoice/ja/GD-CH035.wav": {
+      "length": 341804,
+      "sha256": "64d9ffeb402262a6d43b30c737ff27f350d29bbdcf187481450be1f2aad69e69"
+    },
+    "MiniGameVoice/ja/GD-CH036.wav": {
+      "length": 193324,
+      "sha256": "e8d9226260271676e564ec41ba420b98df7cb781ca7e4dadcf6eb69ec60dddd0"
+    },
+    "MiniGameVoice/ja/GD-CH037.wav": {
+      "length": 62764,
+      "sha256": "8149d3733555a2715bcfb5d0be1a6c4a8058db416fb0d6734ab787444f143b4d"
+    },
+    "MiniGameVoice/ja/GD-CH038.wav": {
+      "length": 147244,
+      "sha256": "3603542857152badf963213ca3f5a81da9788b73dc9ac083a08c18c235c73fa2"
+    },
+    "MiniGameVoice/ja/GD-CH039.wav": {
+      "length": 149804,
+      "sha256": "8685b69bece193b486edf6079ebb15e147c5e918ed2049f6e768fe1084e4b672"
+    },
+    "MiniGameVoice/ja/GD-CH040.wav": {
+      "length": 226604,
+      "sha256": "2617162e1a60a467aabaee8d4175cb3837e79848e5e672ffa822b82588e95a84"
+    },
+    "MiniGameVoice/ja/GD-CH041.wav": {
+      "length": 167724,
+      "sha256": "20bc26b03db8b02839af3e3176aca0831eddb9b5cae526b893e7a3c8e5a7a526"
+    },
+    "MiniGameVoice/ja/GD-CH042.wav": {
+      "length": 241964,
+      "sha256": "7f80d60abe8ca36d1b7135cae1dfaba4e6b547e0b2bc20833eb1b6d2f3a83644"
+    },
+    "MiniGameVoice/ja/GD-CH043.wav": {
+      "length": 295724,
+      "sha256": "918cd312128ea920925a45d5108d86e1981fc914d5b8b131fccc5db3c2b23532"
+    },
+    "MiniGameVoice/ja/GD-CH044.wav": {
+      "length": 167724,
+      "sha256": "abf427acfab04949a8904e53a4c70c50c6b0b60444f938c68a2ee6f2fa656f71"
+    },
+    "MiniGameVoice/ja/GD-CH045.wav": {
+      "length": 211244,
+      "sha256": "8edf63dfe8cebcd11c0cd6a83d0235828d2af0266c96ee2a774e98e5f338441d"
+    },
+    "MiniGameVoice/ja/GD-CH046.wav": {
+      "length": 270124,
+      "sha256": "b3b716bd003838bb57004c1ae658dd5e9a66825714fdf4e3f7c7c5cde35232d3"
+    },
+    "MiniGameVoice/ja/GD-CH047.wav": {
+      "length": 265004,
+      "sha256": "97b572358074b2d270626a909f66882b4d1100355196b3a4b1416f1f5a4a7168"
+    },
+    "MiniGameVoice/ja/GD-CH048.wav": {
+      "length": 262444,
+      "sha256": "f576ed18a9d70150a112992952493e762d497c51501e5e2bc6735871a11dead9"
+    },
+    "MiniGameVoice/ja/GD-CH049.wav": {
+      "length": 398124,
+      "sha256": "644559ce26b2766632f85997929f87451fad6df1ebe041d42733f550807f4c41"
+    },
+    "MiniGameVoice/ja/GD-CH050.wav": {
+      "length": 152364,
+      "sha256": "bd7c5ddaf60ef8388245dd6717584a71b0981c4c8938ea7433b6d1f53a45047c"
+    },
+    "MiniGameVoice/ja/GD-CH051.wav": {
+      "length": 295724,
+      "sha256": "006cf52cea6c98dfa0c37a2f3d48fb31990a3296fd46aa0efc53543571595754"
+    },
+    "MiniGameVoice/ja/GD-CH052.wav": {
+      "length": 272684,
+      "sha256": "d003a8b4ba63fd96535c9581763fb61ce66d90eb681878554428da5f73c18577"
+    },
+    "MiniGameVoice/ja/GD-CH053.wav": {
+      "length": 311084,
+      "sha256": "50a00a9f164f6119e45d076fb571ccb39f8ebfe6f49f2c0f2b338c8723ad4e82"
+    },
+    "MiniGameVoice/ja/GD-CH054.wav": {
+      "length": 224044,
+      "sha256": "7f143f6b9a907b4f4380d161c237880806be59b8eaa24db11502c70155052987"
+    },
+    "MiniGameVoice/ja/GD-CH055.wav": {
+      "length": 116524,
+      "sha256": "3913660defe571efbb818643e6f8ad4f07a6d263cee687062d574a2f793026ac"
+    },
+    "MiniGameVoice/ja/GD-CH056.wav": {
+      "length": 142124,
+      "sha256": "5d9cd839c1ff7787504a0c7d35e8639222cc2a242dab22e28f126dd2e3efa607"
+    },
+    "MiniGameVoice/ja/GD-CH057.wav": {
+      "length": 229164,
+      "sha256": "a55bfa5c5af9fce40221cc476d4c66bfb4642ca92f62666411d8cf8e638651ae"
+    },
+    "MiniGameVoice/ja/GD-CH058.wav": {
+      "length": 316204,
+      "sha256": "20b21de2203ab56dfed7b1420fedf79a414c06325648f91c61641cb239dc2b2b"
+    },
+    "MiniGameVoice/ja/GD-CH059.wav": {
+      "length": 216364,
+      "sha256": "73d49f78f32e9acd9768ca6d75934b0c5496451c274b20001c20cc7503cbf829"
+    },
+    "MiniGameVoice/ja/GD-CH060.wav": {
+      "length": 259884,
+      "sha256": "1a1813ec5a5979c5669bbe8932e231ec25267d4b48fc34d9110db26011f9be70"
+    },
+    "MiniGameVoice/ja/GD-CH061.wav": {
+      "length": 244524,
+      "sha256": "2267658e9137e91c2adaab9fb70c2e0968e6d799530ca1413de6fff4f484bf96"
+    },
+    "MiniGameVoice/ja/GD-CH062.wav": {
+      "length": 188204,
+      "sha256": "8e3b5f5b69cf4635096198772dd90f617677aa331d56596b0f513858d9dc62d4"
+    },
+    "MiniGameVoice/ja/GD-CH063.wav": {
+      "length": 467244,
+      "sha256": "54effd6fa6e9644362414165751ddf4613fed2408d2361627b2b9dc8fb256d83"
+    },
+    "MiniGameVoice/ja/GD-CH064.wav": {
+      "length": 249644,
+      "sha256": "10683cb6f7bfc560e1fa44a4c4fbd17be408b5d56b301b9bc1591def704f88e6"
+    },
+    "MiniGameVoice/ja/GD-CH065.wav": {
+      "length": 352044,
+      "sha256": "5bff4c278ee0ad0b76ff04bade5c75abcbc528e3a9ff3f645234064f117227b0"
+    },
+    "MiniGameVoice/ja/GD-CH066.wav": {
+      "length": 280364,
+      "sha256": "dfb411e3a189d24a58dc62920a73647d14f17d25b3b43b39c93fb795d14e6318"
+    },
+    "MiniGameVoice/ja/GD-CH067.wav": {
+      "length": 252204,
+      "sha256": "c027a483bce68f975c25aae283d68c1af8bf603fdfb0a7709917ea5030c1fe80"
+    },
+    "MiniGameVoice/ja/GD-CH068.wav": {
+      "length": 300844,
+      "sha256": "1af49b58b964d06e4a41eeabf86fc1064f7ff962e978bfbe09862e211c5b3044"
+    },
+    "MiniGameVoice/ja/GD-CH069.wav": {
+      "length": 318764,
+      "sha256": "ce21e015721576256024ee1d3b80c99cff1668cb3a936690b0bfe335926cd869"
+    },
+    "MiniGameVoice/ja/GD-CH070.wav": {
+      "length": 180524,
+      "sha256": "9d86ef1ee84cf2f42e7c9e8a334a5995de064e7adf693d1660b1cfc757c693c8"
+    },
+    "MiniGameVoice/ja/GD-CH071.wav": {
+      "length": 277804,
+      "sha256": "4886bc5c69b2446be140fde3a26b82e283f87777ac8106a7e921715e88a6e8f4"
+    },
+    "MiniGameVoice/ja/GD-CH072.wav": {
+      "length": 254764,
+      "sha256": "c52936f6ff57571b47c4d90b442d214351652087b529960a6d1e30df8b8927ad"
+    },
+    "MiniGameVoice/ja/GD-CH073.wav": {
+      "length": 341804,
+      "sha256": "75b39cedd156498c9b344c538a06e700fb73b4fea00e03fde01653af304cc60b"
+    },
+    "MiniGameVoice/ja/GD-CH074.wav": {
+      "length": 254764,
+      "sha256": "64ab815c67696a8bde1461f353df62a625be933830b4f8cc2673cdf627aa9f25"
+    },
+    "MiniGameVoice/ja/GD-CH075.wav": {
+      "length": 288044,
+      "sha256": "3d4ba323ee013e3c191e68637d69e8493b67f809c54633e7d0880a96a5a7ddc9"
+    },
+    "MiniGameVoice/ja/GD-CH076.wav": {
+      "length": 270124,
+      "sha256": "2b0b6a996f75ff72ad00477860a4bdb4b6982da318ac3df5957f459ff9efad1d"
+    },
+    "MiniGameVoice/ja/GD-CH077.wav": {
+      "length": 257324,
+      "sha256": "55f085441765fd4c2f082d831f574866d37ceadb04bf8bc35567bd9ba77b2eb0"
+    },
+    "MiniGameVoice/ja/GD-CH078.wav": {
+      "length": 254764,
+      "sha256": "ce0afdb41e77c488eacb72285dacae7fe4c58cb206fe6cbda7aa9512b3a340fb"
+    },
+    "MiniGameVoice/ja/GD-CH079.wav": {
+      "length": 403244,
+      "sha256": "e545542ebe86f79e02ccbc397691c467380c5e7932e9898fa4501b551083a739"
+    },
+    "MiniGameVoice/ja/GD-CH080.wav": {
+      "length": 280364,
+      "sha256": "45b3c33411e2207e871867499de1cb730881c77c4c49ee93342d583f9dbf7139"
+    },
+    "MiniGameVoice/ja/GD-CH081.wav": {
+      "length": 270124,
+      "sha256": "d44bcdd859f6b96619fd09661ffdb542a56b9e7644f80ff17b219e39651ec933"
+    },
+    "MiniGameVoice/ja/GD-CH082.wav": {
+      "length": 249644,
+      "sha256": "2cceda2583b130e220c85dc2d0a277b96e9d292ed3711f52aba02b92123ccc74"
+    },
+    "MiniGameVoice/ja/GD-CH083.wav": {
+      "length": 436524,
+      "sha256": "b15fddf370d8b32220db97833d513099e6cea066d1846f1d604851159d84d84f"
+    },
+    "MiniGameVoice/ja/GD-CH084.wav": {
+      "length": 303404,
+      "sha256": "8199751af47bbed5f49ea963d5078684339f8d66324d280e363d8cc488391245"
+    },
+    "MiniGameVoice/ja/GD-OM001.wav": {
+      "length": 311084,
+      "sha256": "6ea6a9f90af4c22d16affcb2319d1d381949400a5e558376e240057fc7f1b4c7"
+    },
+    "MiniGameVoice/ja/GD-OM002.wav": {
+      "length": 272684,
+      "sha256": "42bb851fd514d49791e5dac8c7cd08901848b07c29ec008baf270b6ab025ea23"
+    },
+    "MiniGameVoice/ja/GD-OM003.wav": {
+      "length": 239404,
+      "sha256": "7f3f614f28baece3a614150b2a625d4b5b7497b0f2a79be6fb7c2f2952f43735"
+    },
+    "MiniGameVoice/ja/GD-OM004.wav": {
+      "length": 298284,
+      "sha256": "9616e85db64500486cedc6f07af5e5a07cd925f8a02d0e9e7db1b6633cd68d70"
+    },
+    "MiniGameVoice/ja/GD-OM005.wav": {
+      "length": 334124,
+      "sha256": "185adff66c4c2f6705abf3c7e8c8e9134d5de643a57725a9c89ecff99c67395d"
+    },
+    "MiniGameVoice/ja/GD-OM006.wav": {
+      "length": 282924,
+      "sha256": "408a3b698cf2e34e0cb8f092e41f31ca7936ce3f48427022136456cd54a2cb15"
+    },
+    "MiniGameVoice/ja/GD-OM007.wav": {
+      "length": 321324,
+      "sha256": "f4ee657803b68a7086efcd06c7a410ee3e41328420d2ed6a89dc19ab30e34529"
+    },
+    "MiniGameVoice/ja/GD-OM008.wav": {
+      "length": 170284,
+      "sha256": "4b4375ec4e98d02addb9ae406c7c4a2834112c7e5ef869ee2eb517d8e877d49a"
+    },
+    "MiniGameVoice/ja/GD-OM009.wav": {
+      "length": 387884,
+      "sha256": "a2a63757d0e2c2f28563c0289c14a53e86d47f3c933954697e78594d143b117b"
+    },
+    "MiniGameVoice/ja/GD-OM010.wav": {
+      "length": 311084,
+      "sha256": "f07cc3a6759d28bee98bb7ea4909f3c56696ad05c81cba9e6964848e0522e668"
+    },
+    "MiniGameVoice/ja/GD-OM011.wav": {
+      "length": 170284,
+      "sha256": "1187a6b50f8c5aeb93fb105aca64c5bc7752fe41202b510695cc5dd941ac8e14"
+    },
+    "MiniGameVoice/ja/GD-OM012.wav": {
+      "length": 229164,
+      "sha256": "f116763cda8c1973465ac676df7c6c45f90761fe7892ee539aa3419a01142b90"
+    },
+    "MiniGameVoice/ja/GD-OM013.wav": {
+      "length": 226604,
+      "sha256": "f295a70baad432e1c4498a16f027559efed1e5bc19fa779c750462dfd865acb0"
+    },
+    "MiniGameVoice/ja/GD-OM014.wav": {
+      "length": 201004,
+      "sha256": "6c0fd104275c7a26f67dfa747b5818576802f1ac049406712384667aed721377"
+    },
+    "MiniGameVoice/ja/GD-OM015.wav": {
+      "length": 221484,
+      "sha256": "2ae84d16448898a333eab20f3dda966eab5c2edec25cdc23ae44ea8515d56b10"
+    },
+    "MiniGameVoice/ja/GD-OM016.wav": {
+      "length": 203564,
+      "sha256": "52c89243a63d14528dabd260c09c4ab5eb26cd2c13b8c9512c1c3d299042b44e"
+    },
+    "MiniGameVoice/ja/GD-OM017.wav": {
+      "length": 259884,
+      "sha256": "5559cbc0c030c2b11c1c53b5d5bc90d447414bc9a6ffc81d2bb92da511754ee2"
+    },
+    "MiniGameVoice/ja/GD-OM018.wav": {
+      "length": 157484,
+      "sha256": "12c3f2ea1317b981cdd22b5f7f259ef8d6c9bf2efa628b345a971d72cc3bc7a0"
+    },
+    "MiniGameVoice/ja/GD-OM019.wav": {
+      "length": 190764,
+      "sha256": "b8271eff7727e4257ea5246401bfdbe11ad0bfda441fdb10878001a23ae7de46"
+    },
+    "MiniGameVoice/ja/GD-OM020.wav": {
+      "length": 165164,
+      "sha256": "b7d843c3d08c705cce09b84f77c8f2f9b8fcea4a3fae9715a7e25b86bf625860"
+    },
+    "MiniGameVoice/ja/GD-OM021.wav": {
+      "length": 80684,
+      "sha256": "71d62123dc0a4a69c1918c19e053dd8ae66d1c42f179e73b2c3e4e18d386a6bf"
+    },
+    "MiniGameVoice/ja/GD-OM022.wav": {
+      "length": 231724,
+      "sha256": "697f90e2dfcead9ad909b65f32cc68255f26ba66de21c9ec5cb50c55a53af4e5"
+    },
+    "MiniGameVoice/ja/GD-OM023.wav": {
+      "length": 160044,
+      "sha256": "c7a2e624b6b11034754d798e0787bb90035f81d3912a655c24885f1431e10c07"
+    },
+    "MiniGameVoice/ja/GD-OM024.wav": {
+      "length": 195884,
+      "sha256": "045093b309f9946fa1d43b17a3077d5cb7e34d5b5e5501005b89679caef0a52b"
+    },
+    "MiniGameVoice/ja/GD-OM025.wav": {
+      "length": 270124,
+      "sha256": "688712b86c4d616f065cdac19f9aa4c30724edfc45b2adc1accdd873de641cea"
+    },
+    "MiniGameVoice/ja/GD-OM026.wav": {
+      "length": 451884,
+      "sha256": "07fc5cda4521af4757fc228ff11fff539b2cb22bc0e79b8bd0013121bd051bcf"
+    },
+    "MiniGameVoice/ja/GD-OM027.wav": {
+      "length": 180524,
+      "sha256": "b517aad8046993cad98dc285cd04856c4a537eb1559affa00ff5a46ce5dfbc83"
+    },
+    "MiniGameVoice/ja/GD-OM028.wav": {
+      "length": 167724,
+      "sha256": "8bd80f7d72b11fe21453c68112a7519cd41afde7f6f9867ca160875bbfc1e7d1"
+    },
+    "MiniGameVoice/ja/GD-OM029.wav": {
+      "length": 160044,
+      "sha256": "e72df0d94c979e9adae1ec60374a617986cff5f86f7d58b52b243220739a47ff"
+    },
+    "MiniGameVoice/ja/GD-OM030.wav": {
+      "length": 272684,
+      "sha256": "811ebaca794fb239125cc68d3e5e17525170b83ff5c6fe9ae2e4513803fe03e6"
+    },
+    "MiniGameVoice/ja/GD-OM031.wav": {
+      "length": 183084,
+      "sha256": "400a7e15b003e71e8ff9e6b0ecc94ca928cdb7545be4646cf34d435ee472202e"
+    },
+    "MiniGameVoice/ja/GD-OM032.wav": {
+      "length": 180524,
+      "sha256": "ac81c41a9609231cd67cbcdf4ffe4319c45a2d545a8ab6a9ea2621fb4631d513"
+    },
+    "MiniGameVoice/ja/GD-OM033.wav": {
+      "length": 172844,
+      "sha256": "5c3b1c038cc42db0c3f406a584d5f244de13b7c096b894b80bfd8304176124df"
+    },
+    "MiniGameVoice/ja/GD-OM034.wav": {
+      "length": 185644,
+      "sha256": "b2e98cbf48dab372bd8ed177391c19d50b9f3647cb0c335489c60badce340442"
+    },
+    "MiniGameVoice/ja/GD-OM035.wav": {
+      "length": 149804,
+      "sha256": "2add9d54d18d62777f9386fab54f7461e93103d9243df5f2797cd42cf6cded3c"
+    },
+    "MiniGameVoice/ja/GD-OM036.wav": {
+      "length": 239404,
+      "sha256": "5ae81bad1634efb0c604a66f9a777f6f68caf5ed7a8355c42a4eee8d762b3326"
+    },
+    "MiniGameVoice/ja/GD-OM037.wav": {
+      "length": 241964,
+      "sha256": "57af564c402dac674d9c77416b84b488ff968393c6d59b0f24579eda69c613a4"
+    },
+    "MiniGameVoice/ja/GD-OM038.wav": {
+      "length": 172844,
+      "sha256": "13f49ecf6602cea632273ffaa3cda67a45f11c26d9a4a9f0e8cd75febda7acba"
+    },
+    "MiniGameVoice/ja/GD-OM039.wav": {
+      "length": 254764,
+      "sha256": "e0b15a3480a58de82484ea1f3fc1c14371dea59265ffee5ef431de7f34331133"
+    },
+    "MiniGameVoice/ja/GD-OM040.wav": {
+      "length": 144684,
+      "sha256": "72cd1c89abfdac5e5bd6c46798ccaf3db87958595b31624df2d7a11855582c74"
+    },
+    "MiniGameVoice/ja/GD-OM041.wav": {
+      "length": 149804,
+      "sha256": "1d59a658a30e6ea1b6a794beb2d70218c07f46e9127840b015f0eb96a3d3cdb4"
+    },
+    "MiniGameVoice/ja/GD-OM042.wav": {
+      "length": 193324,
+      "sha256": "455b62a761cb52659bb3d492999402eebf52512b83f209aab2177831ecfdaef8"
+    },
+    "MiniGameVoice/ja/GD-OM043.wav": {
+      "length": 131884,
+      "sha256": "d8a9a3b0a7b6b1449991e6bd269dfe1b4e26db4351f4d0e689ba973be04ec242"
+    },
+    "MiniGameVoice/ja/GD-OM044.wav": {
+      "length": 226604,
+      "sha256": "af822b5d15df1687824bdc09696cd09421fdaef3f61bb0bcaecc4f3b7ba0e57b"
+    },
+    "MiniGameVoice/ja/GD-OM045.wav": {
+      "length": 129324,
+      "sha256": "93ea45fc86b08fca2a276ba1ea0f33f6aed0700162287ab3f193c0347acc4776"
+    },
+    "MiniGameVoice/ja/GD-OM046.wav": {
+      "length": 183084,
+      "sha256": "0f2ab3f1dbf9247730df1e6d01be6f89cc2f2c4c568d6a8810dba87c25e5d7aa"
+    },
+    "MiniGameVoice/ja/GD-OM047.wav": {
+      "length": 188204,
+      "sha256": "02e0648b18a682745d3a3bd604182f583f9879de323b4f8a624e65b20a98a45d"
+    },
+    "MiniGameVoice/ja/GD-OM048.wav": {
+      "length": 167724,
+      "sha256": "16d0589c6a075fb31959a1e59ae9302036ac62a776eeb2e61fcbac5bb41af785"
+    },
+    "MiniGameVoice/ja/GD-OM049.wav": {
+      "length": 239404,
+      "sha256": "f9315a50b1967ea4ad6f17dc8c0652bd4abaf1b7206698cf4a25f4287cb27b9f"
+    },
+    "MiniGameVoice/ja/GD-OM050.wav": {
+      "length": 293164,
+      "sha256": "bd37d53a86e939f2b7b2e20beb391e94d5253dba4f890889a390dea208370f3b"
+    },
+    "MiniGameVoice/ja/GD-OM051.wav": {
+      "length": 239404,
+      "sha256": "3ef3493b5be262013b57d0c129e61f824d37fd91296d215db38951a5159a2b5d"
+    },
+    "MiniGameVoice/ja/GD-OM052.wav": {
+      "length": 198444,
+      "sha256": "a26f7f083f6e138442bbb39a692c8ba4163faa4e9151980db090ae1737610bb2"
+    },
+    "MiniGameVoice/ja/GD-OM053.wav": {
+      "length": 288044,
+      "sha256": "c7032fe15420564d981b64b2f40195c42d7a0bb585dec3f16efbb95d178ac082"
+    },
+    "MiniGameVoice/ja/GD-OM054.wav": {
+      "length": 218924,
+      "sha256": "7daf69e59d81b0c2788d68dd020afc447cca7c72977c0af48410789d15088a4e"
+    },
+    "MiniGameVoice/ja/GD-OM055.wav": {
+      "length": 211244,
+      "sha256": "7ddad01a8e78c047cb63f1d764ca67053174d9da93dacd616d0b80b5f2e53174"
+    },
+    "MiniGameVoice/ja/GD-OM056.wav": {
+      "length": 213804,
+      "sha256": "f8db0eda3b149e2c25df53b23020a6a7032207765469b85e465964d66a0709f7"
+    },
+    "MiniGameVoice/ja/GD-OM057.wav": {
+      "length": 288044,
+      "sha256": "62169a431ef8601619ff62bc53c6bc745e602b5563111ab6dd6f96d35261e17d"
+    },
+    "MiniGameVoice/ja/GD-OM058.wav": {
+      "length": 249644,
+      "sha256": "1304035dcb4298d9fac9c30171a4b7746d5e36334bf9e3bd75627c04d85bcb37"
+    },
+    "MiniGameVoice/ja/GD-OM059.wav": {
+      "length": 218924,
+      "sha256": "d9dfe7f568b13188c8bd2259d0e30ae9b37ec9a76592b75b5a29d91da8c27363"
+    },
+    "MiniGameVoice/ja/GD-OM060.wav": {
+      "length": 395564,
+      "sha256": "f7eca76778d4a7aa5f204a612de7262254b142ccb1f1a5e332fd81eab3fc3e53"
+    },
+    "MiniGameVoice/ja/GD-OM061.wav": {
+      "length": 206124,
+      "sha256": "80b1b315c6b121673faec096e08d80cfc423dab21a682f20aa61a51c79da0b8f"
+    },
+    "MiniGameVoice/ja/GD-OM062.wav": {
+      "length": 382764,
+      "sha256": "235acfa8497e86e971cbbdc69e485afd831046b85a2f1684502c7270bc8b16b9"
+    },
+    "MiniGameVoice/ja/GD-OM063.wav": {
+      "length": 234284,
+      "sha256": "c19eb5c547030efbf24623a2268efb46c16ba14c5df9773eaf3bf5c329039807"
+    },
+    "MiniGameVoice/ja/GD-OM064.wav": {
+      "length": 298284,
+      "sha256": "7e8ac82847230e6cdb8191c084ea056b891e548e369edebab5e29e4c15520bf1"
+    },
+    "MiniGameVoice/ja/GD-OM065.wav": {
+      "length": 293164,
+      "sha256": "6564b0dbe2b6d1065f0fdb0d0d47e22936525e33bed6fa4a273e228ddf50d125"
+    },
+    "MiniGameVoice/ja/GD-OM066.wav": {
+      "length": 262444,
+      "sha256": "b8e7fb5562840e85c95958083a25d8b53353452bb1499517d43227f460e50c8f"
+    },
+    "MiniGameVoice/ja/GD-OM067.wav": {
+      "length": 198444,
+      "sha256": "b39bc1b0524acb3a4eef424aa67ef97e80065744391378968d76c0a617f56312"
+    },
+    "MiniGameVoice/ja/GD-OM068.wav": {
+      "length": 377644,
+      "sha256": "bbee0fde2403701efc8c611789f88fe5fa4fbe3544608420975bce9f44bd13c6"
+    },
+    "MiniGameVoice/ja/GD-OM069.wav": {
+      "length": 213804,
+      "sha256": "43efe91485efb889e2ddba5f5b2b9e526a83582440cf35c80d53cb1225dc9f89"
+    },
+    "MiniGameVoice/ja/GD-OM070.wav": {
+      "length": 298284,
+      "sha256": "5514184ece254797e4bae37d7b851a8c68aae82b41d5cf68a13b0b5a6814cb4d"
+    },
+    "MiniGameVoice/ja/GD-OM071.wav": {
+      "length": 282924,
+      "sha256": "7d9bc9fc67dc9b12e50de70831465af1c8bfaa02324674755da9ed780910f7db"
+    },
+    "MiniGameVoice/ja/GD-OM072.wav": {
+      "length": 188204,
+      "sha256": "bccffdbd27903225fd6f1966bb9c5fb80096f806d6fcefa6556d05e00ec05bd0"
+    },
+    "MiniGameVoice/ja/GD-OM073.wav": {
+      "length": 257324,
+      "sha256": "d16ea80d0b0f027f2deb67533adb69d8672bdab71828e9eccc769622b547a800"
+    },
+    "MiniGameVoice/ja/GD-OM074.wav": {
+      "length": 364844,
+      "sha256": "724af57ac10d7312b14afdb5179c4d3f077005060fd584f023790b93a513cd50"
+    },
+    "MiniGameVoice/ja/GD-S001.wav": {
+      "length": 234284,
+      "sha256": "63e7e19ff212427e963eb5ea4cb6c8e22fc8519a307e790d20524e4c4aaa81e8"
+    },
+    "MiniGameVoice/ja/GD-S002.wav": {
+      "length": 285484,
+      "sha256": "237ddf2f335f194a49e5f4f85a525ddcd0d8a10191c4d084c8ea057b559eb2c4"
+    },
+    "MiniGameVoice/ja/GD-S003.wav": {
+      "length": 203564,
+      "sha256": "34b0552567dc477dd3a8cc8f35fd4b30ee8eedb22fc4c78de8ebc5003505efbf"
+    },
+    "MiniGameVoice/ja/GD-S004.wav": {
+      "length": 198444,
+      "sha256": "77c1538cea5d0ef03647df79232ac1a2bbd83333c27e6b41e210e0281f604085"
+    },
+    "MiniGameVoice/ja/GD-S005.wav": {
+      "length": 336684,
+      "sha256": "bb7a99b4dc4d1eedad3204e04b08308de1744aad76be62e23850ca7c35793442"
+    },
+    "MiniGameVoice/ja/GD-S006.wav": {
+      "length": 208684,
+      "sha256": "ee921e9d5c6d57b0b839c2b0a8da4c146ac5ba6bd759da9326b4dcda9bd589f7"
+    },
+    "MiniGameVoice/ja/GD-S007.wav": {
+      "length": 346924,
+      "sha256": "3c12ff8b2df2796287ee7696362f3fe6c086fd3d455d99581f3d864729ce3a2b"
+    },
+    "MiniGameVoice/ja/GD-S008.wav": {
+      "length": 144684,
+      "sha256": "bbace59168244b91671bc65b6b692d719e8e03a653113bd254a4fea31cda60ab"
+    },
+    "MiniGameVoice/ja/GD-S009.wav": {
+      "length": 282924,
+      "sha256": "19cc5369d045ea0bd99becea040a54ebbe7e3c2848294d38df07b28253ed4c28"
+    },
+    "MiniGameVoice/ja/GD-S010.wav": {
+      "length": 257324,
+      "sha256": "9975be2199c0c514681728eb43eb157f9b720468dbb69c66c1bf846f6aaa727c"
+    },
+    "MiniGameVoice/ja/GD-S011.wav": {
+      "length": 241964,
+      "sha256": "708689be97b5e3db20bcb10906e2563db0104871abf94c2ec8bdc372c4a4804e"
+    },
+    "MiniGameVoice/ja/GD-S012.wav": {
+      "length": 344364,
+      "sha256": "09edc398089b8136c61deff30e8b42c44e0dea4f26779997d1ae4f7091b40bbc"
+    },
+    "MiniGameVoice/ja/GD-S013.wav": {
+      "length": 367404,
+      "sha256": "5b970ab06ef849786c2cf3912afc6aa8eacf18b84eda239dae62953bcd0fef58"
+    },
+    "MiniGameVoice/ja/GD-S014.wav": {
+      "length": 231724,
+      "sha256": "51b25831477fa252db58561f68601b94bac927e8fc86ed75a6376a53dfc9b254"
+    },
+    "MiniGameVoice/ja/GD-S015.wav": {
+      "length": 195884,
+      "sha256": "18c945a8cf1a1d4df8f9c10721fe5d1fbc9c41b13379069f1855b09b44e48ec2"
+    },
+    "MiniGameVoice/ja/GD-S016.wav": {
+      "length": 259884,
+      "sha256": "28b854fbb52b435bab01980da85af4393c331bb5867d52271fc6af2f9a551816"
+    },
+    "MiniGameVoice/ja/GD-S017.wav": {
+      "length": 175404,
+      "sha256": "b040c37735f48ad56198f72b88ada3eb33c41d9242d66aa74f1801086b60cf19"
+    },
+    "MiniGameVoice/ja/GD-S018.wav": {
+      "length": 247084,
+      "sha256": "ba5a546642b0c5eef0f5f7b3a23e6dcf166361889b2149ed53bf0c531a0d2055"
+    },
+    "MiniGameVoice/ja/GD-S019.wav": {
+      "length": 318764,
+      "sha256": "48af928055e9eab150a19e83aa2f86360c44deb655722642ab92464fbda8de3e"
+    },
+    "MiniGameVoice/ja/GD-S020.wav": {
+      "length": 316204,
+      "sha256": "c8fd40ec0d25082548db6d15857ec0cfd5b8068bb8d3e4217e62deb822abe7bf"
+    },
+    "MiniGameVoice/ja/GD-S021.wav": {
+      "length": 193324,
+      "sha256": "a840f9c79a4201d4e9a59612763eaacfb429892dc1594979f1e5696b7cc53094"
+    },
+    "MiniGameVoice/ja/GD-S022.wav": {
+      "length": 311084,
+      "sha256": "7150a4fee594f000ada8c58cf6b823ee06328941787e25100e193a85fcc4fd34"
+    },
+    "MiniGameVoice/ja/GD-S023.wav": {
+      "length": 119084,
+      "sha256": "eaab721f103d4c786a42e96fbc47c26a94c360899ad144fd9738a66ad422a61d"
+    },
+    "MiniGameVoice/ja/GD-S024.wav": {
+      "length": 293164,
+      "sha256": "eb318206aaddfab8583927b300646be39151106caef7406f10e4b607600d3cc0"
+    },
+    "MiniGameVoice/payload.json": {
+      "length": 62877,
+      "sha256": "ef8d3a55f8d8b38e1190b953d4255b820797b34f40d5595eca79d7dddb2334f3"
+    },
+    "MiniGameVoice/zh/GD-CH001.wav": {
+      "length": 199724,
+      "sha256": "950e738d218fcddbd6a28a6260f04964ededfd7f247aea704f30a37305555860"
+    },
+    "MiniGameVoice/zh/GD-CH002.wav": {
+      "length": 147244,
+      "sha256": "4ee9245b6aa77f8d1bbb89c3870e6e8f317b0007a2faeb1cc3bdee50b824709e"
+    },
+    "MiniGameVoice/zh/GD-CH003.wav": {
+      "length": 238124,
+      "sha256": "068e744b6048752c0fb9393c742a127cf3cf7ddb0feb9f18070f725e65b10359"
+    },
+    "MiniGameVoice/zh/GD-CH004.wav": {
+      "length": 238124,
+      "sha256": "54edca4c51012412d21f1d32249070f25ade61f261df15afd7202b288265284c"
+    },
+    "MiniGameVoice/zh/GD-CH005.wav": {
+      "length": 234284,
+      "sha256": "0b30618d32546dd7d36afbd811ff051a72d24178e7367005030945669f1c3ddc"
+    },
+    "MiniGameVoice/zh/GD-CH006.wav": {
+      "length": 257324,
+      "sha256": "ad7c819b7fdbfcfaeceff1298957421120109d70e88b0730c981dddcf6c0d3dd"
+    },
+    "MiniGameVoice/zh/GD-CH007.wav": {
+      "length": 303404,
+      "sha256": "9aa009723e7e64e360352e07581a59b4f7fef2d2ea79936775732744f103b6b9"
+    },
+    "MiniGameVoice/zh/GD-CH008.wav": {
+      "length": 208684,
+      "sha256": "da0c3dd1990f5a50855ecbcb0f4d4db38a1e5ab06d6f297cc0d3b8e2348667e4"
+    },
+    "MiniGameVoice/zh/GD-CH009.wav": {
+      "length": 140844,
+      "sha256": "c5c22609e22fc1034f0f6659c1a1eacec73fc151befbdf0d8a32a605a5375ec3"
+    },
+    "MiniGameVoice/zh/GD-CH010.wav": {
+      "length": 169004,
+      "sha256": "b3ba9e1082a1277a146a60ff15574df85deabf2e51df76508fa308bac712c569"
+    },
+    "MiniGameVoice/zh/GD-CH011.wav": {
+      "length": 161324,
+      "sha256": "e2d6a75ade23040c8c6e84ccd0f12f10b189ba7069e5dc4c1a113cd51aae8573"
+    },
+    "MiniGameVoice/zh/GD-CH012.wav": {
+      "length": 157484,
+      "sha256": "e11ca0376dc7f4d6edf242498df4d2b35fc7ad969ede3c244b66285c8a9d8b60"
+    },
+    "MiniGameVoice/zh/GD-CH013.wav": {
+      "length": 160044,
+      "sha256": "6926a381ddf985a74036abfd89caacd00fa7a97eba186c0b1b3ef4a38621dc17"
+    },
+    "MiniGameVoice/zh/GD-CH014.wav": {
+      "length": 189484,
+      "sha256": "bf20c92e25824ffda4c2d6a29b34f1eac06b91f576990e83207e6cc4ff561274"
+    },
+    "MiniGameVoice/zh/GD-CH015.wav": {
+      "length": 157484,
+      "sha256": "e2418c00093300774c41bfa2b53c9e8c97343d4cdc7367056c05599b9746c1ee"
+    },
+    "MiniGameVoice/zh/GD-CH016.wav": {
+      "length": 248364,
+      "sha256": "e3045b257e576733ccd94f7658578ac0dd5cc526466e58a083afad04a5f09de4"
+    },
+    "MiniGameVoice/zh/GD-CH017.wav": {
+      "length": 226604,
+      "sha256": "ef317c3a7037478579144a7e53e38d13f1a7c8bdaf9badba75ca525f99e76d64"
+    },
+    "MiniGameVoice/zh/GD-CH018.wav": {
+      "length": 211244,
+      "sha256": "396455324bba200498419ef74bb6bd19a0bd856cda69f02509c519109afbbc7f"
+    },
+    "MiniGameVoice/zh/GD-CH019.wav": {
+      "length": 206124,
+      "sha256": "3b74811e0f8ab0ae2be2d50db97c51137cb63dda2be4ef65286bff127c569ce5"
+    },
+    "MiniGameVoice/zh/GD-CH020.wav": {
+      "length": 238124,
+      "sha256": "6be62b5dd6e8797173d09085009cf2a531ea531036a6916a4c611f3349108478"
+    },
+    "MiniGameVoice/zh/GD-CH021.wav": {
+      "length": 120364,
+      "sha256": "ed05af78ea6c268ca40d3de1121568580b6422ac81b5157f24c559350b4e205b"
+    },
+    "MiniGameVoice/zh/GD-CH022.wav": {
+      "length": 249644,
+      "sha256": "643286284dd059a48f76a3c226134f281911a015cbcb98ef5372751eea122f45"
+    },
+    "MiniGameVoice/zh/GD-CH023.wav": {
+      "length": 229164,
+      "sha256": "d499e3e84a4dea7ff61f74e29757e48e16212347d0999560015baf59964f7a50"
+    },
+    "MiniGameVoice/zh/GD-CH024.wav": {
+      "length": 226604,
+      "sha256": "aeacb614ca9ac2bb462aeb5acea3679348259a6309a8008e4abe8f4b32c776f6"
+    },
+    "MiniGameVoice/zh/GD-CH025.wav": {
+      "length": 180524,
+      "sha256": "f4b7f83acc1d936234378e6942a5988d2f1147620c6ba1fe783a81aca64834c0"
+    },
+    "MiniGameVoice/zh/GD-CH026.wav": {
+      "length": 208684,
+      "sha256": "a4a9685794b0ddf5927a107871db21ef50e94bfbff009ef320a1c724f7fee050"
+    },
+    "MiniGameVoice/zh/GD-CH027.wav": {
+      "length": 169004,
+      "sha256": "41fd3ff16dac8ee22df61e727772c80b33147fc235ef871ed5dc59ee1d5e2fdd"
+    },
+    "MiniGameVoice/zh/GD-CH028.wav": {
+      "length": 161324,
+      "sha256": "77788d53d70bf8ad10bfcfe7f83ac50d79ad747cce6f4ce31d4fbaa6d2b7c676"
+    },
+    "MiniGameVoice/zh/GD-CH029.wav": {
+      "length": 126764,
+      "sha256": "a4c1d89ec0f9fe529e8586bff57f84c4201a0e4dacbe8d6e27b39709a4e0e7a8"
+    },
+    "MiniGameVoice/zh/GD-CH030.wav": {
+      "length": 154924,
+      "sha256": "6a5116fcbdc1d4eb4c2a1d69747df5158c3d77220580e02f158401d96957fe49"
+    },
+    "MiniGameVoice/zh/GD-CH031.wav": {
+      "length": 222764,
+      "sha256": "20d8eb664b72f14335f5a62774164f53d087174be9bea5ab6be55d96e69490fa"
+    },
+    "MiniGameVoice/zh/GD-CH032.wav": {
+      "length": 180524,
+      "sha256": "f71ad1ce7089ed84776c11b69c28773a2f139c4f9c5a00e5c508e5341c04b155"
+    },
+    "MiniGameVoice/zh/GD-CH033.wav": {
+      "length": 175404,
+      "sha256": "7f38a415978d44d5832f917a08129331520f23e9a676eece6d97e7c07e91cf0b"
+    },
+    "MiniGameVoice/zh/GD-CH034.wav": {
+      "length": 231724,
+      "sha256": "22915d5c37eecb3963870878ba5a1c838adf0c40d0cff466fdab8c297f6a533d"
+    },
+    "MiniGameVoice/zh/GD-CH035.wav": {
+      "length": 169004,
+      "sha256": "a6019397fa646fe7ab4cdd078519ad07fafc9e59d429c7cfee9a5161703e8cca"
+    },
+    "MiniGameVoice/zh/GD-CH036.wav": {
+      "length": 222764,
+      "sha256": "0021aef5676caccd192428db91c863075d054fd9411b45a7865b511a423c3980"
+    },
+    "MiniGameVoice/zh/GD-CH037.wav": {
+      "length": 57644,
+      "sha256": "06d9abe494bd4f84dc74b80b3c1322f54e11a2c30ce1daa9487955a02d890ba9"
+    },
+    "MiniGameVoice/zh/GD-CH038.wav": {
+      "length": 171564,
+      "sha256": "f576a5a5a3432a0b306ee12c42b4bc53af037527c3f8769357b6a24d58b854f1"
+    },
+    "MiniGameVoice/zh/GD-CH039.wav": {
+      "length": 169004,
+      "sha256": "77701a2fc45d0060bf6c3c6fce33707779de921e27433b723e34de50e933da12"
+    },
+    "MiniGameVoice/zh/GD-CH040.wav": {
+      "length": 175404,
+      "sha256": "e0cbf5f3fe9cd94c23f469ba5a1531c88469a66799b2e11dc3b649bc015d316e"
+    },
+    "MiniGameVoice/zh/GD-CH041.wav": {
+      "length": 157484,
+      "sha256": "87f42127bbd00d2cc2d3ddc6d6ff54028d4b813c2ea6dd0e9de88f862d0d1833"
+    },
+    "MiniGameVoice/zh/GD-CH042.wav": {
+      "length": 199724,
+      "sha256": "9b3feb7287872c6b8fde1c03544c8aed16f92a13a4f2b5cda276abc2a6dce62f"
+    },
+    "MiniGameVoice/zh/GD-CH043.wav": {
+      "length": 92204,
+      "sha256": "aaacb22b71d1df42196b6c399dc888866b2b01875d7de2bf507b09131b9fe433"
+    },
+    "MiniGameVoice/zh/GD-CH044.wav": {
+      "length": 157484,
+      "sha256": "cea968d94e9b5add400650df31486c13860aaf9da9623cdf2aeae59499de1483"
+    },
+    "MiniGameVoice/zh/GD-CH045.wav": {
+      "length": 180524,
+      "sha256": "28b765a47a459869f7b59d3c43ac5913e0f2cc27a1099059b0d3e57ee6484be8"
+    },
+    "MiniGameVoice/zh/GD-CH046.wav": {
+      "length": 254764,
+      "sha256": "cf660a0993f5e4cb570e11a31b349aa154e0b9b0eae92930ef54683d11885276"
+    },
+    "MiniGameVoice/zh/GD-CH047.wav": {
+      "length": 245804,
+      "sha256": "6e1f82d16d00b508d0f858b0a8e31a0f3285bf1cb1bca5fde5054f5a2c5a0bff"
+    },
+    "MiniGameVoice/zh/GD-CH048.wav": {
+      "length": 231724,
+      "sha256": "81e4b6d0db1278e7098ace0d7a69ca587c132ba1c54f81e728e14cfcd0f636e0"
+    },
+    "MiniGameVoice/zh/GD-CH049.wav": {
+      "length": 194604,
+      "sha256": "7c55c2bd3a4ef8f486a47ed1d7101e33d71d1443c665e8f138f65e4491b1ece2"
+    },
+    "MiniGameVoice/zh/GD-CH050.wav": {
+      "length": 154924,
+      "sha256": "e7e5a640c4fb83593944bcb444f5f529bcdbcb786fb9d9f9008f0edb74993cde"
+    },
+    "MiniGameVoice/zh/GD-CH051.wav": {
+      "length": 226604,
+      "sha256": "077df382dbfaeeea27a535a166d9fe9a02307e97f794444a2caff667c9080495"
+    },
+    "MiniGameVoice/zh/GD-CH052.wav": {
+      "length": 243244,
+      "sha256": "5554c56e27f0b0b90da774486ec9f98f2f88c2dd0bccc74b93d2e0f0654aefcf"
+    },
+    "MiniGameVoice/zh/GD-CH053.wav": {
+      "length": 208684,
+      "sha256": "a921cf72543331d180b3bd9731babc180c9ee1b5a2f89fb4320e43a8585ff787"
+    },
+    "MiniGameVoice/zh/GD-CH054.wav": {
+      "length": 147244,
+      "sha256": "0fd524bdfd3c6669152965bcbcd2788b08ba6ef96740bb65f5f38ea0106e14ab"
+    },
+    "MiniGameVoice/zh/GD-CH055.wav": {
+      "length": 84524,
+      "sha256": "04389ec55c6febc50b5d3b1b92cc3aaa6507f5fc80bbac7d22113bd09dafbb54"
+    },
+    "MiniGameVoice/zh/GD-CH056.wav": {
+      "length": 94764,
+      "sha256": "5305ae71c51abb816fa3b3b8808a0400e3d2bf712b1a005ed5cd60238d53eba4"
+    },
+    "MiniGameVoice/zh/GD-CH057.wav": {
+      "length": 263724,
+      "sha256": "1983961c99e7d9af8f3da6f844d4d3fd504048c804449ff925bb1e60a37026fc"
+    },
+    "MiniGameVoice/zh/GD-CH058.wav": {
+      "length": 254764,
+      "sha256": "ca1e03e519e006e9ec0d62e8dd62b623061d4824b3b4c81b95f17453dba5ce70"
+    },
+    "MiniGameVoice/zh/GD-CH059.wav": {
+      "length": 222764,
+      "sha256": "1efae05a24a098c16233cd06273438df7dff7247ba84569915f177e4041e3733"
+    },
+    "MiniGameVoice/zh/GD-CH060.wav": {
+      "length": 145964,
+      "sha256": "5f9d35d4b95439b2b6ab15a4ece7de58908370eff5cf67ab7ac209e950a9ad93"
+    },
+    "MiniGameVoice/zh/GD-CH061.wav": {
+      "length": 185644,
+      "sha256": "ae8afb20c3d321cd78a12548aefc539d285fe967513e4a0c7eff88ceb151ffdf"
+    },
+    "MiniGameVoice/zh/GD-CH062.wav": {
+      "length": 157484,
+      "sha256": "321cacf6fe2202d13cf982df5733733bd9e95f4ac61b35200fbfafdacd082f71"
+    },
+    "MiniGameVoice/zh/GD-CH063.wav": {
+      "length": 206124,
+      "sha256": "3757c0d65cf1260f4d8285df3683451268935ff58d3cdbb3257053a6205f2c61"
+    },
+    "MiniGameVoice/zh/GD-CH064.wav": {
+      "length": 208684,
+      "sha256": "4a13659fbf7c3083928a57955926d7fa9d41cee1999e3758e6bcd3ae889c840f"
+    },
+    "MiniGameVoice/zh/GD-CH065.wav": {
+      "length": 226604,
+      "sha256": "cc98b952d4d068f2bca02d1d1a1488359a0e68bcd306298258fb6c807627296f"
+    },
+    "MiniGameVoice/zh/GD-CH066.wav": {
+      "length": 222764,
+      "sha256": "1aa6f550da3a88578f896dd15e61908ddc383fbf5e547c40594ed0e6eade0ca0"
+    },
+    "MiniGameVoice/zh/GD-CH067.wav": {
+      "length": 131884,
+      "sha256": "189172e8305ff7663a1d893e9d3da968ea3cca17e1dab0ca8fa068170a27f1e9"
+    },
+    "MiniGameVoice/zh/GD-CH068.wav": {
+      "length": 329004,
+      "sha256": "c0e28fd6a6c6ed65a50bfc6e0ecf83b7b92e05e458f5ecc5c082cb82ce61d3ef"
+    },
+    "MiniGameVoice/zh/GD-CH069.wav": {
+      "length": 231724,
+      "sha256": "ef9c69becebc56a9730a4904be5659522de6ae9c833a17193011e881cfccab0d"
+    },
+    "MiniGameVoice/zh/GD-CH070.wav": {
+      "length": 201004,
+      "sha256": "306fae7f46c60ba34881e6f8fb31ef39bf52061de79bc7906534384180876068"
+    },
+    "MiniGameVoice/zh/GD-CH071.wav": {
+      "length": 329004,
+      "sha256": "b8f1c6b3e3787af65dfd69ee1acb5174d82747f32bd06aef7b8f1055d39904db"
+    },
+    "MiniGameVoice/zh/GD-CH072.wav": {
+      "length": 271404,
+      "sha256": "84e7f70ef6142c544c21c0438a91ef8b73dbc615ee60086cc0272c4cfded927a"
+    },
+    "MiniGameVoice/zh/GD-CH073.wav": {
+      "length": 282924,
+      "sha256": "8ac78cd08c0ea12fe80cfbfae20025c06c528db046798312259af78427c20bba"
+    },
+    "MiniGameVoice/zh/GD-CH074.wav": {
+      "length": 203564,
+      "sha256": "547145a3aead7f99ef12cc3a3aad5e4796192501c1b4d930513edd226a90e76f"
+    },
+    "MiniGameVoice/zh/GD-CH075.wav": {
+      "length": 243244,
+      "sha256": "cd268d597dc9c9f784077d69d7f7908e2f05c16d7513fd45600a1c8c1280cd3b"
+    },
+    "MiniGameVoice/zh/GD-CH076.wav": {
+      "length": 234284,
+      "sha256": "e049d81b180b8a3794e306eef4a9b1d8b72320c18daac7cac68bbc4a9cf2feb2"
+    },
+    "MiniGameVoice/zh/GD-CH077.wav": {
+      "length": 234284,
+      "sha256": "61d7021da4fefe487f1d920e2368fb16c9158f789b99b374987ce808e8baaa02"
+    },
+    "MiniGameVoice/zh/GD-CH078.wav": {
+      "length": 289324,
+      "sha256": "779a29086bf12dd992af3dc16cf60f9becec15a817d4cdfedb06dadc815a5cb3"
+    },
+    "MiniGameVoice/zh/GD-CH079.wav": {
+      "length": 289324,
+      "sha256": "579ae1a18e8adcd73c446759dd17b8010b700a19d1939f4ba739e765e7d86033"
+    },
+    "MiniGameVoice/zh/GD-CH080.wav": {
+      "length": 262444,
+      "sha256": "cf39c479637bfc2b4096db765e3b639dee255c7e35b285b67849ffaaf3e47099"
+    },
+    "MiniGameVoice/zh/GD-CH081.wav": {
+      "length": 208684,
+      "sha256": "c2068a67ab867d9590c0e2a86dc66873cdfe62df3e6679539e91d7fbc6f80374"
+    },
+    "MiniGameVoice/zh/GD-CH082.wav": {
+      "length": 211244,
+      "sha256": "b48c35f9af67bf1dc19499307ff9e66e115ea0ecb8c885692feec58ddac4bc6b"
+    },
+    "MiniGameVoice/zh/GD-CH083.wav": {
+      "length": 271404,
+      "sha256": "b58abae665979995f01d77e562e6940b7e86ce3ef292d6ec61c9e2e345cddc3a"
+    },
+    "MiniGameVoice/zh/GD-CH084.wav": {
+      "length": 236844,
+      "sha256": "cd5e5ddfa0169443ced6ebb3757ee5d076e95c11e4e086b4aea1364232c9889a"
+    },
+    "MiniGameVoice/zh/GD-OM001.wav": {
+      "length": 225324,
+      "sha256": "12b9acf9809597282c87d3cf22e4fcb63a5dcb69f53773418f30d1e81c52fcf5"
+    },
+    "MiniGameVoice/zh/GD-OM002.wav": {
+      "length": 225324,
+      "sha256": "4c57907696e3930fea33865e13169cd8649259069ca55c3c326a5a0fed922b02"
+    },
+    "MiniGameVoice/zh/GD-OM003.wav": {
+      "length": 294444,
+      "sha256": "a0e0ab356532f6c3cd5099b4b0237c596ed412fad410b83707ed1da92b1061c3"
+    },
+    "MiniGameVoice/zh/GD-OM004.wav": {
+      "length": 240684,
+      "sha256": "4b1438964c0486fdcb989a3371b0ed8605850da3c06bcdc90b183ea4bf129bd0"
+    },
+    "MiniGameVoice/zh/GD-OM005.wav": {
+      "length": 147244,
+      "sha256": "a579cd474229fa9c7d567b1f0f423ac5b55cb559af24fd0aeb0cb4f281b6acc0"
+    },
+    "MiniGameVoice/zh/GD-OM006.wav": {
+      "length": 238124,
+      "sha256": "f520872db1888f0aa955bcf87ff48563fb8b2d17a49e21c007d6377a8425c8ac"
+    },
+    "MiniGameVoice/zh/GD-OM007.wav": {
+      "length": 291884,
+      "sha256": "6c06e82df9eee436907266b5b4b7b3eac998161d8a0271f6ae8b492d002bf740"
+    },
+    "MiniGameVoice/zh/GD-OM008.wav": {
+      "length": 163884,
+      "sha256": "929136b3b6e9e6dbb72a60757fb4b59bf5068fd7d9b34b4925b3d168ab838560"
+    },
+    "MiniGameVoice/zh/GD-OM009.wav": {
+      "length": 245804,
+      "sha256": "40bcdf4b4cc3aebf62ed205a781a483b5769c53d0e5fb45ea91e121f9da6a1a2"
+    },
+    "MiniGameVoice/zh/GD-OM010.wav": {
+      "length": 217644,
+      "sha256": "7854270d944bc79f90ef04460e93af8bb0e22e0b0131f88e7bdbfb18185ebcbd"
+    },
+    "MiniGameVoice/zh/GD-OM011.wav": {
+      "length": 154924,
+      "sha256": "0bf8eb49e04e883e557fbbf3f000191c48d698e6d8b15e16272ef8a81c459684"
+    },
+    "MiniGameVoice/zh/GD-OM012.wav": {
+      "length": 180524,
+      "sha256": "3f78ba2dd9a966658425d75af84d7c2c0fd30859ebb09e85176f045767644dc5"
+    },
+    "MiniGameVoice/zh/GD-OM013.wav": {
+      "length": 201004,
+      "sha256": "37cd769e70b7fc3f9bb203a488f55a2b1a114e0dfc45859c28f732b324b90797"
+    },
+    "MiniGameVoice/zh/GD-OM014.wav": {
+      "length": 171564,
+      "sha256": "609493dddb0cc9cc00af77fafc51c10d1be4241c6baa3056f7abecae23b80ea3"
+    },
+    "MiniGameVoice/zh/GD-OM015.wav": {
+      "length": 147244,
+      "sha256": "3ab7e39b21f19085fdc712e246d3562aaea8682108e75c7968e58d57bfd22a1e"
+    },
+    "MiniGameVoice/zh/GD-OM016.wav": {
+      "length": 175404,
+      "sha256": "83c81ab273e7a61e23424244511bb83d77c07cb79e586f9e5e30bfa5e9021161"
+    },
+    "MiniGameVoice/zh/GD-OM017.wav": {
+      "length": 248364,
+      "sha256": "b7fba50339229404f20005dac87c185163c3d87dd149baf8d6ed070d31fae656"
+    },
+    "MiniGameVoice/zh/GD-OM018.wav": {
+      "length": 169004,
+      "sha256": "942cb2dd4f1c73aec59d05b6101333d9944933f6f63f95b4de9793e1ad20b281"
+    },
+    "MiniGameVoice/zh/GD-OM019.wav": {
+      "length": 186924,
+      "sha256": "352a853f494f1c9a3ad97aa766e2e0fee5a9f8a5f76fe0b1f2e565888a2daeb8"
+    },
+    "MiniGameVoice/zh/GD-OM020.wav": {
+      "length": 197164,
+      "sha256": "892c8b703a5b4a5b04828849b5422ebfa3c3f099fd076c987309ad7fb99f5fdb"
+    },
+    "MiniGameVoice/zh/GD-OM021.wav": {
+      "length": 83244,
+      "sha256": "80052a9c1765a88eb1de41e85f2457a62a0f0bdfee243b16241765c91fa281ac"
+    },
+    "MiniGameVoice/zh/GD-OM022.wav": {
+      "length": 157484,
+      "sha256": "2fed9eb67f14d0441a147aafb213244f204c59654310c513e796c6b436454311"
+    },
+    "MiniGameVoice/zh/GD-OM023.wav": {
+      "length": 135724,
+      "sha256": "8452473e930d2a193a4fc814516d3a63a695d9c12040ee02a9dbb1d1ba5987d5"
+    },
+    "MiniGameVoice/zh/GD-OM024.wav": {
+      "length": 180524,
+      "sha256": "ba964596e80560c07f378b47d091cc6128c5723a60bbcd7b1c811becdfbb3c47"
+    },
+    "MiniGameVoice/zh/GD-OM025.wav": {
+      "length": 206124,
+      "sha256": "f3ed07bb2208d8b5a1de223d4b614c7ca991eb698dfb22310e437a30c11cdb13"
+    },
+    "MiniGameVoice/zh/GD-OM026.wav": {
+      "length": 177964,
+      "sha256": "c92267541736871800f0fbaf87eb15c4722078ee16b2750f68e87dc89cb27815"
+    },
+    "MiniGameVoice/zh/GD-OM027.wav": {
+      "length": 122924,
+      "sha256": "42fe297f4da661fc7f2b8dbf529c12558e43f3d93081487016a1a6bd46e9e65c"
+    },
+    "MiniGameVoice/zh/GD-OM028.wav": {
+      "length": 147244,
+      "sha256": "eb63bdf0980e106c4cf8a63102e53bf7b75ade87106817222fe6f063587579e1"
+    },
+    "MiniGameVoice/zh/GD-OM029.wav": {
+      "length": 175404,
+      "sha256": "0f8c860c6ac268812cbc22a00572eff17e512da700e542168a8b7a33ea516b9b"
+    },
+    "MiniGameVoice/zh/GD-OM030.wav": {
+      "length": 212524,
+      "sha256": "baeb098e1a5c0e0646e7209e210c0e6b07e7f18269a4c38fc344ef2a3f516d26"
+    },
+    "MiniGameVoice/zh/GD-OM031.wav": {
+      "length": 131884,
+      "sha256": "a35be67885239cdc1c4da99ca8eea3084c993e2d800e9666423338f1ad8d3438"
+    },
+    "MiniGameVoice/zh/GD-OM032.wav": {
+      "length": 183084,
+      "sha256": "31100f05da8ebb19ed5712cefe75e22789c07164428f675adb8eada00cbd3be5"
+    },
+    "MiniGameVoice/zh/GD-OM033.wav": {
+      "length": 138284,
+      "sha256": "dec45cf419e81b91dadd872400c7597af8841f0dd5d6d46cc1ee83014f2c5a4e"
+    },
+    "MiniGameVoice/zh/GD-OM034.wav": {
+      "length": 126764,
+      "sha256": "e5e24c8bf689a67a608a0989a71f2fa5d9e3d8905dc18653cca209fab1ac3ef2"
+    },
+    "MiniGameVoice/zh/GD-OM035.wav": {
+      "length": 147244,
+      "sha256": "b7e7b1950da6adf84f53dd231983396b7134ef109a24333971aa5709836f4898"
+    },
+    "MiniGameVoice/zh/GD-OM036.wav": {
+      "length": 172844,
+      "sha256": "93f4626fba08b808e2f8dc1c67608490dd3347b1eccd9a15b60f22d1d0b6c309"
+    },
+    "MiniGameVoice/zh/GD-OM037.wav": {
+      "length": 163884,
+      "sha256": "f19f256a4853a2a21f7c2b74b1038c905c3c681d69849e0a364486368f86110b"
+    },
+    "MiniGameVoice/zh/GD-OM038.wav": {
+      "length": 120364,
+      "sha256": "e5ed2f2f1bf5debfd87ff3a313ffc3bb12bf91a499128a4e1b248f210b1dd9c3"
+    },
+    "MiniGameVoice/zh/GD-OM039.wav": {
+      "length": 194604,
+      "sha256": "8a58837a5d17d7cfd52a3108fde8c7045b029e434db0f0c1d1486a1f491d722e"
+    },
+    "MiniGameVoice/zh/GD-OM040.wav": {
+      "length": 94764,
+      "sha256": "2b0d83722b0429d0efd527129f123db29decb525ce47d7f58d8781f4fd151bb2"
+    },
+    "MiniGameVoice/zh/GD-OM041.wav": {
+      "length": 124204,
+      "sha256": "7fe66d5ad56eb1d539e8dec3601ffd026d6080ffaf77d5368f467970ea245a0f"
+    },
+    "MiniGameVoice/zh/GD-OM042.wav": {
+      "length": 197164,
+      "sha256": "fa5f34f2097ba0e69d54955fbe2fb256175787956efb093903a08f75b794da94"
+    },
+    "MiniGameVoice/zh/GD-OM043.wav": {
+      "length": 112684,
+      "sha256": "3cb7d46eb5adf2c496b59f07ccbceadccd6ca53101648b3b418ef0c13a7c4134"
+    },
+    "MiniGameVoice/zh/GD-OM044.wav": {
+      "length": 197164,
+      "sha256": "17f376b246d1f229ac39e6aee3031c18c7a4c3b83ae9a687a8f58cdb67fd8b74"
+    },
+    "MiniGameVoice/zh/GD-OM045.wav": {
+      "length": 106284,
+      "sha256": "d48b301efaaf940f47ada7f76ec821b8efeca73eaa00caa307e99c3281140e6b"
+    },
+    "MiniGameVoice/zh/GD-OM046.wav": {
+      "length": 180524,
+      "sha256": "969ab1aa3dc5158e615092687c6bb38e4136a077adcb7a2966dff6bbf20bcfc2"
+    },
+    "MiniGameVoice/zh/GD-OM047.wav": {
+      "length": 163884,
+      "sha256": "8c8e6c0a2764123b0362276c83610cf628539028e44af283222b944f06168c9a"
+    },
+    "MiniGameVoice/zh/GD-OM048.wav": {
+      "length": 89644,
+      "sha256": "7e63416b5da160870525c20462a266a1e18025d49dfd458350ddfeb8f9ddcfa1"
+    },
+    "MiniGameVoice/zh/GD-OM049.wav": {
+      "length": 262444,
+      "sha256": "8ae8e970235d20b90f31102a601f45b547e9e31c1d403bb568df6e4ef8b08f10"
+    },
+    "MiniGameVoice/zh/GD-OM050.wav": {
+      "length": 225324,
+      "sha256": "312334e79d5e1d8b97fadaf7e797741e842a43fac8cae8d980e55431a521d397"
+    },
+    "MiniGameVoice/zh/GD-OM051.wav": {
+      "length": 308524,
+      "sha256": "6fc483a9c9ba5af6f144b086654deaf99f25b3f6b4ca5ad7b0ce49f2dda83fde"
+    },
+    "MiniGameVoice/zh/GD-OM052.wav": {
+      "length": 177964,
+      "sha256": "2807fb168da65d744f33295e0dbf3c0c2ab73a6a2c51532b24216bd201cc1d06"
+    },
+    "MiniGameVoice/zh/GD-OM053.wav": {
+      "length": 249644,
+      "sha256": "d031f3d6b60c1275f456bda65ec99a13000fa8e528d5730d0cbd3f25c75d7f6e"
+    },
+    "MiniGameVoice/zh/GD-OM054.wav": {
+      "length": 238124,
+      "sha256": "44e7ffbbff0ed6a08069b1737b151fd561bcc3b3abc86f0542c6e5eea9e51d38"
+    },
+    "MiniGameVoice/zh/GD-OM055.wav": {
+      "length": 154924,
+      "sha256": "25dd1a0e90332d75719d7f1737f31a029d490f0e4ab471dec97e543b4d07182a"
+    },
+    "MiniGameVoice/zh/GD-OM056.wav": {
+      "length": 206124,
+      "sha256": "f1df1b46c06c48c3f918182934c12ffb8331906751fd4af6082591c7e379583f"
+    },
+    "MiniGameVoice/zh/GD-OM057.wav": {
+      "length": 203564,
+      "sha256": "c22c1989058e20db2572812bce93218841bbbc09ec1a5d8d244fb24e17603c38"
+    },
+    "MiniGameVoice/zh/GD-OM058.wav": {
+      "length": 240684,
+      "sha256": "88c3b7673553814459913439b1e68b76d64321acb1700552402ed9c50693660c"
+    },
+    "MiniGameVoice/zh/GD-OM059.wav": {
+      "length": 185644,
+      "sha256": "8b115c2a09674dac9981b8da8677d30c982a1c5ffdcdab893b521b051451b9bf"
+    },
+    "MiniGameVoice/zh/GD-OM060.wav": {
+      "length": 134444,
+      "sha256": "1f5fe289415f5656f8ec8b179140f33a3003b18d822d67608a23611c8ebf9fb9"
+    },
+    "MiniGameVoice/zh/GD-OM061.wav": {
+      "length": 194604,
+      "sha256": "6b8c065e8c22370e4586e2fdbc34471803952f6327e2b243a3a99355d1b33391"
+    },
+    "MiniGameVoice/zh/GD-OM062.wav": {
+      "length": 262444,
+      "sha256": "be08eb4d89ccf6a3e54327f9137f27f541dbf0a5037df0dfcd07c6d5a7b08f96"
+    },
+    "MiniGameVoice/zh/GD-OM063.wav": {
+      "length": 215084,
+      "sha256": "a1be8639397fe0a67a92e8cb2bb5a538472bf15126c8dc54ff113d0fd34fbd61"
+    },
+    "MiniGameVoice/zh/GD-OM064.wav": {
+      "length": 285484,
+      "sha256": "2f9d0dcaea5c635d3dbf511232614d2044d58b90d9134736f46d76e8a218ccbb"
+    },
+    "MiniGameVoice/zh/GD-OM065.wav": {
+      "length": 206124,
+      "sha256": "958c68923cd005f8f3f1c49196d7cf9a8b0220a956e75876ffc442c3df6067be"
+    },
+    "MiniGameVoice/zh/GD-OM066.wav": {
+      "length": 175404,
+      "sha256": "77d5e6ddb397c3ebcd8484c375c7d34bba95a34557f76c7190f2bd07dbc610ae"
+    },
+    "MiniGameVoice/zh/GD-OM067.wav": {
+      "length": 135724,
+      "sha256": "d8b17eeeb7f753c5de66a507793623f09bb3ce5259790246a64d4b52a6e9e311"
+    },
+    "MiniGameVoice/zh/GD-OM068.wav": {
+      "length": 262444,
+      "sha256": "e4350b2ee1bc62eabda5ec15c2ff068569ac84dc598969bd919c3b437413ef3f"
+    },
+    "MiniGameVoice/zh/GD-OM069.wav": {
+      "length": 169004,
+      "sha256": "df03c130f62da3a8daf50430b81a40f617584126f4d88c7ede1608eedb8076ea"
+    },
+    "MiniGameVoice/zh/GD-OM070.wav": {
+      "length": 194604,
+      "sha256": "248c851b2d495eb9620e6234b8697ba10ba65b45c70127a37a4ec7bb4991e356"
+    },
+    "MiniGameVoice/zh/GD-OM071.wav": {
+      "length": 220204,
+      "sha256": "7e8d1058bb63e432fdbdd821ea90e018e7ba20e97d4b45cbd6da649e1ba5f686"
+    },
+    "MiniGameVoice/zh/GD-OM072.wav": {
+      "length": 211244,
+      "sha256": "75e51b60abe98bf42178760002e6314f283b7f10edc2569a4736a81716ecdbd9"
+    },
+    "MiniGameVoice/zh/GD-OM073.wav": {
+      "length": 122924,
+      "sha256": "e293f001c83d3612b9bc44a74846c760656fe143bb05e0dcda26251b945e758a"
+    },
+    "MiniGameVoice/zh/GD-OM074.wav": {
+      "length": 248364,
+      "sha256": "51059e862b6e34063f5624320f96558b839d514ba88f013c2ada84a552f2d0f1"
+    },
+    "MiniGameVoice/zh/GD-S001.wav": {
+      "length": 229164,
+      "sha256": "b47da955f3625df9aa7a6579d74db60354778cc6f223aa7b5a9f8efa97da6198"
+    },
+    "MiniGameVoice/zh/GD-S002.wav": {
+      "length": 211244,
+      "sha256": "4fc8ff6e8f60f7d4130552e77f3dd7606e6b1bcd2b7d8160fae2ba7ebf4acab1"
+    },
+    "MiniGameVoice/zh/GD-S003.wav": {
+      "length": 222764,
+      "sha256": "ec8ea92663c9e664abbbf43c2e08ca77662a478a7ed7b968c3aa249b33a1b31c"
+    },
+    "MiniGameVoice/zh/GD-S004.wav": {
+      "length": 189484,
+      "sha256": "96ffbec387259eb1c824f4ee6cb8435ec51c83443761bcc2d3e3e3206ff7f9d6"
+    },
+    "MiniGameVoice/zh/GD-S005.wav": {
+      "length": 226604,
+      "sha256": "0ab196ebc36271004e2893a73b2a67f85d37bc21842f029c391e032bada95918"
+    },
+    "MiniGameVoice/zh/GD-S006.wav": {
+      "length": 166444,
+      "sha256": "ce2b4989b6893486b9f343c1046fbd1722c236da71f81d9d8c717444acaed3df"
+    },
+    "MiniGameVoice/zh/GD-S007.wav": {
+      "length": 189484,
+      "sha256": "6c955a746dcc5fe33ca958b23e94bfd3fb5d1618cae17cba9629e183e3be8761"
+    },
+    "MiniGameVoice/zh/GD-S008.wav": {
+      "length": 134444,
+      "sha256": "f550943002eb1f8d4e5962685647f94830b3f4b75dc8b767dd359c99322414bb"
+    },
+    "MiniGameVoice/zh/GD-S009.wav": {
+      "length": 243244,
+      "sha256": "d4893f59e19245d2cbf755a394f9d053c10cba1b9721a497bb151011f17ce3d9"
+    },
+    "MiniGameVoice/zh/GD-S010.wav": {
+      "length": 234284,
+      "sha256": "bb8b325f9c3450d87160a698ce550a1036a19d8ccfe97356d2682cc52bffd4cf"
+    },
+    "MiniGameVoice/zh/GD-S011.wav": {
+      "length": 257324,
+      "sha256": "8d7bcec21c9dd8b0512c867ee504fb3288117d5f1b6664b3aa1f2b5c4dfb01ae"
+    },
+    "MiniGameVoice/zh/GD-S012.wav": {
+      "length": 353324,
+      "sha256": "a69338e1fb470f62b043be67131b77a605a9557667c8a70d93ca52631cb40acd"
+    },
+    "MiniGameVoice/zh/GD-S013.wav": {
+      "length": 220204,
+      "sha256": "065a73f82b7716bc7017dcb21555659478233562f5656e16b3127af098aa3d18"
+    },
+    "MiniGameVoice/zh/GD-S014.wav": {
+      "length": 180524,
+      "sha256": "38b4d896ddc883af99ab71662bbf2e3e520eea46947bc1c4313a481513d2344b"
+    },
+    "MiniGameVoice/zh/GD-S015.wav": {
+      "length": 152364,
+      "sha256": "90a4b7dc24495834579e2db0c84b6f479179f75bec7161bc0b85437a0bb09879"
+    },
+    "MiniGameVoice/zh/GD-S016.wav": {
+      "length": 161324,
+      "sha256": "1c8cd908d5fae7a71c8cdaa0b2ec2dbec44b37ac2d3039e58e41cca569c25f71"
+    },
+    "MiniGameVoice/zh/GD-S017.wav": {
+      "length": 163884,
+      "sha256": "7f2e9b222b708a63e62b8f6300bf471d61e921df920d365a729986fb6b61feca"
+    },
+    "MiniGameVoice/zh/GD-S018.wav": {
+      "length": 238124,
+      "sha256": "ec5d4f7ae91359da129c2b4a2a34beb3363d81935219361d2b440756393a934b"
+    },
+    "MiniGameVoice/zh/GD-S019.wav": {
+      "length": 189484,
+      "sha256": "ae463ac3a1551574ed34a41d88fb488999d721cac9e10004906fc090d82f0af9"
+    },
+    "MiniGameVoice/zh/GD-S020.wav": {
+      "length": 320044,
+      "sha256": "8a0ab6a81b3e0d67cb2a5facd821caee830acab8042d9669ba0527d2a617365c"
+    },
+    "MiniGameVoice/zh/GD-S021.wav": {
+      "length": 169004,
+      "sha256": "2681e0805998eea07fa0ac19e3d9e8e67642964a7cac45d39f4e3319ecb69efd"
+    },
+    "MiniGameVoice/zh/GD-S022.wav": {
+      "length": 249644,
+      "sha256": "cf989dfbbc662ddf827fcd269ec7c7804b6b3d722a073c9f413698a6e3ff3bb6"
+    },
+    "MiniGameVoice/zh/GD-S023.wav": {
+      "length": 106284,
+      "sha256": "8e84adab37b258a9d36dd099e686f5c20b1b9faa6b5188e4241e4be786a94b4e"
+    },
+    "MiniGameVoice/zh/GD-S024.wav": {
+      "length": 226604,
+      "sha256": "a37eb4c12ecdb0b9200c60ac250d2bf0c1fcef45984774df90410e1381e99282"
+    },
+    "OldMaidCards/back/card-back-v1.png": {
+      "length": 2612274,
+      "sha256": "7c065ea98221cb49bdcaa521cd45fe1c0aeb19315df9f64f5118022890ca146f"
+    },
+    "OldMaidCards/faces/10.png": {
+      "length": 1925475,
+      "sha256": "2456b5c562b5338677685e193b0fffb7abea92a535c1786132014643a393eb4a"
+    },
+    "OldMaidCards/faces/2.png": {
+      "length": 1991686,
+      "sha256": "afefce7fc9bb79c96afe9f3a26d89968264049aa6fd0d4323d4501c83e815596"
+    },
+    "OldMaidCards/faces/3.png": {
+      "length": 1975152,
+      "sha256": "0c7ed2947b8e91699b6006c46b3938720615728c3e4dba866ae1988cceef4dd0"
+    },
+    "OldMaidCards/faces/4.png": {
+      "length": 1925838,
+      "sha256": "b2a17c23f45db357ae0760da5197f2be093445e7d7ac18f5450b305ce6750a20"
+    },
+    "OldMaidCards/faces/5.png": {
+      "length": 1949555,
+      "sha256": "430945b17f99ece3b05d23e5a282a13c9341f2083f65647f8d45717c4cd381d6"
+    },
+    "OldMaidCards/faces/6.png": {
+      "length": 1862268,
+      "sha256": "af0cd735ac438ccbdcb9e2830a86e33c4dfe90608ba4796db316db137503c01e"
+    },
+    "OldMaidCards/faces/7.png": {
+      "length": 1875815,
+      "sha256": "ea61f6bd1763c32514792a6bd086e6beec93fbfa0e6ba2febfd204abb47052af"
+    },
+    "OldMaidCards/faces/8.png": {
+      "length": 1758175,
+      "sha256": "dac44a4c012ceea607fc53b9801ade0219eb1f2244a6853a643b73f8dfe0abf5"
+    },
+    "OldMaidCards/faces/9.png": {
+      "length": 1871240,
+      "sha256": "1464adbf3798566333853e6f4014665a5ecaa80f1f45b0f159b41af0719e3cee"
+    },
+    "OldMaidCards/faces/A.png": {
+      "length": 1936280,
+      "sha256": "24fb6974005af5279f68c5572cff7971181eace2f3fe8adad763554b56713358"
+    },
+    "OldMaidCards/faces/J.png": {
+      "length": 1949639,
+      "sha256": "ca1cb461ee063b4ab20da4a82f4a4cc56c42a6e5f05fc6b9bde5e0297bba3a51"
+    },
+    "OldMaidCards/faces/JOKER.png": {
+      "length": 1858925,
+      "sha256": "ac1d2d01ffb5c5f800e1c6af594f89d70d0e798b9c42d85786a3a378e35b68d2"
+    },
+    "OldMaidCards/faces/K.png": {
+      "length": 1913949,
+      "sha256": "1ecf218dedac8c46ce9295e13e781335fc02177d9209f32974dd31ff58ad7105"
+    },
+    "OldMaidCards/faces/Q.png": {
+      "length": 1868237,
+      "sha256": "90a5096d778faae77a32ef0d410a9f0ae353cddb3057a3f998e2a245229da3ad"
+    }
+  },
+  "pluginFiles": {
+    "ChessLibrary.dll": {
+      "length": 91136,
+      "sha256": "449648cce31f6406a7d981c937f21f4790ccf3229c6a02728bf012dbeeafac2d"
+    },
+    "Ardalis.SmartEnum.dll": {
+      "length": 13824,
+      "sha256": "ad046ea645e9a3d912530e900f134d3512c003473ce24196f65b315c26788520"
+    }
+  },
+  "provenance": {
+    "oldMaidApprovedScopeSha256": "3c58ae57c82a37ce38a0b251511fa58a77e060410f648f8b89b97f4fe045c5be",
+    "miniGameVoicePayloadSha256": "ef8d3a55f8d8b38e1190b953d4255b820797b34f40d5595eca79d7dddb2334f3"
+  }
+}

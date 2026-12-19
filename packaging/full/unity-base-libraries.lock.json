@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "lilith-unity-base-libraries/v1",
+  "unityVersion": "2021.3.45",
+  "fileName": "2021.3.45.zip",
+  "length": 1691340,
+  "sha256": "3cfde1613715c966cb8084087c37081ed5896871b39194d45a907a69dd7da9e5",
+  "sourceUri": "https://unity.bepinex.dev/libraries/2021.3.45.zip",
+  "targetPath": "BepInEx/unity-libs/2021.3.45.zip",
+  "fileCount": 66,
+  "expandedBytes": 4817920
+}
