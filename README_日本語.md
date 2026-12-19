@@ -2,9 +2,9 @@
 
 [繁體中文](README_繁體中文.md) · [简体中文](README_简体中文.md) · [English](README_EN.md) · [日本語](README_日本語.md)
 
-**Beta.5 をダウンロード** · [百度網盤](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666)（抽出コード `6666`）
+**Beta.5 をダウンロード** · [Google ドライブ](https://drive.google.com/drive/folders/10LsNTg5AIGjKjpfxn6LY58ZaDf69QMbN) · [百度網盤](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666)（抽出コード `6666`）
 
-百度版の本体は `.001` と `.002` を同じフォルダーにダウンロードし、7-Zip で `.001` を展開してください。[Windows での手順](docs/BETA5.md#baidu-split)
+Google ドライブの本体は単一の ZIP です。百度版の本体は `.001` と `.002` を同じフォルダーにダウンロードし、7-Zip で `.001` を展開してください。[Windows での手順](docs/BETA5.md#baidu-split)
 
 > [!IMPORTANT]
 > **Beta.4 はアンインストールせず、そのまま上書き更新できます。** Beta.5 のインストーラー（ファイル バージョン `1.0.0.10`）は会話、記憶、設定を引き継ぎます。Beta.4 の標準音声環境に欠損や変更がなければ、**必要なのは Beta.5 の本体パッケージだけ**です。お使いの PC 上で軽量版に変換するため、約 3.57 GB の音声依存パッケージを再ダウンロードする必要はありません。
@@ -34,7 +34,6 @@
 
 **Mono 版では Beta.4 のインストーラーを実行しないでください。** 旧ローダーを使うとゲームが起動時にクラッシュすることがあります。
 
-- [Googleドライブ：Beta.4](https://drive.google.com/drive/folders/1q8GcsuKSjPZCbKw8HYrMYR1dgThBhfUe?usp=sharing)
 - [百度ネットディスク：Beta.4](https://pan.baidu.com/s/1xAt9y_MZ1DJMohHZ90bEQw?pwd=6666) — 抽出コード **6666**
 - [インストール・更新ガイド](docs/INSTALLATION_JA.md) · [Discord](https://discord.gg/b3eJJhEfAC)
 

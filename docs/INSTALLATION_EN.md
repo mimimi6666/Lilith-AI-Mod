@@ -2,9 +2,9 @@
 
 [繁體中文](INSTALLATION.md) · [日本語](INSTALLATION_JA.md)
 
-**Download Beta.5** · [Baidu Netdisk](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666) (extraction code `6666`)
+**Download Beta.5** · [Google Drive](https://drive.google.com/drive/folders/10LsNTg5AIGjKjpfxn6LY58ZaDf69QMbN) · [Baidu Netdisk](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666) (extraction code `6666`)
 
-On Baidu, download both `.001` and `.002` to the same folder, then extract `.001` with 7-Zip. [Windows instructions](BETA5.md#baidu-split)
+Google Drive has the main package as a single ZIP. On Baidu, download both `.001` and `.002` to the same folder, then extract `.001` with 7-Zip. [Windows instructions](BETA5.md#baidu-split)
 
 > [!IMPORTANT]
 > **Keep Beta.4 installed when upgrading to Beta.5.** Use the Beta.5 installer with file version `1.0.0.10`. It preserves your chats, memories and settings. Skip all cleanup instructions for early closed tests. Running the old Beta.4 installer on Mono can crash the game at startup.
@@ -48,7 +48,6 @@ Enable cross-screen dragging in the game. For stacked displays, keep holding Lil
 
 ## Archived downloads · 1.0.0 Beta.4 (IL2CPP only)
 
-- [Google Drive: Beta.4](https://drive.google.com/drive/folders/1q8GcsuKSjPZCbKw8HYrMYR1dgThBhfUe?usp=sharing)
 - [Baidu Netdisk: Beta.4](https://pan.baidu.com/s/1xAt9y_MZ1DJMohHZ90bEQw?pwd=6666) — extraction code: `6666`
 
 | File | Purpose | Approximate download |

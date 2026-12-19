@@ -2,9 +2,9 @@
 
 [繁體中文安裝教學](INSTALLATION.md) · [简体中文升级说明](../README_简体中文.md) · [English instructions](INSTALLATION_EN.md) · [日本語の手順](INSTALLATION_JA.md)
 
-**下載 Beta.5 / Downloads** · [百度网盘 / Baidu Netdisk](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666) (提取码 / code `6666`)
+**下載 Beta.5 / Downloads** · [Google Drive](https://drive.google.com/drive/folders/10LsNTg5AIGjKjpfxn6LY58ZaDf69QMbN) · [百度网盘 / Baidu Netdisk](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666) (提取码 / code `6666`)
 
-百度主包請將 `.001` 和 `.002` 都下載到同一個資料夾，用 7-Zip 解壓縮 `.001`。[Windows 解壓縮步驟](#baidu-split)
+Google 雲端硬碟的主包為單一 ZIP。百度主包請將 `.001` 和 `.002` 都下載到同一個資料夾，用 7-Zip 解壓縮 `.001`。[Windows 解壓縮步驟](#baidu-split)
 
 | 檔案 / File | 位元組 / Bytes | SHA-256 |
 | --- | ---: | --- |

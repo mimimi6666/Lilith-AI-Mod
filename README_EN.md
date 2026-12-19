@@ -2,9 +2,9 @@
 
 [繁體中文](README_繁體中文.md) · [简体中文](README_简体中文.md) · [English](README_EN.md) · [日本語](README_日本語.md)
 
-**Download Beta.5** · [Baidu Netdisk](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666) (extraction code `6666`)
+**Download Beta.5** · [Google Drive](https://drive.google.com/drive/folders/10LsNTg5AIGjKjpfxn6LY58ZaDf69QMbN) · [Baidu Netdisk](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666) (extraction code `6666`)
 
-On Baidu, download both `.001` and `.002` to the same folder, then extract `.001` with 7-Zip. [Windows instructions](docs/BETA5.md#baidu-split)
+Google Drive has the main package as a single ZIP. On Baidu, download both `.001` and `.002` to the same folder, then extract `.001` with 7-Zip. [Windows instructions](docs/BETA5.md#baidu-split)
 
 > [!IMPORTANT]
 > **Upgrading from Beta.4? Keep it installed.** The Beta.5 installer (file version `1.0.0.10`) updates the MOD in place and preserves your chats, memories and settings. If your standard Beta.4 voice installation is complete and unmodified, **you only need the Beta.5 main package**. Setup converts the installed files locally, saving a 3.57 GB download.
@@ -34,7 +34,6 @@ Enable cross-screen dragging in the game. For stacked displays, keep holding Lil
 
 **Do not run the Beta.4 installer on Mono.** The old loader can crash the game at startup.
 
-- [Google Drive: Beta.4](https://drive.google.com/drive/folders/1q8GcsuKSjPZCbKw8HYrMYR1dgThBhfUe?usp=sharing)
 - [Baidu Netdisk: Beta.4](https://pan.baidu.com/s/1xAt9y_MZ1DJMohHZ90bEQw?pwd=6666) — code **6666**
 - [Full installation and update guide](docs/INSTALLATION_EN.md) · [Discord community](https://discord.gg/b3eJJhEfAC)
 

@@ -2,9 +2,9 @@
 
 [繁體中文](INSTALLATION.md) · [English](INSTALLATION_EN.md)
 
-**Beta.5 をダウンロード** · [百度網盤](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666)（抽出コード `6666`）
+**Beta.5 をダウンロード** · [Google ドライブ](https://drive.google.com/drive/folders/10LsNTg5AIGjKjpfxn6LY58ZaDf69QMbN) · [百度網盤](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666)（抽出コード `6666`）
 
-百度版の本体は `.001` と `.002` を同じフォルダーにダウンロードし、7-Zip で `.001` を展開してください。[Windows での手順](BETA5.md#baidu-split)
+Google ドライブの本体は単一の ZIP です。百度版の本体は `.001` と `.002` を同じフォルダーにダウンロードし、7-Zip で `.001` を展開してください。[Windows での手順](BETA5.md#baidu-split)
 
 > [!IMPORTANT]
 > **Beta.4 はアンインストールせず、Beta.5 を上書きインストールしてください。** Beta.5 のインストーラー（ファイル バージョン `1.0.0.10`）は会話、記憶、設定を引き継ぎます。初期のクローズドテスト版向けのデータ削除手順は不要です。Mono 版で旧 Beta.4 のインストーラーを使うとゲームが起動時にクラッシュすることがあります。
@@ -48,7 +48,6 @@
 
 ## 旧版のダウンロード · 1.0.0 Beta.4（IL2CPP 専用）
 
-- [Google ドライブ：Beta.4](https://drive.google.com/drive/folders/1q8GcsuKSjPZCbKw8HYrMYR1dgThBhfUe?usp=sharing)
 - [百度ネットディスク：Beta.4](https://pan.baidu.com/s/1xAt9y_MZ1DJMohHZ90bEQw?pwd=6666) — 抽出コード：`6666`
 
 | ファイル | 内容 | ダウンロード容量の目安 |
