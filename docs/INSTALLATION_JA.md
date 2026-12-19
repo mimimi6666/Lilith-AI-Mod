@@ -2,6 +2,10 @@
 
 [繁體中文](INSTALLATION.md) · [English](INSTALLATION_EN.md)
 
+**Beta.5 をダウンロード** · [百度網盤](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666)（抽出コード `6666`）
+
+百度版の本体は `.001` と `.002` を同じフォルダーにダウンロードし、7-Zip で `.001` を展開してください。[Windows での手順](BETA5.md#baidu-split)
+
 > [!IMPORTANT]
 > **Beta.4 はアンインストールせず、Beta.5 を上書きインストールしてください。** Beta.5 のインストーラー（ファイル バージョン `1.0.0.10`）は会話、記憶、設定を引き継ぎます。初期のクローズドテスト版向けのデータ削除手順は不要です。Mono 版で旧 Beta.4 のインストーラーを使うとゲームが起動時にクラッシュすることがあります。
 >

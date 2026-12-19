@@ -2,6 +2,10 @@
 
 [繁體中文](README_繁體中文.md) · [简体中文](README_简体中文.md) · [English](README_EN.md) · [日本語](README_日本語.md)
 
+**下載 Beta.5** · [百度網盤](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666)（提取碼 `6666`）
+
+百度主包請將 `.001` 和 `.002` 都下載到同一個資料夾，用 7-Zip 解壓縮 `.001`。[Windows 解壓縮步驟](docs/BETA5.md#baidu-split)
+
 > [!IMPORTANT]
 > **Beta.4 使用者可以直接覆蓋安裝，不用先解除安裝或清除資料。** 如果原本已安裝完整、未修改的標準語音環境，只要下載 Beta.5 主包。新版安裝器會在本機自動精簡語音環境，免重新下載約 3.57 GB 的語音依賴，並保留聊天、記憶與設定。
 >

@@ -2,6 +2,10 @@
 
 [繁體中文](README_繁體中文.md) · [简体中文](README_简体中文.md) · [English](README_EN.md) · [日本語](README_日本語.md)
 
+**Download Beta.5** · [Baidu Netdisk](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666) (extraction code `6666`)
+
+On Baidu, download both `.001` and `.002` to the same folder, then extract `.001` with 7-Zip. [Windows instructions](docs/BETA5.md#baidu-split)
+
 > [!IMPORTANT]
 > **Upgrading from Beta.4? Keep it installed.** The Beta.5 installer (file version `1.0.0.10`) updates the MOD in place and preserves your chats, memories and settings. If your standard Beta.4 voice installation is complete and unmodified, **you only need the Beta.5 main package**. Setup converts the installed files locally, saving a 3.57 GB download.
 >

@@ -2,6 +2,10 @@
 
 [繁體中文](INSTALLATION.md) · [日本語](INSTALLATION_JA.md)
 
+**Download Beta.5** · [Baidu Netdisk](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666) (extraction code `6666`)
+
+On Baidu, download both `.001` and `.002` to the same folder, then extract `.001` with 7-Zip. [Windows instructions](BETA5.md#baidu-split)
+
 > [!IMPORTANT]
 > **Keep Beta.4 installed when upgrading to Beta.5.** Use the Beta.5 installer with file version `1.0.0.10`. It preserves your chats, memories and settings. Skip all cleanup instructions for early closed tests. Running the old Beta.4 installer on Mono can crash the game at startup.
 >

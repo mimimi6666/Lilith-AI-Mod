@@ -2,6 +2,10 @@
 
 [English](INSTALLATION_EN.md) · [日本語](INSTALLATION_JA.md)
 
+**下載 Beta.5** · [百度網盤](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666)（提取碼 `6666`）
+
+百度主包請將 `.001` 和 `.002` 都下載到同一個資料夾，用 7-Zip 解壓縮 `.001`。[Windows 解壓縮步驟](BETA5.md#baidu-split)
+
 > [!IMPORTANT]
 > **Beta.4 可以直接覆蓋安裝 Beta.5。** 請保留舊版 MOD、聊天、記憶與設定，不用先解除安裝，也不要執行封閉測試版的資料清理步驟。請使用檔案版本 `1.0.0.10` 的 Beta.5 安裝器。Mono 遊戲若載入 Beta.4 的舊載入器，可能在啟動時閃退。
 >

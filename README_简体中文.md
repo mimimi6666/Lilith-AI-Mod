@@ -2,6 +2,10 @@
 
 [繁體中文](README_繁體中文.md) · [简体中文](README_简体中文.md) · [English](README_EN.md) · [日本語](README_日本語.md)
 
+**下载 Beta.5** · [百度网盘](https://pan.baidu.com/s/1DaAUAaOftR5h9uUlhCZR6A?pwd=6666)（提取码 `6666`）
+
+百度主包请将 `.001` 和 `.002` 都下载到同一文件夹，用 7-Zip 解压 `.001`。[Windows 解压步骤](docs/BETA5.md#baidu-split)
+
 > [!IMPORTANT]
 > **Beta.4 用户可以直接覆盖安装，无需提前卸载或清除数据。** 如果之前已安装完整、未修改的标准语音环境，只需下载 Beta.5 主包。新版安装程序会在本机自动精简语音环境，无需重新下载约 3.57 GB 的语音依赖，原来的聊天、记忆和设置都会保留。
 >
